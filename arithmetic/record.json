@@ -1,0 +1,107 @@
+{
+  "certificates": {
+    "cert_04_cubic.py": {
+      "domain_count": 11,
+      "output": "check_moving_section_and_series: OK\ncheck_affine_boundary: OK (102 and 133 positive terms, 3-way verified)\ncheck_pole_boundary: OK\ncheck_velocity_polynomial_and_moments: OK (supports=[60, 45])\ncheck_surface_endpoints_and_boundaries: OK\ncheck_affine_motion_and_joint_match: OK\ncert_04_cubic: ALL CHECKS PASSED",
+      "output_sha256": "54f40e3f2052144087dbf07efc9c81f573f1c360146ee1180386709987cafe3a",
+      "sha256": "c90d914bac752326158936335b2fdcf56c553c14b722abdf55933511f7b818ed"
+    },
+    "cert_05_extremal.py": {
+      "domain_count": 3,
+      "output": "cert_05_extremal.py: verified all 51 exact identities and orthant positivity checks.",
+      "output_sha256": "7741b4d3b4dd1984cbdfdd16a5af3129d35cef0b87bd7d6597b4de7cb82b324e",
+      "sha256": "d644f9bf0291ac408da0f97d53a172e14825c9ed63787a7845540e1ea11b9e95"
+    },
+    "cert_07_one_direction.py": {
+      "domain_count": 72,
+      "output": "PASS cert_07_one_direction: identities, small-index slopes, 6 shell means, 5-triangle negative slopes, T_* cutoff, 24+8 left-concavity domains, 4 right-slope convexity domains, above-one mean & 27 slope regions.",
+      "output_sha256": "cbe6c811cfcf8db20805e8ac16f74f5347fad496eab5063be64020749a6c585a",
+      "sha256": "99c62866d7c2ae4b289ba491719f71f585c755abca20c78dd56c35260bf88065"
+    },
+    "cert_08_posdef_middle.py": {
+      "domain_count": 14,
+      "output": "Running cert_08_posdef_middle.py ...\n  pos:midpowers B<A_*  left  -> term counts [2896, 8174, 15275]\n  pos:midpowers B<A_*  right -> term counts [12873, 37611]\n  pos:midpowers B>=A_* left  -> term counts [2730, 5663, 8356]\n  pos:midpowers B>=A_* right -> term counts [17838, 24848]\ncert_08_posdef_middle.py: ALL checks passed (identities + 10 curvature certificates).",
+      "output_sha256": "b5c3015ed96b92b7a5aeaa4455d6a495013e5daec541a2a8b5b9afb96d8f53e0",
+      "sha256": "eda475e1dca72844b47a9407f3b6366f02daa993d4f224df6effa89cfc0e4980"
+    },
+    "cert_09_posdef_ratios.py": {
+      "domain_count": 84,
+      "output": "Running cert_09_posdef_ratios.py ...\n  pos:weakpower B<A0  -> term counts (866, 11901, 19347)\n  pos:weakpower B>=A0 -> term counts (450, 7558, 14530)\n  pos:tilt Z_*^-k curvature -> {'left': 10954, 'right': 8145}\n  pos:tilt weights -> r>=3/5:33, s5:[32, 39, 39, 39, 33], s>=2r^2:2573, y<=2:572, rem:9349\n  pos:large1 A<2        L -> [252, 324, 819]\n  pos:large1 A<2        R -> [184, 1674, 927]\n  pos:large1 A>=2       L -> [9135, 690, 192]\n  pos:large1 A>=2       R -> [131, 132, 252]\n  pos:large1 upper_face L -> [2205, 150, 48]\n  pos:large1 upper_face R -> [29, 30, 63]\n  pos:large1 weighted left       -> [882, 723, 1176]\n  pos:large1 weighted right_chi0 -> [455, 351, 528]\n  pos:large1 weighted right_chi1 -> [448, 351, 528]\n  pos:large2 shifts -> lcurv:7160, init:702, 57/100:727, sh_sm:120, sh_lg:110\n  pos:large2 rates m<2   remaining_left -> [55, 55, 140]\n  pos:large2 rates m<2   uniform_left   -> [3036, 3080, 3692]\n  pos:large2 rates m<2   shape_left     -> [783, 810, 1116]\n  pos:large2 rates m<2   right          -> [98, 99, 208]\n  pos:large2 rates m>=2  remaining_left -> [85, 99, 320]\n  pos:large2 rates m>=2  uniform_left   -> [4554, 4620, 7384]\n  pos:large2 rates m>=2  shape_left     -> [1392, 1440, 2511]\n  pos:large2 rates m>=2  right          -> [212, 196, 676]\n  pos:large2 work -> m<2:(L:4823, R:1371), m>=2:(L:6636, R:1927), margin:5671/97440\n  pos:large3 wall -> {'eta': (440, 347), 'alpha': (1054, 648)}\ncert_09_posdef_ratios.py: ALL 7 certificate suites passed.",
+      "output_sha256": "423560e30fec51968012fb9ca4dc6aa8e4554839b827212b13ed65af5a01ea86",
+      "sha256": "8428f43df6bc230cb59bac893b88ffc6deb41f8c81e7c9d2fc983ab54c320997"
+    },
+    "cert_10_indef_sinks.py": {
+      "domain_count": 12,
+      "output": "cert_10_indef_sinks: ALL CHECKS PASSED",
+      "output_sha256": "f7a659ff009bc65354b1a0d8de1430c17b746f66ceed8270717495961ed6d480",
+      "sha256": "fc301e1df80025ee9344a25d99b10dfa249c112a84f044ff3f2738ad2ec3cc35"
+    },
+    "cert_11_indef_sources.py": {
+      "domain_count": 12,
+      "output": "cert_11_indef_sources: ALL CHECKS PASSED",
+      "output_sha256": "a371eb9d2854fdf73d793cc448660aa59734e05fab12926a88e1777cf3cf4ff2",
+      "sha256": "c572961995bea9f24c6ceb6263f09fd3ff2c980ab3c42892b411ce15b73323dd"
+    },
+    "cert_12_oblique.py": {
+      "domain_count": 47,
+      "output": "cert_12_oblique.py PASSED: identities_and_residues=28, valley_slopes=18, shift_low_q=12, shift_high_q_and_height=34",
+      "output_sha256": "f0fd44968f08da00c288f5cf155bb747b248d76640649ccbd7ee519cfd2458e6",
+      "sha256": "af1f4ef196459f4869dc500bca8fcb35dfddde671c4651ca2b1adf065c42ce0b"
+    },
+    "cert_13_small_slope.py": {
+      "domain_count": 9,
+      "output": "cert_13_small_slope.py PASSED (integer leaves={'[3/2,9]': 1034, '[9,30]': 252}, arb leaves={'[3/2,9]': 60825, '[9,30]': 3729})",
+      "output_sha256": "04f935ce57769afc50d4898e1d905675f4a603706bef4959262774cec22141f0",
+      "sha256": "af9e5e74a625c52700830197ec2acec054271f81cb83caa72771abc86d07f21c"
+    },
+    "cert_14_curvature.py": {
+      "domain_count": 21,
+      "output": "cert_14_curvature.py: all Section 14 exact certificates passed.",
+      "output_sha256": "24d91693352cdc0df5ae16c108628e798a513560b0aa8198a5f24eca90a16b52",
+      "sha256": "ad967ff36c92d50efa908623d0f6631f4529511af5781c1d137e5ac29f1cec5c"
+    },
+    "cert_15_jacobi.py": {
+      "domain_count": 7,
+      "output": "PASS cert_15_jacobi: all 7 exact Jacobi coordinate & sign verification suites passed.",
+      "output_sha256": "59ec3db6e36a50c5354e99b20865177b75382b4bb8a7a635a16340e2eae92d06",
+      "sha256": "91352d6a363e1a0855ee3ef7bd3b4b0d3b3cb8e02d8f72788e0987e93d4c6122"
+    }
+  },
+  "domains_sha256": "60d4741f6c0274bfd0e91dd25fe7f61c6133a0a3dee15540ad1000b8fafcdfd8",
+  "format": 1,
+  "sources": {
+    "certs/_kernel.py": "6fb4a75c6f00970c76341fbda664aa609fbc1a15c5051499b2284db7debfb6f4",
+    "certs/cert_04_cubic.py": "c90d914bac752326158936335b2fdcf56c553c14b722abdf55933511f7b818ed",
+    "certs/cert_05_extremal.py": "d644f9bf0291ac408da0f97d53a172e14825c9ed63787a7845540e1ea11b9e95",
+    "certs/cert_07_one_direction.py": "99c62866d7c2ae4b289ba491719f71f585c755abca20c78dd56c35260bf88065",
+    "certs/cert_08_posdef_middle.py": "eda475e1dca72844b47a9407f3b6366f02daa993d4f224df6effa89cfc0e4980",
+    "certs/cert_09_posdef_ratios.py": "8428f43df6bc230cb59bac893b88ffc6deb41f8c81e7c9d2fc983ab54c320997",
+    "certs/cert_10_indef_sinks.py": "fc301e1df80025ee9344a25d99b10dfa249c112a84f044ff3f2738ad2ec3cc35",
+    "certs/cert_11_indef_sources.py": "c572961995bea9f24c6ceb6263f09fd3ff2c980ab3c42892b411ce15b73323dd",
+    "certs/cert_12_oblique.py": "af1f4ef196459f4869dc500bca8fcb35dfddde671c4651ca2b1adf065c42ce0b",
+    "certs/cert_13_small_slope.py": "af9e5e74a625c52700830197ec2acec054271f81cb83caa72771abc86d07f21c",
+    "certs/cert_14_curvature.py": "ad967ff36c92d50efa908623d0f6631f4529511af5781c1d137e5ac29f1cec5c",
+    "certs/cert_15_jacobi.py": "91352d6a363e1a0855ee3ef7bd3b4b0d3b3cb8e02d8f72788e0987e93d4c6122",
+    "paper.tex": "c082cae744405314f271c184504d1c93f8321ca9c59e9c6cf3ed3c3cd6b47fd3",
+    "proof_index.py": "5329b31f1a14e2218f9e79226200445f1fc4fba764c7e8066613e130863b7ad9",
+    "requirements.txt": "7f2e6608da77418fa1d201a307a604aedf1082d0b146119a9f43ce57d37dc166",
+    "results.csv": "b3b18822e19f8fb0ba6cdc4ccbc31075b17f26c83f09d19d04f5c3c7be5fb703",
+    "test_verify.py": "60e88b8eb613d9e5d95015cd959d736a25382a4e41289532c35dfab0aac7b366",
+    "verify.py": "6a478092a6c87b61b91ef8ee17d2aa39d8d26cd7a111e4723947650e92f5294b"
+  },
+  "summary": {
+    "certificate_functions": 63,
+    "certificates": 11,
+    "certrefs": 82,
+    "citations": 105,
+    "cross_references": 3413,
+    "including_owned_label_edges": 826,
+    "proof_edges": 725,
+    "proofs": 180,
+    "results": 180,
+    "sections": 16,
+    "statement_and_proof_edges": 745,
+    "unique_labels": 585
+  },
+  "total_domains": 292
+}

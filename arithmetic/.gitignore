@@ -1,0 +1,4 @@
+/paper.*
+/.venv/
+__pycache__/
+*.pyc

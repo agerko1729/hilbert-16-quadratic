@@ -5,6 +5,11 @@ of limit cycles of a planar polynomial vector field in terms of its degree,
 and for their possible relative positions. This Lean project gives the sharp
 bound for degree at most two and the arrangement at equality.
 
+[Palomar verified the three theorems](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48969570723)
+at [commit `01071278`](https://github.com/agerko1729/hilbert-16-quadratic/tree/01071278ca1967fa0933a0a9ba58d9a193069f71).
+The [Python checks for the manuscript](arithmetic/) were added later. They are
+independent of the Lean build and outside the scope of that verification.
+
 ## Read the statement
 
 [Challenge.lean](Challenge.lean) imports only Mathlib. Its three theorems in
@@ -79,10 +84,15 @@ lake build +Challenge +Solution
 lake env leanchecker --fresh Solution
 ```
 
-The three `sorry` placeholders in the Challenge mark the statements to
-compare. [Solution.lean](Solution.lean) supplies their proofs independently.
-[Comparator](comparator.json) permits only `propext`, `Quot.sound` and
-`Classical.choice`. For Palomar’s full mechanical check, run the
+The [Comparator configuration](comparator.json) names the three theorems to
+check. In [Challenge.lean](Challenge.lean), each `sorry` lets Lean read a
+statement without a proof. [Solution.lean](Solution.lean) imports
+`FourCycles` and supplies the proofs in a separate environment. Comparator
+checks that the statements and the definitions they use agree. It permits
+only `propext`, `Quot.sound` and `Classical.choice` in the proofs. Depending
+on a `sorry` would introduce the forbidden axiom `sorryAx`.
+
+For Palomar’s full mechanical check, run the
 [manual preflight workflow](.github/workflows/palomar-preflight.yml) on the
 public commit to be reviewed and inspect the report. The workflow does not
 register a result.
