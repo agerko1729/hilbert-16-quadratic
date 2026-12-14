@@ -18,7 +18,6 @@ classification:
   msc2020: ["34C07", "34C05", "37G15"]
 sources:
   - title: "Four Limit Cycles for Planar Quadratic Vector Fields"
-    authors: ["Alex Gerko"]
     type: paper
     relationship: formalizes
     location: "Revised manuscript (2026), Theorem 1.1, Corollary 1.2 and §16.4"
@@ -119,7 +118,7 @@ automation:
     - method: copilot
       models: ["Google Gemini Neon"]
       tool_setup: "Assisted with the exposition of the accompanying manuscript."
-  notes: "Alex Gerko directed the project and is responsible for the submission."
+  notes: "The listed maintainer is responsible for the Lean submission."
 review:
   status: "agent-reviewed"
   reviewers: ["OpenAI Codex"]

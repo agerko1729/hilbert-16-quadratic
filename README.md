@@ -1,6 +1,6 @@
 # H(2) = 4 for the quadratic case of Hilbert’s sixteenth problem
 
-Alex Gerko, *Four Limit Cycles for Planar Quadratic Vector Fields* (2026).
+*Four Limit Cycles for Planar Quadratic Vector Fields* (2026).
 
 **[Read the paper (PDF, 381 pages)](paper.pdf)** · [Download the PDF](paper.pdf?raw=true) · [LaTeX source](arithmetic/paper.tex)
 
