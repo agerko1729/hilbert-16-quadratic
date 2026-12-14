@@ -29,9 +29,10 @@ with `--domains`.
 
 ## Check the calculations against the manuscript
 
-Place the original `paper.tex` from the manuscript source ZIP alongside
-[`verify.py`](verify.py). The verifier replaces CRLF line endings with LF
-before hashing. The expected SHA-256 of `paper.tex` is
+The [published PDF](../paper.pdf) is at the repository root. Its
+[LaTeX source](paper.tex) is here alongside [`verify.py`](verify.py),
+so no separate download is needed. The verifier replaces CRLF line endings
+with LF before hashing. The expected SHA-256 of `paper.tex` is
 
 ```text
 c082cae744405314f271c184504d1c93f8321ca9c59e9c6cf3ed3c3cd6b47fd3
@@ -53,6 +54,6 @@ after typesetting the same source. The option `--index-only` skips the
 live calculations. Avoid `--write-record` when reproducing this version
 because it replaces the reference data.
 
-The [0BSD license](../LICENSE) covers the software. The manuscript is
-distributed separately. The code and data in this release correspond to
-Sections 1.4 and 16.3 of the revised manuscript.
+The [0BSD license](../LICENSE) covers the software. The manuscript in PDF
+and LaTeX is outside the scope of that license. Sections 1.4 and 16.3
+describe the checks.

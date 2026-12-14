@@ -1,14 +1,24 @@
 # H(2) = 4 for the quadratic case of Hilbert’s sixteenth problem
 
+Alex Gerko, *Four Limit Cycles for Planar Quadratic Vector Fields* (2026).
+
+**[Read the paper (PDF, 381 pages)](paper.pdf)** · [Download the PDF](paper.pdf?raw=true) · [LaTeX source](arithmetic/paper.tex)
+
 The second part of Hilbert’s sixteenth problem asks for a bound on the number
 of limit cycles of a planar polynomial vector field in terms of its degree,
 and for their possible relative positions. This Lean project gives the sharp
 bound for degree at most two and the arrangement at equality.
 
-[Palomar verified the three theorems](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48969570723)
-at [commit `01071278`](https://github.com/agerko1729/hilbert-16-quadratic/tree/01071278ca1967fa0933a0a9ba58d9a193069f71).
-The [Python checks for the manuscript](arithmetic/) were added later. They are
-independent of the Lean build and outside the scope of that verification.
+[Palomar, PALOMAR-2026-12-14-000041 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000041&version=1)
+records the [verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48969570723)
+of the three Lean theorems at [commit `01071278`](https://github.com/agerko1729/hilbert-16-quadratic/tree/01071278ca1967fa0933a0a9ba58d9a193069f71).
+The manuscript and its [Python checks](arithmetic/) were added later and
+are outside the scope of that verification.
+
+The paper gives the main argument in four steps on page 371. For the
+individual results, see the guide on page 18. Paths to Python files in
+the paper are relative to [`arithmetic/`](arithmetic/). References to
+`lean/` and its HTML guides describe the earlier Lean 4.30.0 package.
 
 ## Read the statement
 
@@ -101,4 +111,5 @@ The optional [coefficient formulation](Coefficients.lean) gives both
 bounds and attainment using twelve real coefficients. Check it separately
 with `lake env lean Coefficients.lean`.
 
-Alex Gerko maintains this repository under the [0BSD licence](LICENSE).
+The [0BSD license](LICENSE) covers the software. The manuscript
+(`paper.pdf` and `arithmetic/paper.tex`) is outside the scope of that license.

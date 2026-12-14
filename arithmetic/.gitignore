@@ -1,4 +1,5 @@
 /paper.*
+!/paper.tex
 /.venv/
 __pycache__/
 *.pyc

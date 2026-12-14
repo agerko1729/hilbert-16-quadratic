@@ -23,9 +23,9 @@ sources:
     relationship: formalizes
     location: "Revised manuscript (2026), Theorem 1.1, Corollary 1.2 and §16.4"
     note: >-
-      This is the project's own manuscript. The earlier archive identified
-      below contains it as H2/paper.pdf. It is outside this Lean repository.
-      Section 16.4 compares the printed and formal proofs.
+      This repository includes the manuscript as paper.pdf and its source
+      as arithmetic/paper.tex. Both match the earlier archive identified
+      below. Section 16.4 compares the printed and formal proofs.
   - title: "Mathematical problems"
     authors: ["David Hilbert"]
     contributors:
