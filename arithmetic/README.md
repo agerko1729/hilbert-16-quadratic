@@ -35,7 +35,7 @@ so no separate download is needed. The verifier replaces CRLF line endings
 with LF before hashing. The expected SHA-256 of `paper.tex` is
 
 ```text
-2848e10af97fa89695f87bc71b493ed7ed6dc07f029853ecdf35c5c060fa11de
+04078d2f092ef0682eddad385e2824897e865a7f15a186c3ca6761abb3fc074b
 ```
 
 From this directory run

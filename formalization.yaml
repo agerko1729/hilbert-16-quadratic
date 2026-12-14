@@ -25,8 +25,7 @@ sources:
       This repository includes the manuscript as paper.pdf and its source
       as arithmetic/paper.tex. The mathematical text matches the earlier
       archive identified below. Section 16.4 compares the printed and
-      formal proofs. Section 16.5 gives the revised account of how the
-      manuscript proof was developed and reviewed.
+      formal proofs. Section 16.5 discloses AI use in the proof and code.
   - title: "Mathematical problems"
     authors: ["David Hilbert"]
     contributors:
@@ -112,10 +111,7 @@ automation:
   methods:
     - method: agent
       framework: "OpenAI Codex"
-      tool_setup: >-
-        Developed the proof in the manuscript. Assisted with the Lean proofs,
-        the coefficient formulation, the module port, the Challenge and
-        Solution, the submission metadata, the exposition and the Python checks.
+      tool_setup: "OpenAI Codex developed the proof and wrote the Lean and Python code."
     - method: copilot
       models: ["Google Gemini Neon"]
       tool_setup: "Assisted with the exposition of the accompanying manuscript."
