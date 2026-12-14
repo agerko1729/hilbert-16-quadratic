@@ -16,7 +16,8 @@ The manuscript and its [Python checks](arithmetic/) were added later and
 are outside the scope of that verification.
 
 The paper gives the main argument in four steps on page 371. For the
-individual results, see the guide on page 18. Paths to Python files in
+individual results, see the guide on page 18. Section 16.5 (page 375)
+describes how the proof was developed and reviewed. Paths to Python files in
 the paper are relative to [`arithmetic/`](arithmetic/). References to
 `lean/` and its HTML guides describe the earlier Lean 4.30.0 package.
 

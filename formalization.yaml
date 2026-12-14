@@ -23,8 +23,10 @@ sources:
     location: "Revised manuscript (2026), Theorem 1.1, Corollary 1.2 and §16.4"
     note: >-
       This repository includes the manuscript as paper.pdf and its source
-      as arithmetic/paper.tex. Both match the earlier archive identified
-      below. Section 16.4 compares the printed and formal proofs.
+      as arithmetic/paper.tex. The mathematical text matches the earlier
+      archive identified below. Section 16.4 compares the printed and
+      formal proofs. Section 16.5 gives the revised account of how the
+      manuscript proof was developed and reviewed.
   - title: "Mathematical problems"
     authors: ["David Hilbert"]
     contributors:
@@ -111,10 +113,9 @@ automation:
     - method: agent
       framework: "OpenAI Codex"
       tool_setup: >-
-        Assisted with mathematical arguments, Lean proofs, the coefficient
-        formulation, the module port, the Challenge and Solution, and the
-        submission metadata. In the manuscript package Codex also assisted
-        with the exposition and the Python arithmetic checks.
+        Developed the proof in the manuscript. Assisted with the Lean proofs,
+        the coefficient formulation, the module port, the Challenge and
+        Solution, the submission metadata, the exposition and the Python checks.
     - method: copilot
       models: ["Google Gemini Neon"]
       tool_setup: "Assisted with the exposition of the accompanying manuscript."

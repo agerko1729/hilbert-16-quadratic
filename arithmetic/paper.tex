@@ -321,12 +321,7 @@ A separate Lean proof establishes the bound, the equality configuration and atta
 \begin{quotation}\small\noindent
 \textit{2020 Mathematics Subject Classification.} Primary 34C07. Secondary 34C05, 37G15.\par\smallskip\noindent
 \textit{Keywords.} Hilbert's sixteenth problem, quadratic vector fields, limit cycles, Poincar\'e maps,
-cyclicity.\par\smallskip\noindent
-\textit{Use of AI.} OpenAI Codex assisted with the mathematical arguments and the accompanying code.
-Google Gemini Neon and OpenAI Codex assisted with the exposition.
-For this revision Codex helped write the proof of Lemma~\ref{pos:midmean},
-revise six arithmetic programs and state the main results in Lean using explicit coefficients.
-\par\medskip\noindent
+cyclicity.\par\medskip\noindent
 \hyperref[sec:shortproof]{\textbf{Main argument in four steps, p.~\pageref*{sec:shortproof}}}\hfill
 \hyperref[sec:proofscope]{\textbf{How to check each result, p.~\pageref*{sec:proofscope}}}
 \end{quotation}
@@ -23165,44 +23160,49 @@ neighborhood. Enclosure means belonging to a bounded component of the complement
 \noindent\mbox{import\ Mathlib.Algebra.Ring.Periodic}\par
 \noindent\mbox{import\ Mathlib.Topology.Connected.Basic}\par
 \noindent\mbox{import\ Mathlib.Data.Set.Card}\par
-\vspace{6pt}
+\vspace{4pt}
 \noindent\mbox{namespace\ QuadraticODE}\par
-\vspace{6pt}
+\vspace{4pt}
 \noindent\mbox{open\ Set}\par
-\vspace{6pt}
+\vspace{4pt}
 \noindent\mbox{abbrev\ Point\ :=\ $\mathbb{R}$\ $\times$\ $\mathbb{R}$}\par
 \noindent\mbox{abbrev\ Polynomial\ :=\ MvPolynomial\ (Fin\ 2)\ $\mathbb{R}$}\par
-\vspace{6pt}
+\vspace{4pt}
 \noindent\mbox{def\ quadratic\ (v\ :\ Point\ $\to$\ Point)\ :\ Prop\ :=}\par
 \noindent\mbox{\ \ $\exists$\ P\ Q\ :\ Polynomial,\ P.totalDegree\ $\leq$\ 2\ $\wedge$\ Q.totalDegree\ $\leq$\ 2\ $\wedge$}\par
 \noindent\mbox{\ \ \ \ $\forall$\ z,\ v\ z\ =\ (MvPolynomial.eval\ ![z.1,z.2]\ P,\ MvPolynomial.eval\ ![z.1,z.2]\ Q)}\par
-\vspace{6pt}
+\vspace{4pt}
 \noindent\mbox{def\ closedOrbit\ (v\ :\ Point\ $\to$\ Point)\ ($\Gamma$\ :\ Set\ Point)\ :\ Prop\ :=}\par
 \noindent\mbox{\ \ $\exists$\ z\ :\ $\mathbb{R}$\ $\to$\ Point,\ ($\forall$\ t,\ HasDerivAt\ z\ (v\ (z\ t))\ t)\ $\wedge$\ ($\exists$\ s\ t,\ z\ s\ $\neq$\ z\ t)\ $\wedge$}\par
 \noindent\mbox{\ \ \ \ ($\exists$\ T\ :\ $\mathbb{R}$,\ 0\ <\ T\ $\wedge$\ Function.Periodic\ z\ T)\ $\wedge$\ range\ z\ =\ $\Gamma$}\par
-\vspace{6pt}
+\vspace{4pt}
 \noindent\mbox{def\ cycles\ (v\ :\ Point\ $\to$\ Point)\ :\ Set\ (Set\ Point)\ :=}\par
 \noindent\mbox{\ \ \{$\Gamma$\ |\ closedOrbit\ v\ $\Gamma$\ $\wedge$\ $\exists$\ U\ :\ Set\ Point,\ IsOpen\ U\ $\wedge$\ $\Gamma$\ $\subseteq$\ U\ $\wedge$}\par
 \noindent\mbox{\ \ \ \ $\forall$\ $\Gamma$\textquotesingle{},\ closedOrbit\ v\ $\Gamma$\textquotesingle{}\ $\to$\ ($\Gamma$\textquotesingle{}\ $\cap$\ U).Nonempty\ $\to$\ $\Gamma$\textquotesingle{}\ =\ $\Gamma$\}}\par
-\vspace{6pt}
+\vspace{4pt}
 \noindent\mbox{def\ nest\ (v\ :\ Point\ $\to$\ Point)\ (a\ :\ Point)\ :\ Set\ (Set\ Point)\ :=}\par
 \noindent\mbox{\ \ \{$\Gamma$\ |\ $\Gamma$\ $\in$\ cycles\ v\ $\wedge$\ v\ a\ =\ 0\ $\wedge$\ a\ $\notin$\ $\Gamma$\ $\wedge$\ Bornology.IsBounded\ (connectedComponentIn\ $\Gamma$${}^c$\ a)\}}\par
-\vspace{6pt}
+\vspace{4pt}
 \noindent\mbox{def\ distribution\ (v\ :\ Point\ $\to$\ Point)\ :\ Prop\ :=}\par
 \noindent\mbox{\ \ $\exists$\ a\ b,\ a\ $\neq$\ b\ $\wedge$\ \{z\ |\ (nest\ v\ z).Nonempty\}\ =\ \{a,b\}\ $\wedge$\ Disjoint\ (nest\ v\ a)\ (nest\ v\ b)\ $\wedge$}\par
 \noindent\mbox{\ \ \ \ cycles\ v\ =\ nest\ v\ a\ $\cup$\ nest\ v\ b\ $\wedge$\ (nest\ v\ a).encard\ =\ 3\ $\wedge$\ (nest\ v\ b).encard\ =\ 1}\par
-\vspace{6pt}
+\vspace{4pt}
 \noindent\mbox{def\ upper\ (v\ :\ Point\ $\to$\ Point)\ :\ Prop\ :=}\par
 \noindent\mbox{\ \ ($\forall$\ a,\ (nest\ v\ a).encard\ $\leq$\ 3)\ $\wedge$\ (cycles\ v).encard\ $\leq$\ 4\ $\wedge$}\par
 \noindent\mbox{\ \ \ \ ((cycles\ v).encard\ =\ 4\ $\to$\ distribution\ v)}\par
-\vspace{6pt}
+\vspace{4pt}
 \noindent\mbox{def\ Claim\ :\ Prop\ :=}\par
 \noindent\mbox{\ \ ($\forall$\ v,\ quadratic\ v\ $\to$\ upper\ v)\ $\wedge$\ $\exists$\ v,\ quadratic\ v\ $\wedge$\ (cycles\ v).encard\ =\ 4}\par
-\vspace{6pt}
+\vspace{4pt}
 \noindent\mbox{noncomputable\ def\ H2\ :\ $\mathbb{N}$$\infty$\ :=\ $\bigsqcup$\ v\ :\ \{v\ //\ quadratic\ v\},\ (cycles\ v.val).encard}\par
-\vspace{6pt}
+\vspace{4pt}
 \noindent\mbox{end\ QuadraticODE}\par
 \endgroup
+
+\subsection{AI use and review}
+OpenAI Codex developed the proof and helped write the Lean and Python code.
+The Fable and Neon models reviewed the proof over several rounds.
+Codex and Google Gemini Neon also assisted with the exposition.
 
 % === END sections/sec16_main_proof ===
 

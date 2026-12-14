@@ -35,7 +35,7 @@ so no separate download is needed. The verifier replaces CRLF line endings
 with LF before hashing. The expected SHA-256 of `paper.tex` is
 
 ```text
-c082cae744405314f271c184504d1c93f8321ca9c59e9c6cf3ed3c3cd6b47fd3
+2848e10af97fa89695f87bc71b493ed7ed6dc07f029853ecdf35c5c060fa11de
 ```
 
 From this directory run
@@ -53,6 +53,11 @@ compiled copy of the article, use `python verify.py --aux paper.aux`
 after typesetting the same source. The option `--index-only` skips the
 live calculations. Avoid `--write-record` when reproducing this version
 because it replaces the reference data.
+
+The earlier `arithmetic-v1` tag uses the
+[previous manuscript source](https://github.com/agerko1729/hilbert-16-quadratic/blob/1770aeafe42859e59ddb47054e515a213ff05801/arithmetic/paper.tex).
+Keep `paper.tex` and `record.json` from the same edition. The eleven programs
+and their numerical output are identical in both editions.
 
 The [0BSD license](../LICENSE) covers the software. The manuscript in PDF
 and LaTeX is outside the scope of that license. Sections 1.4 and 16.3
