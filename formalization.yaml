@@ -10,6 +10,7 @@ project:
     the supremum H(2) equals four. If the Jacobian determinant of the
     homogeneous quadratic part is nonpositive at some nonzero point, the
     whole plane contains at most three limit cycles.
+  # These roles apply only to the Lean formalization.
   authors: ["Alex Gerko"]
   responsible_maintainers: ["Alex Gerko"]
   license: "0BSD"
@@ -22,8 +23,9 @@ sources:
     relationship: formalizes
     location: "Revised manuscript (2026), Theorem 1.1, Corollary 1.2 and §16.4"
     note: >-
-      This repository includes the manuscript as paper.pdf and its source
-      as arithmetic/paper.tex. The mathematical text matches the earlier
+      The manuscript has no byline. The project credits apply only to
+      the Lean formalization. The PDF is paper.pdf and the LaTeX source
+      is arithmetic/paper.tex. The mathematical text matches the earlier
       archive identified below. Section 16.4 compares the printed and
       formal proofs. Section 16.5 discloses AI use in the proof and code.
   - title: "Mathematical problems"
@@ -112,10 +114,6 @@ automation:
     - method: agent
       framework: "OpenAI Codex"
       tool_setup: "OpenAI Codex developed the proof and wrote the Lean and Python code."
-    - method: copilot
-      models: ["Google Gemini Neon"]
-      tool_setup: "Assisted with the exposition of the accompanying manuscript."
-  notes: "The listed maintainer is responsible for the Lean submission."
 review:
   status: "agent-reviewed"
   reviewers: ["OpenAI Codex"]
