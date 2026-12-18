@@ -42,6 +42,29 @@ import EllipticAccess261
 import SecClean261
 import OneNarrow261
 import BautinEight261
+import OvalRecover261
+import OvalTube261
+import SecRow261
+import SecCaseOne261
+import SecRepresent261
+import AscendOther261
+import DuplexStamp261
+import DuplexSurvival261
+import DuplexMembers261
+import SecDown261
+import OvalConnect261
+import SecTwoRow261
+import AscendEight261
+import OvalSecondary261
+import AscendMixedExclusion261
+import AscendApex261
+import DuplexCover261
+import DuplexOutline261
+import SctResLift261
+import DuplexPortWitness261
+import AscendMixedSafe261
+import SctCovers261
+import VaultWeak261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -393,3 +416,55 @@ set_option pp.fullNames true
 #print axioms ChamberInputs.Other.companion
 #check @ChamberInputs.twist_disappears
 #print axioms ChamberInputs.twist_disappears
+#check @Chambers.Fence.no_last
+#print axioms Chambers.Fence.no_last
+#check @Chambers.Fence.Ends.forced
+#print axioms Chambers.Fence.Ends.forced
+#check @Chambers.Fence.Ends.stays_absent
+#print axioms Chambers.Fence.Ends.stays_absent
+#check @Chambers.Fence.Fact.recover
+#print axioms Chambers.Fence.Fact.recover
+#check @Chambers.Fence.Fact.Shape.Region.join
+#print axioms Chambers.Fence.Fact.Shape.Region.join
+#check @Chambers.SecWeak.row_one
+#print axioms Chambers.SecWeak.row_one
+#check @Chambers.Ascend.no_triple
+#print axioms Chambers.Ascend.no_triple
+#check @Chambers.Ascend.plus_large
+#print axioms Chambers.Ascend.plus_large
+#check @Chambers.Ascend.plus_small
+#print axioms Chambers.Ascend.plus_small
+#check @Chambers.Dual.Tied.eighteen
+#print axioms Chambers.Dual.Tied.eighteen
+#check @Chambers.Fence.Fact.standardize
+#print axioms Chambers.Fence.Fact.standardize
+#check @Chambers.Fence.Fact.Shape.Strip.join
+#print axioms Chambers.Fence.Fact.Shape.Strip.join
+#check @Chambers.SecWeak.row_two_exact
+#print axioms Chambers.SecWeak.row_two_exact
+#check @Chambers.Bautin.eight_attached
+#print axioms Chambers.Bautin.eight_attached
+#check @Chambers.Bautin.eight_cleared
+#print axioms Chambers.Bautin.eight_cleared
+#check @Chambers.Fence.Pop.enter
+#print axioms Chambers.Fence.Pop.enter
+#check @Chambers.Fence.row_only
+#print axioms Chambers.Fence.row_only
+#check @Chambers.Fence.Parity.covered
+#print axioms Chambers.Fence.Parity.covered
+#check @Chambers.Fence.Parity.two_one
+#print axioms Chambers.Fence.Parity.two_one
+#check @Chambers.Ascend.four_frame
+#print axioms Chambers.Ascend.four_frame
+#check @Chambers.Ascend.Well.excludes
+#print axioms Chambers.Ascend.Well.excludes
+#check @ChamberInputs.positive_contact
+#print axioms ChamberInputs.positive_contact
+#check @Chambers.Fence.Fact.Shape.Stack.join
+#print axioms Chambers.Fence.Fact.Shape.Stack.join
+#check @Chambers.Fence.Fact.Shape.Shelter.fair
+#print axioms Chambers.Fence.Fact.Shape.Shelter.fair
+#check @Chambers.Fence.Port.row
+#print axioms Chambers.Fence.Port.row
+#check @Chambers.Fence.Port.realizes
+#print axioms Chambers.Fence.Port.realizes

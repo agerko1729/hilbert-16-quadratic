@@ -1,3 +1,4 @@
+import AscendRecord261
 import DivisorDual261
 
 /-! Exact order-three oscillator certificates, with fifth-degree
@@ -10,7 +11,7 @@ open Divisor
 open FourCycles.Focus.General (factor twist phase gain multiplier)
 
 set_option maxHeartbeats 4000000 in
-theorem triple02 : Birth (9/7, -4/5, -4/5) (3, 0, 1, 1) 3 := by
+theorem order02 : ThirdOrder (9/7, -4/5, -4/5) (3, 0, 1, 1) := by
   let p : Params := (9/7, -4/5, -4/5)
   let C : Quintic := ⟨
     ⟨-101/25, 909/175, 17007/4375, -23836/1875, 1418/125, 8869/140625, 3271013/765625, -2898922/196875, 94044334/6890625⟩,
@@ -51,7 +52,7 @@ theorem triple02 : Birth (9/7, -4/5, -4/5) (3, 0, 1, 1) 3 := by
     apply tab.clean5 hi C (by norm_num) hp (by simp) hr
     right; right; refine ⟨by norm_num,by norm_num,?_⟩
     simp [w0]
-  apply triple hc
+  refine ⟨hc,?_,?_,?_⟩
   · rw [(Hopf.higher_formula (first p)).1,model]
     norm_num [p,osc,u,c,h,n,d,factor,twist,phase]
   · rw [(Hopf.higher_formula (first p)).2,model]
@@ -59,5 +60,7 @@ theorem triple02 : Birth (9/7, -4/5, -4/5) (3, 0, 1, 1) 3 := by
   rw [tab.lifted]
   simp
   norm_num [p,F,u,c,h,n,d,angularTag,Binary.angularClass,Binary.delta]
+
+theorem triple02 : Birth (9/7, -4/5, -4/5) (3, 0, 1, 1) 3 := order02.gives
 
 end Chambers.Pairs

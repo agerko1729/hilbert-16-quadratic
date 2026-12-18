@@ -1,3 +1,4 @@
+import AscendRecord261
 import DivisorDual261
 
 /-! Exact order-three oscillator certificates, with fifth-degree
@@ -10,7 +11,7 @@ open Divisor
 open FourCycles.Focus.General (factor twist phase gain multiplier)
 
 set_option maxHeartbeats 4000000 in
-theorem triple05 : Birth (-4/5, 1/5, 1/5) (3, 2, 1, 1) 3 := by
+theorem order05 : ThirdOrder (-4/5, 1/5, 1/5) (3, 2, 1, 1) := by
   let p : Params := (-4/5, 1/5, 1/5)
   let C : Quintic := ⟨
     ⟨-1/5, -4/25, 157/10000, 19/125, -167/2000, -41/150000, -2669/125000, -839/50000, 2903/125000⟩,
@@ -61,7 +62,7 @@ theorem triple05 : Birth (-4/5, 1/5, 1/5) (3, 2, 1, 1) 3 := by
   have hc : Hopf.Clean (F p) 0 := by
     apply tab.clean5 hi C (by norm_num) hp (by simp) hr
     left; norm_num [p,F,u,c,h,n,d,leadingTag,Binary.leadingClass,Binary.resultant,Binary.orient]
-  apply triple hc
+  refine ⟨hc,?_,?_,?_⟩
   · rw [(Hopf.higher_formula (first p)).1,model]
     norm_num [p,osc,u,c,h,n,d,factor,twist,phase]
   · rw [(Hopf.higher_formula (first p)).2,model]
@@ -71,7 +72,7 @@ theorem triple05 : Birth (-4/5, 1/5, 1/5) (3, 2, 1, 1) 3 := by
   norm_num [p,F,u,c,h,n,d,angularTag,Binary.angularClass,Binary.delta]
 
 set_option maxHeartbeats 4000000 in
-theorem triple06 : Birth (-8/9, -3/7, -3/7) (3, 1, 2, 1) 3 := by
+theorem order06 : ThirdOrder (-8/9, -3/7, -3/7) (3, 1, 2, 1) := by
   let p : Params := (-8/9, -3/7, -3/7)
   let C : Quintic := ⟨
     ⟨-12/7, -32/21, 44642/38367, 44/21, 28/29, -103552/268569, -89284/83349, -38132/38367, -2213060/7251363⟩,
@@ -129,7 +130,7 @@ theorem triple06 : Birth (-8/9, -3/7, -3/7) (3, 1, 2, 1) 3 := by
     apply tab.clean5 hi C (by norm_num) hp (by simp) hr
     right; right; refine ⟨by norm_num,by norm_num,?_⟩
     simp [w0,w2]
-  apply triple hc
+  refine ⟨hc,?_,?_,?_⟩
   · rw [(Hopf.higher_formula (first p)).1,model]
     norm_num [p,osc,u,c,h,n,d,factor,twist,phase]
   · rw [(Hopf.higher_formula (first p)).2,model]
@@ -139,7 +140,7 @@ theorem triple06 : Birth (-8/9, -3/7, -3/7) (3, 1, 2, 1) 3 := by
   norm_num [p,F,u,c,h,n,d,angularTag,Binary.angularClass,Binary.delta]
 
 set_option maxHeartbeats 4000000 in
-theorem triple07 : Birth (1/3, -1/6, -1/6) (3, 3, 1, 0) 3 := by
+theorem order07 : ThirdOrder (1/3, -1/6, -1/6) (3, 3, 1, 0) := by
   let p : Params := (1/3, -1/6, -1/6)
   let C : Quintic := ⟨
     ⟨1/6, -1/18, 947/607500, -13/162, -171/2500, 1061/10935000, -46403/32805000, -48977/10935000, -312803/98415000⟩,
@@ -190,7 +191,7 @@ theorem triple07 : Birth (1/3, -1/6, -1/6) (3, 3, 1, 0) 3 := by
   have hc : Hopf.Clean (F p) 0 := by
     apply tab.clean5 hi C (by norm_num) hp (by simp) hr
     left; norm_num [p,F,u,c,h,n,d,leadingTag,Binary.leadingClass,Binary.resultant,Binary.orient]
-  apply triple hc
+  refine ⟨hc,?_,?_,?_⟩
   · rw [(Hopf.higher_formula (first p)).1,model]
     norm_num [p,osc,u,c,h,n,d,factor,twist,phase]
   · rw [(Hopf.higher_formula (first p)).2,model]
@@ -198,5 +199,9 @@ theorem triple07 : Birth (1/3, -1/6, -1/6) (3, 3, 1, 0) 3 := by
   rw [tab.lifted]
   simp [h01.ne,h12.ne,(h01.trans h12).ne]
   norm_num [p,F,u,c,h,n,d,angularTag,Binary.angularClass,Binary.delta]
+
+theorem triple05 : Birth (-4/5, 1/5, 1/5) (3, 2, 1, 1) 3 := order05.gives
+theorem triple06 : Birth (-8/9, -3/7, -3/7) (3, 1, 2, 1) 3 := order06.gives
+theorem triple07 : Birth (1/3, -1/6, -1/6) (3, 3, 1, 0) 3 := order07.gives
 
 end Chambers.Pairs

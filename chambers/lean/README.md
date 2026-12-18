@@ -57,15 +57,24 @@ that exhaustion.
 
 * `BinestExact261.lean` counts 2 and 1 normalized components with two
   occupied nests and leading degree zero. Their weighted total is 6.
-* `BautinEight261.lean` proves an upper bound of 8 on components
-  attached to a regular marked third-order weak focus in the specified
-  orientation. This alone does not show that all triple nests are attached.
-* `OneStrongClean261.lean` excludes neutral contacts under robust
-  persistence in the one-direction rectangular chart, with its stated
-  coefficient restrictions. `OneNarrow261.lean` gives uniqueness under
-  the opposite-trace condition. `EllipticAccess261.lean` proves access
-  to a weak endpoint from a single occupied source with one orbit in
-  the one-direction, degree-zero sector.
+* `SecRow261.lean` and `SecTwoRow261.lean` cover one direction and
+  one finite saddle with one other equilibrium. They give one normalized
+  component with one cycle and two with a pair of nested cycles.
+* `OvalOne261.lean` gives uniqueness for a single orbit with one
+  direction and two positive-index equilibria. For two occupied nests
+  in this sector, `DuplexCover261.lean` covers one orbit per nest.
+  `DuplexPortWitness261.lean` gives the two marked rows with three
+  orbits distributed 2+1. `VaultClimb261.lean` and `VaultWeak261.lean`
+  continue a nested pair to the zero-trace boundary and analyze that
+  boundary. They leave the connectedness of the pair region open here.
+* `DuplexStamp261.lean` counts 18 full components attached to the
+  simultaneous simple Hopf families. This count uses an access condition.
+* `AscendOther261.lean` and its imports give exact normalized counts
+  with one direction for the distributions 3+0, 3+1 and 1+3. They are
+  respectively 0, 1 and 1, with the marked size written first.
+  `AscendEight261.lean` gives eight components in the specified
+  orientation attached to regular weak foci of order three. Global
+  access with three directions remains open in this snapshot.
 
 ## Guide to the proof
 
@@ -114,19 +123,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-All 782 modules were built from source against the pinned development.
-The build resumed after an interruption, reusing 549 artifacts whose source,
-dependency and object hashes matched the receipts of the same isolated build.
-The remaining 233 modules, including the audit, were compiled in the final
-run. The audit checked 14,239 local declarations, including 10,765 theorems.
-The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
-The full dependency closure passed `leanchecker --fresh Audit261`.
-The [report](checked.txt) includes the statement and axiom dependencies of
-the main theorems. The replay script hashes the source inputs as
+The audit checked 21,459 local declarations, including 16,137 theorems.
+The 1,212 source modules include the audit. The last build compiled 41
+modules and reused 1,171 artifacts whose source, dependency and object
+hashes matched receipts from previous isolated builds. The independent
+`leanchecker --fresh Audit261` run replayed the full dependency closure.
+The [report](checked.txt) includes the statements and axiom dependencies
+of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-37c4b0b829297c882d1a762ce7670343f5e864d2c134e7aec3aeddbeb6ca7b04
+478ef936f9caa2908a76a2fed3a8959a18ca9d43c11a25cdc96a1b4325a8b90c
 ```
-
-This snapshot supersedes a development archive with a module name collision.
-The separate modules are `TiltThird261.lean` and `TripleThird261.lean`.

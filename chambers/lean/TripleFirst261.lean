@@ -1,3 +1,4 @@
+import AscendRecord261
 import DivisorDual261
 
 /-! Exact order-three oscillator certificates, with fifth-degree
@@ -10,7 +11,7 @@ open Divisor
 open FourCycles.Focus.General (factor twist phase gain multiplier)
 
 set_option maxHeartbeats 4000000 in
-theorem triple03 : Birth (0, -1/3, -1/3) (3, 1, 1, 0) 3 := by
+theorem order03 : ThirdOrder (0, -1/3, -1/3) (3, 1, 1, 0) := by
   let p : Params := (0, -1/3, -1/3)
   let C : Quintic := ⟨
     ⟨-1/3, 0, 1601/90000, 1/9, 1289/10000, 1207/810000, -1601/135000, 1601/270000, 6601/405000⟩,
@@ -47,7 +48,7 @@ theorem triple03 : Birth (0, -1/3, -1/3) (3, 1, 1, 0) 3 := by
   have hc : Hopf.Clean (F p) 0 := by
     apply tab.clean5 hi C (by norm_num) hp (by simp) hr
     left; norm_num [p,F,u,c,h,n,d,leadingTag,Binary.leadingClass,Binary.resultant,Binary.orient]
-  apply triple hc
+  refine ⟨hc,?_,?_,?_⟩
   · rw [(Hopf.higher_formula (first p)).1,model]
     norm_num [p,osc,u,c,h,n,d,factor,twist,phase]
   · rw [(Hopf.higher_formula (first p)).2,model]
@@ -57,7 +58,7 @@ theorem triple03 : Birth (0, -1/3, -1/3) (3, 1, 1, 0) 3 := by
   norm_num [p,F,u,c,h,n,d,angularTag,Binary.angularClass,Binary.delta]
 
 set_option maxHeartbeats 4000000 in
-theorem triple04 : Birth (-1/3, -1, -1) (3, 0, 2, 0) 3 := by
+theorem order04 : ThirdOrder (-1/3, -1, -1) (3, 0, 2, 0) := by
   let p : Params := (-1/3, -1, -1)
   let C : Quintic := ⟨
     ⟨-9/2, -3/2, 847/150, 23/4, 62/25, -2933/1800, -16093/2700, -1231/180, -29423/16200⟩,
@@ -98,7 +99,7 @@ theorem triple04 : Birth (-1/3, -1, -1) (3, 0, 2, 0) 3 := by
     apply tab.clean5 hi C (by norm_num) hp (by simp) hr
     right; right; refine ⟨by norm_num,by norm_num,?_⟩
     simp [w0]
-  apply triple hc
+  refine ⟨hc,?_,?_,?_⟩
   · rw [(Hopf.higher_formula (first p)).1,model]
     norm_num [p,osc,u,c,h,n,d,factor,twist,phase]
   · rw [(Hopf.higher_formula (first p)).2,model]
@@ -106,5 +107,8 @@ theorem triple04 : Birth (-1/3, -1, -1) (3, 0, 2, 0) 3 := by
   rw [tab.lifted]
   simp
   norm_num [p,F,u,c,h,n,d,angularTag,Binary.angularClass,Binary.delta]
+
+theorem triple03 : Birth (0, -1/3, -1/3) (3, 1, 1, 0) 3 := order03.gives
+theorem triple04 : Birth (-1/3, -1, -1) (3, 0, 2, 0) 3 := order04.gives
 
 end Chambers.Pairs

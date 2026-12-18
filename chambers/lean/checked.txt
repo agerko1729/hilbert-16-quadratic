@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 37c4b0b829297c882d1a762ce7670343f5e864d2c134e7aec3aeddbeb6ca7b04
-782 local modules, including the audit.
-Compiled 233 modules. Reused 549 local modules.
+Local SHA-256 478ef936f9caa2908a76a2fed3a8959a18ca9d43c11a25cdc96a1b4325a8b90c
+1212 local modules, including the audit.
+Compiled 41 modules. Reused 1171 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 14239 declarations including 10765 theorems from 781 modules.
+Checked 21459 declarations including 16137 theorems from 1211 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -747,3 +747,146 @@ Chambers.Binest.exact_six : 2 * (Cardinal.mk ↑(Chambers.Binest.subset 1) + Car
             iteratedDeriv 2 (FourCycles.rayReturn p.field a) x < 0 →
               ∀ᶠ (z : ℝ × ℝ) in nhds (0, x), z.1 < 0 → FourCycles.rayReturn (p.twist z.1).field a z.2 < z.2
 'ChamberInputs.twist_disappears' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.no_last : ∀ {m n : Chambers.Plane} {a b : ℝ} {p : ℝ → Chambers.Offset.Raw},
+  (Continuous fun t => (p t).make) →
+    (∀ (x t : ℝ), p (x + t) = Chambers.Fence.shear (p x) t) →
+      (∀ t ∈ Set.Icc a b, Chambers.Fence.Ends (p t) m n) →
+        (∀ t ∈ Set.Icc a b, 0 < Chambers.tr (p t).make n) →
+          ¬Chambers.Fence.Carries (p b) n → ∀ t ∈ Set.Icc a b, ¬Chambers.Fence.Carries (p t) n
+'Chambers.Fence.no_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Ends.forced : ∀ {p : Chambers.Offset.Raw} {m n : Chambers.Plane},
+  Chambers.Fence.Ends p m n → 0 < Chambers.tr p.make m → Chambers.Fence.Carries p m
+'Chambers.Fence.Ends.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Ends.stays_absent : ∀ {p : Chambers.Offset.Raw} {m n : Chambers.Plane},
+  Chambers.Fence.Ends p m n →
+    Chambers.tr p.make n ≠ 0 →
+      ¬Chambers.Fence.Carries p n →
+        ∀ᶠ (g : Chambers.Coeff) in nhds p.make,
+          ∀ (k : Chambers.Offset.Raw), k.make = g → ∀ (u : Chambers.Plane), u.2 < 0 → ¬Chambers.Fence.Carries k u
+'Chambers.Fence.Ends.stays_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Fact.recover : ∀ {p : Chambers.Offset.Raw} {n : Chambers.Plane},
+  Chambers.Fence.Ends p Chambers.Fence.Fact.M n → ∃ u, u.Base ∧ p.B ^ 2 < u.width ∧ u.N = n ∧ u.curve p.B = p
+'Chambers.Fence.Fact.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Fact.Shape.Region.join : ∀ {i : Bool} {u v : Chambers.Fence.Fact.Shape} {b c : ℝ},
+  Chambers.Fence.Fact.Shape.Region i u b → Chambers.Fence.Fact.Shape.Region i v c → JoinedIn Chambers.U (u.F b) (v.F c)
+'Chambers.Fence.Fact.Shape.Region.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.SecWeak.row_one : ∀ {x y : ↑Chambers.SecWeak.Row},
+  Chambers.profile ↑x = (1, 1, 1, 0) →
+    Chambers.profile ↑y = (1, 1, 1, 0) →
+      (Chambers.Affine.sizes (↑x) 0).2 = 1 →
+        (Chambers.Affine.sizes (↑y) 0).2 = 1 → ConnectedComponents.mk x = ConnectedComponents.mk y
+'Chambers.SecWeak.row_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.no_triple : Chambers.Affine.bins 1 Chambers.Affine.equalCounts (3, 3) = 0
+'Chambers.Ascend.no_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.plus_large : Chambers.Affine.bins 1 Chambers.Affine.unequalCounts (4, 3) = 1
+'Chambers.Ascend.plus_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.plus_small : Chambers.Affine.bins 1 Chambers.Affine.unequalCounts (4, 1) = 1
+'Chambers.Ascend.plus_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Dual.Tied.eighteen : 2 *
+    (Cardinal.mk ↑(Chambers.Dual.Tied.subset 1) + Cardinal.mk ↑(Chambers.Dual.Tied.subset (-1))) =
+  18
+'Chambers.Dual.Tied.eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Fact.standardize : ∀ {p : Chambers.Offset.Raw} {m n : Chambers.Plane},
+  Chambers.Fence.Ends p m n →
+    p.make ∈ Chambers.U →
+      ∃ u b a,
+        u.Base ∧
+          b ^ 2 < u.width ∧
+            0 < a ∧
+              b = a * m.2 * p.B ∧
+                JoinedIn Chambers.U p.make (u.F b) ∧
+                  Chambers.Affine.sizes p.make m = Chambers.Affine.sizes (u.F b) Chambers.Fence.Fact.M ∧
+                    Chambers.Affine.sizes p.make n = Chambers.Affine.sizes (u.F b) u.N ∧
+                      Chambers.tr (u.F b) Chambers.Fence.Fact.M = a * Chambers.tr p.make m ∧
+                        Chambers.tr (u.F b) u.N = a * Chambers.tr p.make n
+'Chambers.Fence.Fact.standardize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Fact.Shape.Strip.join : ∀ {u v : Chambers.Fence.Fact.Shape} {b c : ℝ},
+  u.Strip b →
+    u.F b ∈ Chambers.U → u.Alone b → v.Strip c → v.F c ∈ Chambers.U → v.Alone c → JoinedIn Chambers.U (u.F b) (v.F c)
+'Chambers.Fence.Fact.Shape.Strip.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.SecWeak.row_two_exact : (ConnectedComponents.mk '' Chambers.SecWeak.doubles).encard = 2
+'Chambers.SecWeak.row_two_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Bautin.eight_attached : Cardinal.mk ↑Chambers.Bautin.attached = 8
+'Chambers.Bautin.eight_attached' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Bautin.eight_cleared : Cardinal.mk (ConnectedComponents ↑Chambers.Bautin.Cleared) = 8
+'Chambers.Bautin.eight_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Pop.enter : ∀ {f : Chambers.Coeff} {m : Chambers.Plane},
+  Chambers.Fence.Pop f →
+    Chambers.vel f m = 0 →
+      0 < Chambers.tr f m →
+        Chambers.Affine.CW f m →
+          ∃ p r s,
+            Chambers.Fence.Ends p r s ∧
+              p.make ∈ Chambers.U ∧
+                (JoinedIn Chambers.U f p.make ∧
+                    0 < Chambers.tr p.make s ∧ Chambers.Affine.sizes p.make s = Chambers.Affine.sizes f m ∨
+                  JoinedIn Chambers.U f (Chambers.reflect p.make) ∧
+                    0 < Chambers.tr p.make r ∧ Chambers.Affine.sizes p.make r = Chambers.Affine.sizes f m)
+'Chambers.Fence.Pop.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.row_only : ∀ {x y : ↑(Chambers.Affine.sourceFields 1 Chambers.Affine.equalCounts)},
+  Chambers.Fence.Pop ↑x →
+    Chambers.Fence.Pop ↑y →
+      Chambers.Affine.sizes (↑x) 0 = (1, 1) →
+        Chambers.Affine.sizes (↑y) 0 = (1, 1) → ConnectedComponents.mk x = ConnectedComponents.mk y
+'Chambers.Fence.row_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Parity.covered : ∀ {x : ↑(Chambers.Dual.Fields 1)},
+  Chambers.leadingTag ↑x = 2 →
+    (Chambers.Zeros.saddles ↑x).ncard = 0 →
+      Chambers.Affine.sizes (↑x) 0 = (2, 1) → ConnectedComponents.mk x ∈ Chambers.Dual.Tied.subset 1
+'Chambers.Fence.Parity.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Parity.two_one : ∀ {p : Chambers.Offset.Raw} {m n : Chambers.Plane},
+  Chambers.Fence.Ends p m n →
+    p.make ∈ Chambers.U →
+      Chambers.Affine.sizes p.make m = (3, 2) →
+        0 < p.B ∧ Chambers.tr p.make m < 0 ∧ Chambers.tr p.make n < 0 ∧ Chambers.Affine.sizes p.make n = (3, 1)
+'Chambers.Fence.Parity.two_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.four_frame : ∀ {m : Chambers.Plane} {x : ↑Chambers.U},
+  (↑x, m) ∈ Chambers.Bautin.Lane →
+    Chambers.angularTag ↑x = 3 →
+      (Chambers.field ↑x).cycles.encard = 4 →
+        ∃ p a,
+          Nonempty (Chambers.Ascend.Stack p a) ∧
+            Chambers.Ascend.LargerSide p ∧
+              0 ≤ p.β ∧
+                p.field.cycles.encard = 4 ∧ JoinedIn Chambers.U (↑x) (Chambers.reflect (Chambers.Bautin.model p))
+'Chambers.Ascend.four_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Well.excludes : ∀ {p : FourCycles.Params} {m : Chambers.Plane} {x : ℝ},
+  Chambers.Ascend.Well p m →
+    (Chambers.Limit.fixed (Chambers.Bautin.model p)).Finite →
+      FourCycles.One.Stable.Cross p m x →
+        (∀ (y : ℝ), x ≤ y → FourCycles.One.Stable.Cross p m y → deriv (FourCycles.Confinement.delta p.field m) y < 0) →
+          ∀ (u : Chambers.Bautin.Sky.Flight p), False
+'Chambers.Ascend.Well.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ChamberInputs.positive_contact : ∀ {p : FourCycles.DoubleParams} {a : FourCycles.Plane} {x : ℝ}
+  {G : Set FourCycles.Plane} {P : ℝ → ℝ} {r : ℝ},
+  p.regular →
+    0 < p.q →
+      p.q < 1 →
+        p.L < 0 →
+          p.field.eval a = 0 →
+            0 < a.2 →
+              p.field.trace a < 0 →
+                FourCycles.Surrounds G a →
+                  FourCycles.ReturnAt p.field G P r →
+                    deriv P r = 1 →
+                      0 < x →
+                        FourCycles.launch a x ∈ G →
+                          iteratedDeriv 2 (FourCycles.rayReturn p.field a) x < 0 ∧
+                            ∀ (H : FourCycles.Orbit), p.field.PeriodicOrbit H → FourCycles.Surrounds H a → G = H
+'ChamberInputs.positive_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Fact.Shape.Stack.join : ∀ {u : Chambers.Fence.Fact.Shape} {a b : ℝ},
+  u.Stack a → u.F a ∈ Chambers.U → b ∈ Set.Ico a u.start → JoinedIn Chambers.U (u.F a) (u.F b)
+'Chambers.Fence.Fact.Shape.Stack.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Fact.Shape.Shelter.fair : ∀ {u : Chambers.Fence.Fact.Shape},
+  u.Shelter → Chambers.Hopf.first (u.F u.start) Chambers.Fence.Fact.M ≠ 0 → Chambers.TraceWall.Fair (u.F u.start)
+'Chambers.Fence.Fact.Shape.Shelter.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Port.row : ∀ {x y : ↑(Chambers.Dual.Fields 1)},
+  Chambers.Fence.Pop ↑x →
+    Chambers.Fence.Pop ↑y →
+      Chambers.Affine.sizes (↑x) 0 = (3, 2) ∨ Chambers.Affine.sizes (↑x) 0 = (3, 1) →
+        Chambers.Affine.sizes (↑x) 0 = Chambers.Affine.sizes (↑y) 0 →
+          ConnectedComponents.mk x = ConnectedComponents.mk y
+'Chambers.Fence.Port.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Fence.Port.realizes : ∃ x y,
+  Chambers.Hopf.row x = Chambers.Fence.Port.tag 1 ∧ Chambers.Hopf.row y = Chambers.Fence.Port.tag 2
+'Chambers.Fence.Port.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
