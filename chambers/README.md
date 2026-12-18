@@ -2,6 +2,8 @@
 
 [Read the manuscript (PDF, 540 pages)](paper.pdf) · [Download the LaTeX source and ancillary files](source.zip) · [Lean source and verification instructions](lean/)
 
+[261 portraits (PDF)](portraits.pdf) · [Page index](atlas/index.tsv) · [How to read and reproduce the drawings](atlas/)
+
 For each real planar vector field of degree at most two, consider its Poincaré
 compactification. Exclude nonhyperbolic equilibria, neutral periodic orbits,
 and **closed directed** chains of saddle connections. Take the closure of this

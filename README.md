@@ -8,6 +8,8 @@
 
 [Chamber-count manuscript (PDF)](chambers/paper.pdf) · [Sources and proof status](chambers/) · [Lean development](chambers/lean/)
 
+[261 phase portraits (PDF)](chambers/portraits.pdf) · [Guide and page index](chambers/atlas/)
+
 The separate manuscript *The cycle discriminant of planar quadratic vector fields*
 argues for exactly **261 connected components** of a specified open subset of
 the twelve-dimensional coefficient space. The Lean development is **in progress**.
