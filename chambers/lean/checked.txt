@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 478ef936f9caa2908a76a2fed3a8959a18ca9d43c11a25cdc96a1b4325a8b90c
-1212 local modules, including the audit.
-Compiled 41 modules. Reused 1171 local modules.
+Local SHA-256 7bb748e62828e9a487c1da12954db73b2a2f9384529c3070ceb69feba0b9d01b
+1431 local modules, including the audit.
+Compiled 220 modules. Reused 1211 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 21459 declarations including 16137 theorems from 1211 modules.
+Checked 24930 declarations including 18679 theorems from 1430 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -890,3 +890,49 @@ Chambers.Bautin.eight_cleared : Cardinal.mk (ConnectedComponents ↑Chambers.Bau
 Chambers.Fence.Port.realizes : ∃ x y,
   Chambers.Hopf.row x = Chambers.Fence.Port.tag 1 ∧ Chambers.Hopf.row y = Chambers.Fence.Port.tag 2
 'Chambers.Fence.Port.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Vault.row_only : ∀ {x y : ↑(Chambers.Affine.sourceFields 1 Chambers.Affine.equalCounts)},
+  Chambers.Fence.Pop ↑x →
+    Chambers.Fence.Pop ↑y →
+      Chambers.Affine.sizes (↑x) 0 = (2, 2) →
+        Chambers.Affine.sizes (↑y) 0 = (2, 2) → ConnectedComponents.mk x = ConnectedComponents.mk y
+'Chambers.Fence.Vault.row_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ChamberInputs.Flank.unique : ∀ {p : FourCycles.DoubleParams} {m n : FourCycles.Plane},
+  p.regular →
+    p.q < 0 ∨ 1 < p.q →
+      p.L < -1 / (4 * (1 + 2 * p.q) ^ 2) →
+        p.field.eval m = 0 →
+          0 < m.2 →
+            p.field.trace m ≠ 0 → p.field.eval n = 0 → 0 < n.2 → 0 < p.field.trace n → (p.field.nest m).Subsingleton
+'ChamberInputs.Flank.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Flank.display : ∀ {k l : ℕ} {x : ↑Chambers.Flank.Row},
+  Chambers.profile ↑x = (1, 2, k, l) →
+    k + l = 2 → Chambers.Affine.sizes (↑x) 0 = (2, 2) → ∃ v t, v.Full t ∧ JoinedIn Chambers.U (↑x) (-v.F t)
+'Chambers.Flank.display' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Flank.Well.Fork.bound : ∀ {v : Chambers.Flank.Well} {t : ℝ} (w : v.Fork t),
+  v.Base → v.p ≠ 1 → Chambers.Affine.occupied (v.F t) v.M → v.p * (w.l - 1) < 1
+'Chambers.Flank.Well.Fork.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Base.frontHigh.final_case : ∀ {f : Chambers.Coeff},
+  Chambers.Sct.Base.frontHigh f → Chambers.Sct.Base.negativeAccess f ∨ Chambers.Sct.Base.smallBend f
+'Chambers.Sct.Base.frontHigh.final_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.four_reaches : Chambers.Ascend.Reaches 4
+'Chambers.Ascend.four_reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.minus_large : Chambers.Affine.bins (-1) Chambers.Affine.unequalCounts (4, 3) = 1
+'Chambers.Ascend.minus_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.minus_small : Chambers.Affine.bins (-1) Chambers.Affine.unequalCounts (4, 1) = 1
+'Chambers.Ascend.minus_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Dual.exact_nine : Chambers.Affine.countTwo 1 = 9
+'Chambers.Dual.exact_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.two_nests_plus : Chambers.Affine.plusCount Chambers.Affine.unequalCounts = 9
+'Chambers.two_nests_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.exact_iff_three_centered : Chambers.ExactCount ↔
+  Chambers.Affine.countOne 1 ≤ 13 ∧ Chambers.Affine.countOne (-1) ≤ 34 ∧ Chambers.Affine.countTwo (-1) ≤ 8
+'Chambers.exact_iff_three_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.exact_iff_three : Chambers.ExactCount ↔
+  Chambers.Affine.plusCount Chambers.Affine.equalCounts ≤ 13 ∧
+    Chambers.Affine.minusCount Chambers.Affine.equalCounts ≤ 34 ∧
+      Chambers.Affine.minusCount Chambers.Affine.unequalCounts ≤ 8
+'Chambers.exact_iff_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.two_nests_minus_sufficient : Chambers.Affine.bins (-1) Chambers.Affine.unequalCounts (2, 1) ≤ 4 →
+  Chambers.Affine.bins (-1) Chambers.Affine.unequalCounts (3, 2) ≤ 1 →
+    Chambers.Affine.bins (-1) Chambers.Affine.unequalCounts (3, 1) ≤ 1 → Chambers.Affine.countTwo (-1) ≤ 8
+'Chambers.two_nests_minus_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]

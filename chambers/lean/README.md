@@ -6,7 +6,7 @@ This source package establishes **at least 261 connected components**. It leaves
 the equality open in Lean. The conclusion of `Chambers.lower261` is
 `261 ≤ Chambers.B2`, with no hypotheses. The type of `Chambers.ExactCount`
 is `Prop`. Its definition records the desired equality. The declaration
-`Chambers.exact_iff_occupied` reduces that equality to four explicit coverage
+`Chambers.exact_iff_three` reduces that equality to three explicit coverage
 bounds on real parameter sets.
 
 ## What is counted
@@ -30,13 +30,13 @@ that excludes every saddle connection.
 In `Expansion261.lean` the unconditional identity `Affine.normalized_count`
 splits the count as follows.
 
-| Parameter set | Checked lower bound | Weight |
+| Parameter set | Checked count or lower bound | Weight |
 |---|---:|---:|
 | No periodic orbit | 39 | 1 |
-| One occupied nest, one angular direction | 13 | 4 |
-| One occupied nest, three angular directions | 34 | 4 |
+| One occupied nest, one angular direction | ≥ 13 | 4 |
+| One occupied nest, three angular directions | ≥ 34 | 4 |
 | Two occupied nests, one angular direction | 9 | 2 |
-| Two occupied nests, three angular directions | 8 | 2 |
+| Two occupied nests, three angular directions | ≥ 8 | 2 |
 
 A nest consists of the cycles enclosing a given equilibrium. The marked
 normalization selects the origin, trace one and one rotation sign. The
@@ -48,33 +48,35 @@ action. The five lower bounds give `39 + 4(13 + 34) + 2(9 + 8) = 261`.
 
 `ExactIff261.lean` proves the equivalence even if a parameter set were
 to have infinitely many components. `EmptyExact261.lean` proves that exactly 39 chambers contain no orbit.
-`ExactRest261.lean` removes that bound from the equivalence. The other
-four upper bounds remain open in this snapshot. Jointly they would show that the representatives
-exhaust the components. Local constancy of the orbit counts does not give
-that exhaustion.
+The theorem `Dual.exact_nine` in `CrowdNine261.lean` gives exactly nine
+normalized components with two occupied nests and one direction at infinity.
+Their weight of two gives 18 components in the full space.
 
-## Partial coverage of the occupied families
+In `ExactThreeBounds261.lean` the theorem `Chambers.exact_iff_three`
+proves that `B2 = 261` is equivalent to the three matching upper bounds
+13, 34 and 8 on the five-dimensional families. Each one is still open.
+Local constancy of cycle counts alone would not establish coverage.
 
+## Further coverage of the occupied families
+
+* `AscendFour261.lean` and its imports give exactly one normalized
+  component for each of 3+1 and 1+3, for either number of directions.
+  With weight two these account for all eight four-cycle components.
+  `AscendOther261.lean` excludes 3+0 with one direction.
 * `BinestExact261.lean` counts 2 and 1 normalized components with two
   occupied nests and leading degree zero. Their weighted total is 6.
 * `SecRow261.lean` and `SecTwoRow261.lean` cover one direction and
   one finite saddle with one other equilibrium. They give one normalized
   component with one cycle and two with a pair of nested cycles.
-* `OvalOne261.lean` gives uniqueness for a single orbit with one
-  direction and two positive-index equilibria. For two occupied nests
-  in this sector, `DuplexCover261.lean` covers one orbit per nest.
-  `DuplexPortWitness261.lean` gives the two marked rows with three
-  orbits distributed 2+1. `VaultClimb261.lean` and `VaultWeak261.lean`
-  continue a nested pair to the zero-trace boundary and analyze that
-  boundary. They leave the connectedness of the pair region open here.
+* `OvalOne261.lean` and `VaultRow261.lean` give uniqueness for one
+  occupied nest with one or two cycles, one direction and two
+  positive-index equilibria.
+* `FlankDisplay261.lean` reduces nested pairs with one direction,
+  four finite equilibria and leading degree zero to a split coordinate
+  chart. `FlankMean261.lean` bounds a damping root in that chart.
+  Connectivity of the pair region is still open here.
 * `DuplexStamp261.lean` counts 18 full components attached to the
   simultaneous simple Hopf families. This count uses an access condition.
-* `AscendOther261.lean` and its imports give exact normalized counts
-  with one direction for the distributions 3+0, 3+1 and 1+3. They are
-  respectively 0, 1 and 1, with the marked size written first.
-  `AscendEight261.lean` gives eight components in the specified
-  orientation attached to regular weak foci of order three. Global
-  access with three directions remains open in this snapshot.
 
 ## Guide to the proof
 
@@ -123,14 +125,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 21,459 local declarations, including 16,137 theorems.
-The 1,212 source modules include the audit. The last build compiled 41
-modules and reused 1,171 artifacts whose source, dependency and object
+The audit checked 24,930 local declarations, including 18,679 theorems.
+The 1,431 source modules include the audit. The last build compiled 220
+modules and reused 1,211 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-478ef936f9caa2908a76a2fed3a8959a18ca9d43c11a25cdc96a1b4325a8b90c
+7bb748e62828e9a487c1da12954db73b2a2f9384529c3070ceb69feba0b9d01b
 ```

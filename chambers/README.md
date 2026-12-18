@@ -23,9 +23,12 @@ separatrices can persist within a chamber.
 ## Formal proof status on 18 December 2026
 
 The upper bound of 261 is **open in Lean**. The [lower-bound theorem](lean/Sum261261.lean)
-has no hypotheses. The [exact count for fields without periodic orbits](lean/EmptyExact261.lean)
-and the [reduction to four remaining upper bounds](lean/ExactRest261.lean)
-are part of the same development. [Problem261.lean](lean/Problem261.lean)
+has no hypotheses. The exact counts include
+[39 chambers without cycles](lean/EmptyExact261.lean),
+[18 with two occupied nests and one direction at infinity](lean/CrowdNine261.lean),
+and [8 with four cycles](lean/AscendFour261.lean). The last two categories
+overlap. The [remaining three upper bounds](lean/ExactThreeBounds261.lean)
+are equivalent jointly to the target equality. [Problem261.lean](lean/Problem261.lean)
 defines the coefficient space, the events and the target. Defining
 `Chambers.ExactCount` as a proposition does not prove it.
 

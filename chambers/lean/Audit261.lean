@@ -65,6 +65,10 @@ import DuplexPortWitness261
 import AscendMixedSafe261
 import SctCovers261
 import VaultWeak261
+import VaultRow261
+import FlankMean261
+import SctCutPass261
+import ExactThreeBounds261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -468,3 +472,29 @@ set_option pp.fullNames true
 #print axioms Chambers.Fence.Port.row
 #check @Chambers.Fence.Port.realizes
 #print axioms Chambers.Fence.Port.realizes
+#check @Chambers.Fence.Vault.row_only
+#print axioms Chambers.Fence.Vault.row_only
+#check @ChamberInputs.Flank.unique
+#print axioms ChamberInputs.Flank.unique
+#check @Chambers.Flank.display
+#print axioms Chambers.Flank.display
+#check @Chambers.Flank.Well.Fork.bound
+#print axioms Chambers.Flank.Well.Fork.bound
+#check @Chambers.Sct.Base.frontHigh.final_case
+#print axioms Chambers.Sct.Base.frontHigh.final_case
+#check @Chambers.Ascend.four_reaches
+#print axioms Chambers.Ascend.four_reaches
+#check @Chambers.Ascend.minus_large
+#print axioms Chambers.Ascend.minus_large
+#check @Chambers.Ascend.minus_small
+#print axioms Chambers.Ascend.minus_small
+#check @Chambers.Dual.exact_nine
+#print axioms Chambers.Dual.exact_nine
+#check @Chambers.two_nests_plus
+#print axioms Chambers.two_nests_plus
+#check @Chambers.exact_iff_three_centered
+#print axioms Chambers.exact_iff_three_centered
+#check @Chambers.exact_iff_three
+#print axioms Chambers.exact_iff_three
+#check @Chambers.two_nests_minus_sufficient
+#print axioms Chambers.two_nests_minus_sufficient
