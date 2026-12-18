@@ -105,6 +105,11 @@ import HoldReach261
 import AscendBasinLand261
 import StrandPairEnd261
 import AscendDuetCap261
+import HoldView261
+import AscendDuets261
+import SkiesBoth261
+import SkiesEastern261
+import ReedSingleEnd261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -660,3 +665,17 @@ set_option pp.fullNames true
 #print axioms Chambers.Sct.doubles_count
 #check @Chambers.Sct.doubles_compare
 #print axioms Chambers.Sct.doubles_compare
+#check @Chambers.Sct.Hold.land
+#print axioms Chambers.Sct.Hold.land
+#check @Chambers.Sct.Hold.Stop.either
+#print axioms Chambers.Sct.Hold.Stop.either
+#check @Chambers.Sct.Hold.tract_apex
+#print axioms Chambers.Sct.Hold.tract_apex
+#check @Chambers.Ascend.Duets.three_dual_upper
+#print axioms Chambers.Ascend.Duets.three_dual_upper
+#check @Chambers.Skies.Pop.reached
+#print axioms Chambers.Skies.Pop.reached
+#check @Chambers.Sct.singles_count
+#print axioms Chambers.Sct.singles_count
+#check @Chambers.Skies.East.mixed
+#print axioms Chambers.Skies.East.mixed

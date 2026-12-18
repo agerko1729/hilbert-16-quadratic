@@ -35,6 +35,9 @@ and rotation is fixed. Space and time reversal give four in that family.
 
 For three directions at infinity, one finite saddle, one source and
 two nested cycles, there are [exactly two normalized components](lean/StrandPairEnd261.lean).
+With a single cycle in that family there is [exactly one](lean/ReedSingleEnd261.lean).
+For three directions with three cycles occupying two nests, Lean also
+proves [coverage for both marked nest sizes](lean/AscendDuets261.lean).
 For one direction, [one access question](lean/SectorOneRest261.lean)
 remains in the single-nest count of 13.
 

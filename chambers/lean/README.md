@@ -105,6 +105,21 @@ Local constancy of cycle counts alone would not establish coverage.
   `HoldStart261.lean` connects the original chamber to that
   family. `HoldReach261.lean` transports the chamber through a
   short displacement even at a limit of reachable parameters.
+  `HoldBest261.lean` and `HoldGate261.lean` reduce the possible
+  endpoints to vanishing of the first focus coefficient or a double
+  angular root. The invariant-line endpoint is excluded.
+* `ReedSingleEnd261.lean` proves `Sct.singles_count`. For three
+  directions, a single finite saddle and a single source, there is
+  just one normalized chamber with one cycle.
+* `AscendDuets261.lean` proves `Ascend.Duets.three_dual_upper`.
+  For three directions and three cycles in two nests, there is at
+  most one normalized chamber for each marked nest size. The lower
+  bounds in `Dual.eight_minus` come from representatives with both
+  sizes. The 1+1 case still requires a covering argument.
+* `SkiesBoth261.lean` and `SkiesEastern261.lean` develop the
+  three-direction case of leading degree two with four equilibria.
+  See `Skies.Pop.reached` and `Skies.East.mixed` for the precise
+  hypotheses on the occupied nests.
 * `StrandPairEnd261.lean` proves `Sct.doubles_count`. For three
   directions, one finite saddle, one source and two cycles around
   that source, exactly two normalized components occur. The proof
@@ -164,14 +179,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 37,370 local declarations, including 27,590 theorems.
-The 2,129 source modules include the audit. The last build compiled 96
-modules and reused 2,033 artifacts whose source, dependency and object
+The audit checked 40,131 local declarations, including 29,725 theorems.
+The 2,308 source modules include the audit. The last build compiled 180
+modules and reused 2,128 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-e74d5668bc1af67d12d7c0f71f0a9c1f1a2a7cd18a9dad8035b1c2cc75385640
+e8f04ad01206a3fe2cfb79c2ccc927d75407252fc213877c1a2bd42260e772c7
 ```

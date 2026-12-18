@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 e74d5668bc1af67d12d7c0f71f0a9c1f1a2a7cd18a9dad8035b1c2cc75385640
-2129 local modules, including the audit.
-Compiled 96 modules. Reused 2033 local modules.
+Local SHA-256 e8f04ad01206a3fe2cfb79c2ccc927d75407252fc213877c1a2bd42260e772c7
+2308 local modules, including the audit.
+Compiled 180 modules. Reused 2128 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 37370 declarations including 27590 theorems from 2128 modules.
+Checked 40131 declarations including 29725 theorems from 2307 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -1265,3 +1265,24 @@ Chambers.Sct.doubles_count : (ConnectedComponents.mk '' Chambers.Sct.doubles).en
     y ∈ Chambers.Sct.doubles →
       Chambers.Sct.bit x = Chambers.Sct.bit y → ConnectedComponents.mk x = ConnectedComponents.mk y
 'Chambers.Sct.doubles_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Hold.land : ∀ {f : Chambers.Coeff} {P : Chambers.Sct.Base},
+  Chambers.Sct.Hold.state f P → ∃ Q s, Chambers.Sct.Hold.Stop f Q s
+'Chambers.Sct.Hold.land' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Hold.Stop.either : ∀ {f : Chambers.Coeff} {P : Chambers.Sct.Base} {r : ℝ},
+  Chambers.Sct.Hold.Stop f P r → P.first = 0 ∨ Chambers.Sct.Rich.surplus P r = 0
+'Chambers.Sct.Hold.Stop.either' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Hold.tract_apex : ∀ {P : Chambers.Sct.Base} {r : ℝ},
+  Chambers.Sct.Rich.Tract P r → Chambers.Sct.Hold.Apex (Chambers.Sct.reverse P.W)
+'Chambers.Sct.Hold.tract_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.Duets.three_dual_upper : Chambers.Affine.bins (-1) Chambers.Affine.unequalCounts (3, 2) ≤ 1 ∧
+  Chambers.Affine.bins (-1) Chambers.Affine.unequalCounts (3, 1) ≤ 1
+'Chambers.Ascend.Duets.three_dual_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.Pop.reached : ∀ {x : ↑(Chambers.Dual.Fields (-1))},
+  Chambers.Skies.Pop ↑x → ConnectedComponents.mk x ∈ Chambers.Dual.Tied.subset (-1)
+'Chambers.Skies.Pop.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Sct.singles_count : (ConnectedComponents.mk '' Chambers.Sct.singles).encard = 1
+'Chambers.Sct.singles_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.East.mixed : ∀ {x y : ↑Chambers.Skies.Family},
+  Chambers.Skies.East x Bool.false →
+    Chambers.Skies.East y Bool.false → ConnectedComponents.mk x = ConnectedComponents.mk y
+'Chambers.Skies.East.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
