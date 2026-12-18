@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 fd550aa804fe94c876e9dc44d11968a9ee567f16fc6947d6bf91d2e97d4cdcb8
-1949 local modules, including the audit.
-Compiled 165 modules. Reused 1784 local modules.
+Local SHA-256 72d7cfbbacca2dda1e78701db53369dc9e56a30854fb7f75dabd2a3a1b9e846c
+2034 local modules, including the audit.
+Compiled 86 modules. Reused 1948 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 34249 declarations including 25347 theorems from 1948 modules.
+Checked 35578 declarations including 26254 theorems from 2033 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -1154,3 +1154,67 @@ Chambers.Twin.Branch.Mixed.exact_one : Chambers.Twin.Branch.Mixed.included.encar
 @Chambers.Sct.Jump.Wire.pair_weak : ∀ {f : Chambers.Coeff},
   f ∈ Chambers.Sct.PairModel → Chambers.Sct.Jump.Wire.WeakGate f
 'Chambers.Sct.Jump.Wire.pair_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Crowd.mixed_single : ∀ {x y : ↑Chambers.SecWeak.Row},
+  Chambers.profile ↑x = (1, 1, 2, 1) →
+    Chambers.profile ↑y = (1, 1, 2, 1) →
+      Chambers.Affine.sizes (↑x) 0 = (1, 1) →
+        Chambers.Affine.sizes (↑y) 0 = (1, 1) → ConnectedComponents.mk x = ConnectedComponents.mk y
+'Chambers.Fence.Crowd.mixed_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.OneOrbit.Plus.of_survivors : Chambers.OneOrbit.Plus.Closes → Chambers.Affine.countOne 1 = 13
+'Chambers.OneOrbit.Plus.of_survivors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Twin.Branch.Survivor.prime : ∀ {a : Chambers.Twin.Pair} {e : ℝ},
+  Chambers.Twin.Branch.Survivor a e → ∃ w c d, w.Prime ∧ w.link.Ling ∧ 0 < c ∧ 0 < d ∧ w.link = a.swing.stretch c d
+'Chambers.Twin.Branch.Survivor.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Hold.Apex.safe : ∀ {f : Chambers.Coeff},
+  Chambers.Sct.Hold.Apex f → Chambers.Node.Elliptic.Protected f → ¬Chambers.circuit f
+'Chambers.Sct.Hold.Apex.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Hold.Apex.traced : ∀ {f : Chambers.Coeff},
+  Chambers.Sct.Hold.Apex f → Chambers.Sct.Hold.Pressed f → Chambers.Node.Elliptic.Traced f
+'Chambers.Sct.Hold.Apex.traced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Basin.Peak.restricted_zero : ∀ {p : FourCycles.Params} {E : ℝ} (h : Chambers.Ascend.Basin.Peak p E),
+  E ≤ Chambers.Ascend.Basin.floor p →
+    E ≤ Chambers.Ascend.Basin.cutoff p →
+      ¬Chambers.circuit (Chambers.Bautin.model h.chart) →
+        Chambers.Ascend.Basin.Support h.chart → Chambers.Hopf.first (Chambers.Bautin.model h.chart) h.src = 0
+'Chambers.Ascend.Basin.Peak.restricted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Basin.Area.slow : ∀ {p : FourCycles.Params} {v : ℝ},
+  Chambers.Ascend.Basin.Area p →
+    Chambers.Ascend.Basin.Crash p v →
+      ∀ {m : Chambers.Ascend.Joint.Maps} {D : Chambers.Ascend.Point → ℝ} {u : Chambers.Ascend.Point},
+        Chambers.Ascend.Joint.Regular m p D u →
+          0 < FourCycles.Variation.κ p →
+            0 < Chambers.Ascend.Motion.col D Chambers.Ascend.bias u →
+              u.2 = Chambers.Ascend.base p →
+                D u = 0 →
+                  Chambers.Ascend.Motion.col D Chambers.Ascend.rad u = 0 →
+                    Chambers.Ascend.Basin.speed p v (Chambers.Ascend.Joint.pure p).2 *
+                        Chambers.Ascend.Motion.col D Chambers.Ascend.bias u <
+                      v ^ 2 * Chambers.Ascend.Motion.col D (Chambers.Ascend.Joint.pure p) u
+'Chambers.Ascend.Basin.Area.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Basin.Shear.clear : ∀ {p : FourCycles.Params} {s : ℝ} {m : Chambers.Plane}
+  (t : Chambers.Ascend.Stack p m),
+  1 < p.A →
+    0 < s →
+      s ≤ 1 →
+        Chambers.Bautin.model p ∈ Chambers.U →
+          p.field.trace m < 0 →
+            0 ≤ p.C →
+              Chambers.Ascend.Basin.Area (Chambers.Ascend.Basin.Shear.push p s) →
+                Chambers.Ascend.Basin.Clear (Chambers.Ascend.Basin.Shear.push p s)
+'Chambers.Ascend.Basin.Shear.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Jump.Wire.Panel.emits : ∀ {v : Chambers.Sct.Jump.Site} {c : Chambers.Sct.Jump.Knot v}
+  (p : Chambers.Sct.Jump.Wire.Panel v c) {P : Set Chambers.Plane},
+  P ∈ nhds (p.S.a v) →
+    ∀ᶠ (w : Chambers.Sct.Jump.Site) in nhds v,
+      0 < p.gap w → ∃ G, (Chambers.Sct.Jump.decode w).field.PeriodicOrbit G ∧ Set.Nonempty (G ∩ P)
+'Chambers.Sct.Jump.Wire.Panel.emits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Jump.Wire.Panel.receives : ∀ {v : Chambers.Sct.Jump.Site} {c : Chambers.Sct.Jump.Knot v}
+  (p : Chambers.Sct.Jump.Wire.Panel v c),
+  ∃ u,
+    0 < u ∧
+      u < (p.S.a v).2 ∧
+        ∀ᶠ (w : Chambers.Sct.Jump.Site) in nhds v,
+          Chambers.Sct.Jump.Well (Chambers.Sct.Jump.decode w) →
+            ∀ (G : FourCycles.Orbit),
+              (Chambers.Sct.Jump.decode w).field.PeriodicOrbit G → (∃ x ∈ G, u < x.2) → 0 < p.gap w
+'Chambers.Sct.Jump.Wire.Panel.receives' depends on axioms: [propext, Classical.choice, Quot.sound]

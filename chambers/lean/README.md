@@ -94,6 +94,15 @@ Local constancy of cycle counts alone would not establish coverage.
   `RichCovered261.lean` connect the path to a fixed representative.
   The connection for two sources with a surviving exterior cycle
   remains open.
+* `StressExterior261.lean` proves uniqueness with one direction,
+  one saddle, two sources, one sink and one periodic orbit.
+  `SectorOneRest261.lean` proves `OneOrbit.Plus.of_survivors`.
+  It reduces the entire bound of 13 to one access question. When
+  the exterior cycle survives at a weak focus in the two-source,
+  two-saddle family, does its chamber meet one of the two known
+  branches? The precise hypothesis is `OneOrbit.Plus.Closes`.
+  `HoldPrime261.lean` gives a strict normal form for this case.
+  `HoldTraced261.lean` gives a local continuation criterion.
 * `StrandPanel261.lean` identifies a homoclinic contact by an analytic
   splitting function in the specified family of two-cycle fields.
   `StrandDescent261.lean` proves access to the trace-zero wall there.
@@ -150,14 +159,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 34,249 local declarations, including 25,347 theorems.
-The 1,949 source modules include the audit. The last build compiled 165
-modules and reused 1,784 artifacts whose source, dependency and object
+The audit checked 35,578 local declarations, including 26,254 theorems.
+The 2,034 source modules include the audit. The last build compiled 86
+modules and reused 1,948 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-fd550aa804fe94c876e9dc44d11968a9ee567f16fc6947d6bf91d2e97d4cdcb8
+72d7cfbbacca2dda1e78701db53369dc9e56a30854fb7f75dabd2a3a1b9e846c
 ```

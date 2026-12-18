@@ -94,6 +94,13 @@ import AscendBasinFirm261
 import AscendBasinOpp261
 import StrandPanel261
 import StrandDescent261
+import SectorOneRest261
+import HoldPrime261
+import HoldTraced261
+import AscendBasinTrack261
+import AscendBasinSpeed261
+import AscendBasinCarry261
+import StrandCatch261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -609,3 +616,23 @@ set_option pp.fullNames true
 #print axioms Chambers.Sct.Jump.Wire.Panel.exact_event
 #check @Chambers.Sct.Jump.Wire.pair_weak
 #print axioms Chambers.Sct.Jump.Wire.pair_weak
+#check @Chambers.Fence.Crowd.mixed_single
+#print axioms Chambers.Fence.Crowd.mixed_single
+#check @Chambers.OneOrbit.Plus.of_survivors
+#print axioms Chambers.OneOrbit.Plus.of_survivors
+#check @Chambers.Twin.Branch.Survivor.prime
+#print axioms Chambers.Twin.Branch.Survivor.prime
+#check @Chambers.Sct.Hold.Apex.safe
+#print axioms Chambers.Sct.Hold.Apex.safe
+#check @Chambers.Sct.Hold.Apex.traced
+#print axioms Chambers.Sct.Hold.Apex.traced
+#check @Chambers.Ascend.Basin.Peak.restricted_zero
+#print axioms Chambers.Ascend.Basin.Peak.restricted_zero
+#check @Chambers.Ascend.Basin.Area.slow
+#print axioms Chambers.Ascend.Basin.Area.slow
+#check @Chambers.Ascend.Basin.Shear.clear
+#print axioms Chambers.Ascend.Basin.Shear.clear
+#check @Chambers.Sct.Jump.Wire.Panel.emits
+#print axioms Chambers.Sct.Jump.Wire.Panel.emits
+#check @Chambers.Sct.Jump.Wire.Panel.receives
+#print axioms Chambers.Sct.Jump.Wire.Panel.receives
