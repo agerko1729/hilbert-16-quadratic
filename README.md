@@ -4,6 +4,20 @@
 
 **[Read the paper (PDF, 381 pages)](paper.pdf)** · [Download the PDF](paper.pdf?raw=true) · [LaTeX source](arithmetic/paper.tex)
 
+## Cycle chambers of quadratic fields
+
+[Chamber-count manuscript (PDF)](chambers/paper.pdf) · [Sources and proof status](chambers/) · [Lean development](chambers/lean/)
+
+The separate manuscript *The cycle discriminant of planar quadratic vector fields*
+argues for exactly **261 connected components** of a specified open subset of
+the twelve-dimensional coefficient space. The Lean development is **in progress**.
+It contains a proof of the lower bound and an exact count of 39 components
+without periodic orbits. Exhaustion of the components with periodic orbits
+remains open in Lean. The Palomar record below covers the earlier limit-cycle
+results only.
+
+## Limit cycles
+
 The second part of Hilbert’s sixteenth problem asks for a bound on the number
 of limit cycles of a planar polynomial vector field in terms of its degree,
 and for their possible relative positions. This Lean project gives the sharp

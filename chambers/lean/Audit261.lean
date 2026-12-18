@@ -1,0 +1,395 @@
+import Problem261
+import ClosedEvents261
+import SourceLower261
+import NodeChamber261
+import NodalRegular261
+import TurnNode261
+import Germ261
+import Config261
+import SimpleLimit261
+import PivotRay261
+import ShiLower261
+import EmptySingle261
+import Split261
+import FocusAccess261
+import Dual261
+import SectorLower261
+import Sum145261
+import Unfold261
+import LineInvariant261
+import Sum209261
+import EmptyFirst261
+import TwinCount261
+import TrioCount261
+import TieDuration261
+import OffsetNest261
+import SingleBoth261
+import Sum225261
+import Sum261261
+import TripleCount261
+import ExactIff261
+import ExactRest261
+import TestFirst261
+import TestFree261
+import WheelCompareOn261
+import WheelObstruction261
+import BautinSeven261
+import BautinOrbit261
+import ExteriorGerm261
+import EndpointBand261
+import BinestExact261
+import EllipticAccess261
+import SecClean261
+import OneNarrow261
+import BautinEight261
+import Lean
+open Lean Elab Command
+run_cmd do
+  let env ← getEnv
+  let mut count : Nat := 0
+  let mut thms : Nat := 0
+  let mut mods : NameSet := {}
+  for (n,ci) in env.constants.toList do
+    if let some idx := env.getModuleIdxFor? n then
+      let mod := env.header.moduleNames[idx.toNat]!
+      if mod.toString.endsWith "261" then
+        mods := mods.insert mod
+        let axs ← collectAxioms n
+        for a in axs do
+          unless #[`propext,`Quot.sound,`Classical.choice].contains a do
+            throwError "{n} uses {a}"
+        if ci.isTheorem then
+          thms := thms + 1
+        count := count + 1
+  logInfo m!"Checked {count} declarations including {thms} theorems from {mods.toList.length} modules."
+
+set_option pp.fullNames true
+#print Chambers.Coeff
+#print Chambers.Plane
+#print Chambers.Space
+#print Chambers.hom
+#print Chambers.vel
+#print Chambers.ang
+#print Chambers.turn
+#print Chambers.det
+#print Chambers.tr
+#print Chambers.disk
+#print Chambers.radial
+#print Chambers.compact
+#print Chambers.badFinite
+#print Chambers.badInfinity
+#print Chambers.saddle
+#print Chambers.Trajectory
+#print Chambers.ClosedOrbit
+#print Chambers.neutral
+#print Chambers.edge
+#print Chambers.circuit
+#print Chambers.events
+#print Chambers.discriminant
+#print Chambers.U
+#print Chambers.B2
+#print Chambers.ExactCount
+#print Chambers.sphereOrbits
+#print Chambers.Affine.family
+#print Chambers.Affine.sizes
+#print Chambers.Affine.sourceFields
+#print Chambers.Affine.emptySubset
+#print Chambers.Affine.equalCounts
+#print Chambers.Affine.unequalCounts
+#print Chambers.Affine.parameterDomain
+#print Chambers.Affine.cyclic
+#print Chambers.Affine.cyclicSets
+#print Chambers.Affine.countEmpty
+#print Chambers.Affine.plusCount
+#print Chambers.Affine.minusCount
+
+#check @Chambers.Return.neutral_iff_return
+#print axioms Chambers.Return.neutral_iff_return
+#check @Chambers.sphere_count_eq
+#print axioms Chambers.sphere_count_eq
+#check @Chambers.sphere_bound
+#print axioms Chambers.sphere_bound
+#check @Chambers.Limit.circuit_of_long
+#print axioms Chambers.Limit.circuit_of_long
+#check @Chambers.Limit.local_period_bound
+#print axioms Chambers.Limit.local_period_bound
+#check @Chambers.Limit.compact_cycles
+#print axioms Chambers.Limit.compact_cycles
+#check @Chambers.Limit.capture
+#print axioms Chambers.Limit.capture
+#check @Chambers.Limit.circuit_limit
+#print axioms Chambers.Limit.circuit_limit
+#check @Chambers.regular_iff
+#print axioms Chambers.regular_iff
+#check @Chambers.closed_events
+#print axioms Chambers.closed_events
+#check @Chambers.Capture.count_constant
+#print axioms Chambers.Capture.count_constant
+#check @Chambers.Capture.mark_constant
+#print axioms Chambers.Capture.mark_constant
+#check @Chambers.Nonfocal.near
+#print axioms Chambers.Nonfocal.near
+#check @Chambers.Nonfocal.regular
+#print axioms Chambers.Nonfocal.regular
+#check @Chambers.profile_mem
+#print axioms Chambers.profile_mem
+#check @Chambers.allProfiles_card
+#print axioms Chambers.allProfiles_card
+#check @Chambers.gradient_lower_bound
+#print axioms Chambers.gradient_lower_bound
+#check @Chambers.Affine.empty_fifteen
+#print axioms Chambers.Affine.empty_fifteen
+#check @Chambers.exactly_three_without_positive
+#print axioms Chambers.exactly_three_without_positive
+#check @Chambers.Node.exactly_six_meeting_node
+#print axioms Chambers.Node.exactly_six_meeting_node
+#check @Chambers.Node.exactly_nine_meeting_zero_or_node
+#print axioms Chambers.Node.exactly_nine_meeting_zero_or_node
+#check @Chambers.Affine.expand_surjective
+#print axioms Chambers.Affine.expand_surjective
+#check @Chambers.Affine.UpperEverywhere.expand_bijective
+#print axioms Chambers.Affine.UpperEverywhere.expand_bijective
+#check @Chambers.Affine.count_decomposition
+#print axioms Chambers.Affine.count_decomposition
+#check @Chambers.Affine.plus_bijective
+#print axioms Chambers.Affine.plus_bijective
+#check @Chambers.Affine.minus_equiv
+#print axioms Chambers.Affine.minus_equiv
+#check @Chambers.Affine.normalized_count
+#print axioms Chambers.Affine.normalized_count
+#check @Chambers.Affine.exact_of_normalized
+#print axioms Chambers.Affine.exact_of_normalized
+#check @Chambers.Limit.simple_period_bound
+#print axioms Chambers.Limit.simple_period_bound
+#check @Chambers.Limit.simple_capture
+#print axioms Chambers.Limit.simple_capture
+#check @Chambers.Limit.simple_no_circuit
+#print axioms Chambers.Limit.simple_no_circuit
+#check @Chambers.Capture.upper
+#print axioms Chambers.Capture.upper
+#check @Chambers.Network.Pivot.ray
+#print axioms Chambers.Network.Pivot.ray
+#check @Chambers.ShiGeometry.twenty_seven
+#print axioms Chambers.ShiGeometry.twenty_seven
+#check @Chambers.Affine.emptyPart_first_two
+#print axioms Chambers.Affine.emptyPart_first_two
+#check @Chambers.Hopf.Clean.near
+#print axioms Chambers.Hopf.Clean.near
+#check @Chambers.Hopf.Clean.splitting
+#print axioms Chambers.Hopf.Clean.splitting
+#check @Chambers.Hopf.Dual.near
+#print axioms Chambers.Hopf.Dual.near
+#check @Chambers.Dulac.Certificate.no_circuit
+#print axioms Chambers.Dulac.Certificate.no_circuit
+#check @Chambers.Dulac.Certificate.no_orbit
+#print axioms Chambers.Dulac.Certificate.no_orbit
+#check @Chambers.Double.Witness.lower
+#print axioms Chambers.Double.Witness.lower
+#check @Chambers.Extreme.Bound.no_circuit
+#print axioms Chambers.Extreme.Bound.no_circuit
+#check @Chambers.Extreme.Bound.no_orbit
+#print axioms Chambers.Extreme.Bound.no_orbit
+#check @Chambers.Extreme.Witness.empty_lower
+#print axioms Chambers.Extreme.Witness.empty_lower
+#check @Chambers.Extreme.Witness.lower
+#print axioms Chambers.Extreme.Witness.lower
+#check @Chambers.Sector.invariant
+#print axioms Chambers.Sector.invariant
+#check @Chambers.Sector.realized
+#print axioms Chambers.Sector.realized
+#check @Chambers.Sector.eleven
+#print axioms Chambers.Sector.eleven
+#check @Chambers.Sector.lower
+#print axioms Chambers.Sector.lower
+#check @Chambers.Hopf.quintic
+#print axioms Chambers.Hopf.quintic
+#check @Chambers.Hopf.septic
+#print axioms Chambers.Hopf.septic
+#check @Chambers.OneOrbit.one
+#print axioms Chambers.OneOrbit.one
+#check @Chambers.OneOrbit.three
+#print axioms Chambers.OneOrbit.three
+#check @Chambers.Beam.Test.no_orbit
+#print axioms Chambers.Beam.Test.no_orbit
+#check @Chambers.Wall.angular_ne
+#print axioms Chambers.Wall.angular_ne
+#check @Chambers.Wall.rotation_ne
+#print axioms Chambers.Wall.rotation_ne
+#check @Chambers.Wall.dual_ne
+#print axioms Chambers.Wall.dual_ne
+#check @Chambers.Chart.empty_lower
+#print axioms Chambers.Chart.empty_lower
+#check @Chambers.Dual.seven_plus
+#print axioms Chambers.Dual.seven_plus
+#check @Chambers.Dual.four_minus
+#print axioms Chambers.Dual.four_minus
+#check @Chambers.lower145
+#print axioms Chambers.lower145
+#check @Chambers.Line.Shape.attracts
+#print axioms Chambers.Line.Shape.attracts
+#check @Chambers.Line.Shape.repels
+#print axioms Chambers.Line.Shape.repels
+#check @Chambers.Line.invariant.bound
+#print axioms Chambers.Line.invariant.bound
+#check @Chambers.exactly_fifteen_empty_first
+#print axioms Chambers.exactly_fifteen_empty_first
+#check @Chambers.Trio.two_sources
+#print axioms Chambers.Trio.two_sources
+#check @Chambers.Trio.two_sinks
+#print axioms Chambers.Trio.two_sinks
+#check @Chambers.Twin.large_sources
+#print axioms Chambers.Twin.large_sources
+#check @Chambers.Twin.large_sinks
+#print axioms Chambers.Twin.large_sinks
+#check @Chambers.Twin.small_sources
+#print axioms Chambers.Twin.small_sources
+#check @Chambers.Twin.small_sinks
+#print axioms Chambers.Twin.small_sinks
+#check @Chambers.Single.counts
+#print axioms Chambers.Single.counts
+#check @Chambers.Signs.aux_ne
+#print axioms Chambers.Signs.aux_ne
+#check @Chambers.Signs.invariant
+#print axioms Chambers.Signs.invariant
+#check @Chambers.Signs.code_center
+#print axioms Chambers.Signs.code_center
+#check @Chambers.Pairs.One.bound
+#print axioms Chambers.Pairs.One.bound
+#check @Chambers.Pairs.Ten.bound
+#print axioms Chambers.Pairs.Ten.bound
+#check @Chambers.plus_thirteen
+#print axioms Chambers.plus_thirteen
+#check @Chambers.minus_twenty_four
+#print axioms Chambers.minus_twenty_four
+#check @Chambers.lower209
+#print axioms Chambers.lower209
+#check @Chambers.Offset.Shape.nest
+#print axioms Chambers.Offset.Shape.nest
+#check @Chambers.Tie.Shape.attracts
+#print axioms Chambers.Tie.Shape.attracts
+#check @Chambers.Tie.Shape.repels
+#print axioms Chambers.Tie.Shape.repels
+#check @Chambers.Pairs.pair19
+#print axioms Chambers.Pairs.pair19
+#check @Chambers.Pairs.pair20
+#print axioms Chambers.Pairs.pair20
+#check @Chambers.Tie.unequal
+#print axioms Chambers.Tie.unequal
+#check @Chambers.Tie.invariant
+#print axioms Chambers.Tie.invariant
+#check @Chambers.Pairs.Three.bound
+#print axioms Chambers.Pairs.Three.bound
+#check @Chambers.minus_twenty_eight
+#print axioms Chambers.minus_twenty_eight
+#check @Chambers.lower225
+#print axioms Chambers.lower225
+#check @Chambers.AlignTrio.two_sources
+#print axioms Chambers.AlignTrio.two_sources
+#check @Chambers.AlignTrio.two_sinks
+#print axioms Chambers.AlignTrio.two_sinks
+#check @Chambers.Pairs.six_triples
+#print axioms Chambers.Pairs.six_triples
+#check @Chambers.minus_thirty_four
+#print axioms Chambers.minus_thirty_four
+#check @Chambers.lower249
+#print axioms Chambers.lower249
+#check @Chambers.Fraction.Shape.separation
+#print axioms Chambers.Fraction.Shape.separation
+#check @Chambers.Fraction.Shape.no_loop
+#print axioms Chambers.Fraction.Shape.no_loop
+#check @Chambers.Opposite.Shape.unique
+#print axioms Chambers.Opposite.Shape.unique
+#check @Chambers.Opposite.Shape.multiplier
+#print axioms Chambers.Opposite.Shape.multiplier
+#check @Chambers.Fence.no_circuit
+#print axioms Chambers.Fence.no_circuit
+#check @Chambers.Fence.Model.loop
+#print axioms Chambers.Fence.Model.loop
+#check @Chambers.Opposite.Box.outer
+#print axioms Chambers.Opposite.Box.outer
+#check @Chambers.Hopf.WithOuter.splitting
+#print axioms Chambers.Hopf.WithOuter.splitting
+#check @Chambers.Opposite.plus_both
+#print axioms Chambers.Opposite.plus_both
+#check @Chambers.Opposite.minus_both
+#print axioms Chambers.Opposite.minus_both
+#check @Chambers.Opposite.large_both
+#print axioms Chambers.Opposite.large_both
+#check @Chambers.Dual.nine_plus
+#print axioms Chambers.Dual.nine_plus
+#check @Chambers.Dual.eight_minus
+#print axioms Chambers.Dual.eight_minus
+#check @Chambers.lower261
+#print axioms Chambers.lower261
+#check @Chambers.exact_iff_upper
+#print axioms Chambers.exact_iff_upper
+#check @Chambers.Trine.sources
+#print axioms Chambers.Trine.sources
+#check @Chambers.Trine.sinks
+#print axioms Chambers.Trine.sinks
+#check @Chambers.Twin.high_sources
+#print axioms Chambers.Twin.high_sources
+#check @Chambers.Twin.high_sinks
+#print axioms Chambers.Twin.high_sinks
+#check @Chambers.Tests.Dual.no_circuit
+#print axioms Chambers.Tests.Dual.no_circuit
+#check @Chambers.Tests.Dual.signed
+#print axioms Chambers.Tests.Dual.signed
+#check @Chambers.Tests.Dual.top_first
+#print axioms Chambers.Tests.Dual.top_first
+#check @Chambers.Tests.Dual.bottom_first
+#print axioms Chambers.Tests.Dual.bottom_first
+#check @Chambers.Wheel.Guard.obstruction
+#print axioms Chambers.Wheel.Guard.obstruction
+#check @Chambers.Wheel.Guard.produces
+#print axioms Chambers.Wheel.Guard.produces
+#check @Chambers.Bautin.seven
+#print axioms Chambers.Bautin.seven
+#check @Chambers.Bautin.free
+#print axioms Chambers.Bautin.free
+#check @Chambers.Bautin.blank
+#print axioms Chambers.Bautin.blank
+#check @Chambers.Hopf.SimpleMark.one_germ
+#print axioms Chambers.Hopf.SimpleMark.one_germ
+#check @Chambers.Hopf.SimpleMark.two_germ
+#print axioms Chambers.Hopf.SimpleMark.two_germ
+#check @Chambers.Hopf.SimpleMark.three_germ
+#print axioms Chambers.Hopf.SimpleMark.three_germ
+#check @Chambers.exactly_thirty_nine_vacant
+#print axioms Chambers.exactly_thirty_nine_vacant
+#check @Chambers.Affine.countEmpty_exact
+#print axioms Chambers.Affine.countEmpty_exact
+#check @Chambers.exact_iff_occupied_centered
+#print axioms Chambers.exact_iff_occupied_centered
+#check @Chambers.exact_iff_occupied
+#print axioms Chambers.exact_iff_occupied
+#check @FourCycles.DoubleParams.Band.inner_expands
+#print axioms FourCycles.DoubleParams.Band.inner_expands
+#check @FourCycles.DoubleParams.Band.outer_contracts
+#print axioms FourCycles.DoubleParams.Band.outer_contracts
+#check @Chambers.Bautin.Positive.clean
+#print axioms Chambers.Bautin.Positive.clean
+#check @Chambers.Bautin.at_most_eight
+#print axioms Chambers.Bautin.at_most_eight
+#check @Chambers.Binest.count_one
+#print axioms Chambers.Binest.count_one
+#check @Chambers.Binest.count_three
+#print axioms Chambers.Binest.count_three
+#check @Chambers.Binest.exact_six
+#print axioms Chambers.Binest.exact_six
+#check @Chambers.Tests.rect_clean
+#print axioms Chambers.Tests.rect_clean
+#check @Chambers.Tests.rect_narrow
+#print axioms Chambers.Tests.rect_narrow
+#check @Chambers.Tests.robust_strong
+#print axioms Chambers.Tests.robust_strong
+#check @Chambers.Node.Elliptic.access
+#print axioms Chambers.Node.Elliptic.access
+#check @Chambers.SecWeak.alternative
+#print axioms Chambers.SecWeak.alternative
+#check @ChamberInputs.strong_fold
+#print axioms ChamberInputs.strong_fold
+#check @ChamberInputs.Other.companion
+#print axioms ChamberInputs.Other.companion
+#check @ChamberInputs.twist_disappears
+#print axioms ChamberInputs.twist_disappears
