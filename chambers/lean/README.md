@@ -71,10 +71,17 @@ Local constancy of cycle counts alone would not establish coverage.
 * `OvalOne261.lean` and `VaultRow261.lean` give uniqueness for one
   occupied nest with one or two cycles, one direction and two
   positive-index equilibria.
-* `FlankDisplay261.lean` reduces nested pairs with one direction,
-  four finite equilibria and leading degree zero to a split coordinate
-  chart. `FlankMean261.lean` bounds a damping root in that chart.
-  Connectivity of the pair region is still open here.
+* `BendRow261.lean` proves `Flank.row_two_exact`. With one direction,
+  two finite saddles and both cycles in one nest, there are exactly two
+  normalized components, hence eight in the full space. This subcount
+  concerns fields with two cycles. `BendTest261.lean` checks a quartic
+  sign condition for preserving the equilibria under radial deformation.
+  `BendReach261.lean` and `BendSame261.lean` provide the paths needed
+  for coverage.
+* For one cycle and an empty sink in the same four-equilibrium family,
+  `SingleLimit261.lean` reaches a simple Hopf point without any exterior
+  cycle or saddle circuit. `SingleMain261.lean` connects the nonsplit
+  part of that weak-focus family. The split part still needs coverage.
 * `DuplexStamp261.lean` counts 18 full components attached to the
   simultaneous simple Hopf families. This count uses an access condition.
 
@@ -125,14 +132,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 24,930 local declarations, including 18,679 theorems.
-The 1,431 source modules include the audit. The last build compiled 220
-modules and reused 1,211 artifacts whose source, dependency and object
+The audit checked 27,957 local declarations, including 20,846 theorems.
+The 1,651 source modules include the audit. The last build compiled 34
+modules and reused 1,617 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-7bb748e62828e9a487c1da12954db73b2a2f9384529c3070ceb69feba0b9d01b
+e8d3f4abb448ae16be310e81f052934ea45d731b53c52681a2c7cfc03615ee9d
 ```

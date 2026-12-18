@@ -69,6 +69,17 @@ import VaultRow261
 import FlankMean261
 import SctCutPass261
 import ExactThreeBounds261
+import BendRow261
+import CrowdSame261
+import CrowdBow261
+import AscendShelfVariation261
+import AscendPressStop261
+import SctGlideEnd261
+import SctStrongLimit261
+import SctJumpClose261
+import SingleLimit261
+import SingleMain261
+import SctJumpSide261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -498,3 +509,43 @@ set_option pp.fullNames true
 #print axioms Chambers.exact_iff_three
 #check @Chambers.two_nests_minus_sufficient
 #print axioms Chambers.two_nests_minus_sufficient
+#check @Chambers.Flank.display_ne
+#print axioms Chambers.Flank.display_ne
+#check @Chambers.Twin.Pair.RailData.projection
+#print axioms Chambers.Twin.Pair.RailData.projection
+#check @Chambers.Twin.Pair.Hub.ahead
+#print axioms Chambers.Twin.Pair.Hub.ahead
+#check @Chambers.Twin.Pair.Responsive.strict
+#print axioms Chambers.Twin.Pair.Responsive.strict
+#check @Chambers.Flank.Well.Full.reaches
+#print axioms Chambers.Flank.Well.Full.reaches
+#check @Chambers.Flank.Well.Prime.same
+#print axioms Chambers.Flank.Well.Prime.same
+#check @Chambers.Flank.row_two_exact
+#print axioms Chambers.Flank.row_two_exact
+#check @Chambers.Fence.Crowd.Three.count
+#print axioms Chambers.Fence.Crowd.Three.count
+#check @Chambers.Fence.Crowd.row_types
+#print axioms Chambers.Fence.Crowd.row_types
+#check @Chambers.Fence.Crowd.Endpoint.available
+#print axioms Chambers.Fence.Crowd.Endpoint.available
+#check @Chambers.Ascend.Shelf.reaches
+#print axioms Chambers.Ascend.Shelf.reaches
+#check @Chambers.Ascend.Shelf.GoodPair.above
+#print axioms Chambers.Ascend.Shelf.GoodPair.above
+#check @Chambers.Bautin.Sky.Press.stop
+#print axioms Chambers.Bautin.Sky.Press.stop
+#check @Chambers.Sct.Base.Loose.absorb
+#print axioms Chambers.Sct.Base.Loose.absorb
+#check @Chambers.Sct.singles_limit
+#print axioms Chambers.Sct.singles_limit
+#check @Chambers.Sct.Jump.Reaches.singles
+#print axioms Chambers.Sct.Jump.Reaches.singles
+#check @Chambers.Twin.Pair.Rider.pure
+#print axioms Chambers.Twin.Pair.Rider.pure
+#check @Chambers.Twin.Branch.simplex
+#print axioms Chambers.Twin.Branch.simplex
+#check @Chambers.Twin.Branch.Mixed.aligned_joins
+#print axioms Chambers.Twin.Branch.Mixed.aligned_joins
+#check @Chambers.Sct.Jump.Frame.grows
+#print axioms Chambers.Sct.Jump.Frame.grows

@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 7bb748e62828e9a487c1da12954db73b2a2f9384529c3070ceb69feba0b9d01b
-1431 local modules, including the audit.
-Compiled 220 modules. Reused 1211 local modules.
+Local SHA-256 e8d3f4abb448ae16be310e81f052934ea45d731b53c52681a2c7cfc03615ee9d
+1651 local modules, including the audit.
+Compiled 34 modules. Reused 1617 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 24930 declarations including 18679 theorems from 1430 modules.
+Checked 27957 declarations including 20846 theorems from 1650 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -936,3 +936,101 @@ Chambers.two_nests_minus_sufficient : Chambers.Affine.bins (-1) Chambers.Affine.
   Chambers.Affine.bins (-1) Chambers.Affine.unequalCounts (3, 2) ≤ 1 →
     Chambers.Affine.bins (-1) Chambers.Affine.unequalCounts (3, 1) ≤ 1 → Chambers.Affine.countTwo (-1) ≤ 8
 'Chambers.two_nests_minus_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Flank.display_ne : ∀ {k l : ℕ} {x : ↑Chambers.Flank.Row},
+  Chambers.profile ↑x = (1, 2, k, l) →
+    k + l = 2 → Chambers.Affine.sizes (↑x) 0 = (2, 2) → ∃ v t, v.p ≠ 1 ∧ v.Full t ∧ JoinedIn Chambers.U (↑x) (-v.F t)
+'Chambers.Flank.display_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Twin.Pair.RailData.projection : ∀ {a : Chambers.Twin.Pair} {E : ℝ} (h : a.RailData)
+  (ha : Chambers.angularTag (a.form 0) = 1),
+  0 < E → a.Rises E → E ∈ closure (h.route ha).seen → (∀ t ∈ (h.route ha).seen, t ≤ E) → (h.route ha).Works
+'Chambers.Twin.Pair.RailData.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Twin.Pair.Hub.ahead : ∀ {a : Chambers.Twin.Pair} {s t x y : ℝ},
+  a.Hub s x → a.Hub t y → a.RailData → a.Favourable → 0 ≤ s → s < t → 0 ≤ a.traceR s x → 0 < a.traceR t y
+'Chambers.Twin.Pair.Hub.ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Twin.Pair.Responsive.strict : ∀ {a : Chambers.Twin.Pair}, a.Responsive → a.quantity < 0
+'Chambers.Twin.Pair.Responsive.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Flank.Well.Full.reaches : ∀ {v : Chambers.Flank.Well} {t : ℝ},
+  v.Full t → v.p ≠ 1 → ∃ u, ∃ (hu : u.Prime), u.g = v.g ∧ hu.route.Chooses (v.imageF t)
+'Chambers.Flank.Well.Full.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Flank.Well.Prime.same : ∀ {f : Chambers.Coeff} {v w : Chambers.Flank.Well} (h : v.Prime) (k : w.Prime),
+  v.g = w.g → h.route.Chooses f → k.route.Chooses f
+'Chambers.Flank.Well.Prime.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Flank.row_two_exact : (ConnectedComponents.mk '' Chambers.Flank.doubles).encard = 2
+'Chambers.Flank.row_two_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Crowd.Three.count : ∀ {f : Chambers.Coeff},
+  f ∈ Chambers.U → Chambers.profile f = (1, 1, 3, 0) → (Chambers.field f).cycles.encard = 1
+'Chambers.Fence.Crowd.Three.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Crowd.row_types : ∀ {x : ↑Chambers.SecWeak.Row},
+  Chambers.Fence.Crowd.row ↑x → Chambers.profile ↑x = (1, 1, 3, 0) ∨ Chambers.profile ↑x = (1, 1, 2, 1)
+'Chambers.Fence.Crowd.row_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Crowd.Endpoint.available : ∀ {f : Chambers.Coeff} {a b : ℝ} {s : Chambers.Plane},
+  Chambers.Fence.Crowd.Endpoint f a b s → Chambers.Hopf.available f
+'Chambers.Fence.Crowd.Endpoint.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Shelf.reaches : ∀ {p : FourCycles.Params} {x : ↑Chambers.U} {m : Chambers.Plane}
+  (s : Chambers.Ascend.Stack p m),
+  Chambers.Ascend.LargerSide p →
+    0 ≤ p.β →
+      (Chambers.field ↑x).cycles.encard = 3 →
+        JoinedIn Chambers.U (↑x) (Chambers.reflect (Chambers.Bautin.model p)) →
+          ConnectedComponents.mk x ∉ Chambers.Bautin.attached →
+            ∃ v, Chambers.Ascend.Shelf.GoodPair x v ∧ ¬Chambers.Ascend.obstacle (Chambers.Ascend.Shelf.form v)
+'Chambers.Ascend.Shelf.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Shelf.GoodPair.above : ∀ {x : ↑Chambers.U} {v : Chambers.Ascend.Shelf.Site},
+  Chambers.Ascend.Shelf.GoodPair x v →
+    ∀ᶠ (w : Chambers.Ascend.Shelf.Site) in nhds v,
+      w ∈ Chambers.Ascend.Shelf.elevated → w ∈ Chambers.Ascend.Shelf.nearChamber x
+'Chambers.Ascend.Shelf.GoodPair.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Bautin.Sky.Press.stop : ∀ {d b Q : ℝ → ℝ} {B : ℝ},
+  (∀ (y : ℝ), 0 < y → DifferentiableAt ℝ d y) →
+    (∀ (y : ℝ), 0 < y → -B ≤ d y) →
+      Filter.Tendsto d Filter.atTop (nhds 0) →
+        (∀ (y : ℝ), 0 < y → 0 < Q y) →
+          (∀ (y : ℝ), 0 < y → d y * b y < deriv d y * (y * Q y)) →
+            (∃ c, 0 < c ∧ ∀ᶠ (y : ℝ) in nhdsWithin 0 (Set.Ioi 0), b y < -c * Q y) →
+              (∀ᶠ (y : ℝ) in Filter.atTop, 0 < b y) → False
+'Chambers.Bautin.Sky.Press.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Base.Loose.absorb : ∀ {P : Chambers.Sct.Base} {f : Chambers.Coeff},
+  P.Loose →
+    P.z < 0 →
+      Chambers.Node.Elliptic.Related f P.W ∧ Chambers.Sct.Constrict.Stored P.W →
+        (Chambers.field f).cycles.encard = 1 → Chambers.Sct.Base.negativeAccess f
+'Chambers.Sct.Base.Loose.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.singles_limit : ∀ {x : ↑Chambers.Sct.Row},
+  x ∈ Chambers.Sct.singles →
+    Chambers.Sct.Base.negativeAccess (Chambers.reflect ↑x) ∨
+      Nonempty (Chambers.Sct.Menace.StrongLimit (Chambers.reflect ↑x))
+'Chambers.Sct.singles_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Sct.Jump.Reaches.singles : Chambers.Sct.Jump.Reaches → Chambers.Sct.SinglesReach
+'Chambers.Sct.Jump.Reaches.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Twin.Pair.Rider.pure : ∀ {a : Chambers.Twin.Pair} {e : ℝ},
+  a.Rider e 1 → Chambers.angularTag (a.form 0) = 1 → |e| < a.β → a.Pure
+'Chambers.Twin.Pair.Rider.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Twin.Branch.simplex : ∀ {x : ↑Chambers.Twin.Branch.Row},
+  Chambers.profile ↑x = (1, 2, 1, 1) →
+    Chambers.Affine.sizes (↑x) 0 = (1, 1) →
+      ∃ a e,
+        a.Pure ∧
+          JoinedIn Chambers.U (Chambers.reflect ↑x) (a.form e) ∧
+            JoinedIn Chambers.Twin.Pair.mixed (a.ride 1 e) (a.ride 1 (-a.β))
+'Chambers.Twin.Branch.simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Twin.Branch.Mixed.aligned_joins : ∀ {v k A m r u w l B n s y : ℝ},
+  Chambers.Twin.Branch.Mixed.Sector A m r u →
+    Chambers.Twin.Branch.Mixed.Sector B n s y →
+      A - 1 < 2 * m * r →
+        B - 1 < 2 * n * s →
+          0 < v →
+            0 < k →
+              0 < w →
+                0 < l →
+                  JoinedIn Chambers.Twin.Pair.mixed (Chambers.Twin.Branch.pair v k A m r u)
+                    (Chambers.Twin.Branch.pair w l B n s y)
+'Chambers.Twin.Branch.Mixed.aligned_joins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Jump.Frame.grows : ∀ {a : Chambers.Sct.Jump.Site → Chambers.Plane} {v : Chambers.Sct.Jump.Site}
+  {f : Chambers.Coeff},
+  Chambers.Sct.Jump.Frame v a →
+    (Chambers.Sct.Jump.decode v).admissible →
+      Chambers.Sct.Jump.Close f v →
+        (Chambers.field f).cycles.encard = 1 →
+          ∃ᶠ (w : Chambers.Sct.Jump.Site) in nhds v,
+            w.1 = v.1 ∧ v.2.1 < w.2.1 ∧ JoinedIn Chambers.U f (Chambers.Sct.Jump.F w)
+'Chambers.Sct.Jump.Frame.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
