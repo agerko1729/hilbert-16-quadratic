@@ -1,0 +1,749 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
+Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
+Local SHA-256 37c4b0b829297c882d1a762ce7670343f5e864d2c134e7aec3aeddbeb6ca7b04
+782 local modules, including the audit.
+Compiled 233 modules. Reused 549 local modules.
+leanchecker --fresh Audit261 passed.
+
+Checked 14239 declarations including 10765 theorems from 781 modules.
+@[reducible] def Chambers.Coeff : Type :=
+Fin 12 → ℝ
+@[reducible] def Chambers.Plane : Type :=
+ℝ × ℝ
+@[reducible] def Chambers.Space : Type :=
+Chambers.Plane × ℝ
+def Chambers.hom : Chambers.Coeff → Chambers.Plane → ℝ → Chambers.Plane :=
+fun f p w =>
+  (f 0 * w ^ 2 + f 1 * p.1 * w + f 2 * p.2 * w + f 3 * p.1 ^ 2 + f 4 * p.1 * p.2 + f 5 * p.2 ^ 2,
+    f 6 * w ^ 2 + f 7 * p.1 * w + f 8 * p.2 * w + f 9 * p.1 ^ 2 + f 10 * p.1 * p.2 + f 11 * p.2 ^ 2)
+def Chambers.vel : Chambers.Coeff → Chambers.Plane → Chambers.Plane :=
+fun f p => Chambers.hom f p 1
+def Chambers.ang : Chambers.Coeff → Chambers.Plane → ℝ :=
+fun f p => p.1 * (Chambers.hom f p 0).2 - p.2 * (Chambers.hom f p 0).1
+def Chambers.turn : Chambers.Coeff → Chambers.Plane → ℝ :=
+fun f p =>
+  p.1 * ((f 10 - f 3) * p.1 ^ 2 + 2 * (f 11 - f 4) * p.1 * p.2 - 3 * f 5 * p.2 ^ 2) -
+    p.2 * (3 * f 9 * p.1 ^ 2 + 2 * (f 10 - f 3) * p.1 * p.2 + (f 11 - f 4) * p.2 ^ 2)
+def Chambers.det : Chambers.Coeff → Chambers.Plane → ℝ :=
+fun f p =>
+  (f 1 + 2 * f 3 * p.1 + f 4 * p.2) * (f 8 + f 10 * p.1 + 2 * f 11 * p.2) -
+    (f 2 + f 4 * p.1 + 2 * f 5 * p.2) * (f 7 + 2 * f 9 * p.1 + f 10 * p.2)
+def Chambers.tr : Chambers.Coeff → Chambers.Plane → ℝ :=
+fun f p => f 1 + 2 * f 3 * p.1 + f 4 * p.2 + (f 8 + f 10 * p.1 + 2 * f 11 * p.2)
+def Chambers.disk : Set Chambers.Space :=
+{z | z.1.1 ^ 2 + z.1.2 ^ 2 + z.2 ^ 2 = 1 ∧ 0 ≤ z.2}
+def Chambers.radial : Chambers.Coeff → Chambers.Space → ℝ :=
+fun f z => z.1.1 * (Chambers.hom f z.1 z.2).1 + z.1.2 * (Chambers.hom f z.1 z.2).2
+def Chambers.compact : Chambers.Coeff → Chambers.Space → Chambers.Space :=
+fun f z =>
+  (((Chambers.hom f z.1 z.2).1 - Chambers.radial f z * z.1.1, (Chambers.hom f z.1 z.2).2 - Chambers.radial f z * z.1.2),
+    -Chambers.radial f z * z.2)
+def Chambers.badFinite : Chambers.Coeff → Prop :=
+fun f => ∃ p, Chambers.vel f p = 0 ∧ (Chambers.det f p = 0 ∨ 0 < Chambers.det f p ∧ Chambers.tr f p = 0)
+def Chambers.badInfinity : Chambers.Coeff → Prop :=
+fun f => ∃ p, p ≠ 0 ∧ Chambers.ang f p = 0 ∧ (Chambers.hom f p 0 = 0 ∨ Chambers.turn f p = 0)
+def Chambers.saddle : Chambers.Coeff → Chambers.Space → Prop :=
+fun f z =>
+  z ∈ Chambers.disk ∧
+    Chambers.compact f z = 0 ∧
+      (0 < z.2 ∧ Chambers.det f (Chambers.affine z) < 0 ∨ z.2 = 0 ∧ 0 < Chambers.turn f z.1 * Chambers.radial f z)
+structure Chambers.Trajectory (f : Chambers.Coeff) (z : ℝ → Chambers.Space) : Prop
+number of parameters: 2
+fields:
+  Chambers.Trajectory.mem : ∀ (t : ℝ), z t ∈ Chambers.disk
+  Chambers.Trajectory.ode : ∀ (t : ℝ), HasDerivAt z (Chambers.compact f (z t)) t
+  Chambers.Trajectory.moving : ∀ (t : ℝ), Chambers.compact f (z t) ≠ 0
+constructor:
+  Chambers.Trajectory.mk {f : Chambers.Coeff} {z : ℝ → Chambers.Space} (mem : ∀ (t : ℝ), z t ∈ Chambers.disk)
+    (ode : ∀ (t : ℝ), HasDerivAt z (Chambers.compact f (z t)) t) (moving : ∀ (t : ℝ), Chambers.compact f (z t) ≠ 0) :
+    Chambers.Trajectory f z
+structure Chambers.ClosedOrbit (f : Chambers.Coeff) (z : ℝ → Chambers.Space) (T : ℝ) : Prop
+number of parameters: 3
+parents:
+  Chambers.ClosedOrbit.toTrajectory : Chambers.Trajectory f z
+fields:
+  Chambers.Trajectory.mem : ∀ (t : ℝ), z t ∈ Chambers.disk
+  Chambers.Trajectory.ode : ∀ (t : ℝ), HasDerivAt z (Chambers.compact f (z t)) t
+  Chambers.Trajectory.moving : ∀ (t : ℝ), Chambers.compact f (z t) ≠ 0
+  Chambers.ClosedOrbit.pos : 0 < T
+  Chambers.ClosedOrbit.periodic : Function.Periodic z T
+  Chambers.ClosedOrbit.simple : Set.InjOn z (Set.Ico 0 T)
+constructor:
+  Chambers.ClosedOrbit.mk {f : Chambers.Coeff} {z : ℝ → Chambers.Space} {T : ℝ} (toTrajectory : Chambers.Trajectory f z)
+    (pos : 0 < T) (periodic : Function.Periodic z T) (simple : Set.InjOn z (Set.Ico 0 T)) : Chambers.ClosedOrbit f z T
+field notation resolution order:
+  Chambers.ClosedOrbit, Chambers.Trajectory
+def Chambers.neutral : Chambers.Coeff → Prop :=
+fun f =>
+  ∃ z T,
+    Chambers.ClosedOrbit f z T ∧
+      ∃ v,
+        (∀ (t : ℝ), HasDerivAt v ((fderiv ℝ (Chambers.compact f) (z t)) (v t)) t) ∧
+          (∀ (t : ℝ), Chambers.dot (z t) (v t) = 0) ∧
+            (∀ (c : ℝ), v 0 ≠ c • Chambers.compact f (z 0)) ∧ ∃ c, v T = v 0 + c • Chambers.compact f (z 0)
+def Chambers.edge : Chambers.Coeff → Chambers.Space → Chambers.Space → Prop :=
+fun f a b =>
+  Chambers.saddle f a ∧
+    Chambers.saddle f b ∧
+      ∃ z, Chambers.Trajectory f z ∧ Filter.Tendsto z Filter.atBot (nhds a) ∧ Filter.Tendsto z Filter.atTop (nhds b)
+def Chambers.circuit : Chambers.Coeff → Prop :=
+fun f => ∃ a, Relation.TransGen (Chambers.edge f) a a
+def Chambers.events : Set Chambers.Coeff :=
+{f | Chambers.badFinite f ∨ Chambers.badInfinity f ∨ Chambers.neutral f ∨ Chambers.circuit f}
+def Chambers.discriminant : Set Chambers.Coeff :=
+closure Chambers.events
+def Chambers.U : Set Chambers.Coeff :=
+Chambers.discriminantᶜ
+def Chambers.B2 : Cardinal.{0} :=
+Cardinal.mk (ConnectedComponents ↑Chambers.U)
+def Chambers.ExactCount : Prop :=
+Chambers.B2 = 261
+def Chambers.sphereOrbits : Chambers.Coeff → Set (Set Chambers.Space) :=
+fun f => {G | ∃ z T, Chambers.ClosedOrbit f z T ∧ Set.range z = G}
+def Chambers.Affine.family : ℝ → Chambers.Affine.Parameters → Chambers.Coeff :=
+fun σ w => ![0, w 0, w 1, w 3, w 4, -σ, 0, w 2, 1 - w 0, 0, 1 + w 3, w 4]
+def Chambers.Affine.sizes : Chambers.Coeff → Chambers.Plane → ℕ∞ × ℕ∞ :=
+fun f p => ((Chambers.field f).cycles.encard, ((Chambers.field f).nest p).encard)
+def Chambers.Affine.sourceFields : ℝ → (ℕ∞ × ℕ∞ → Prop) → Set Chambers.Coeff :=
+fun s Q =>
+  {f |
+    f ∈ Chambers.U ∧
+      Chambers.Affine.sigma f = s ∧
+        Chambers.Affine.Centered f ∧
+          Chambers.Affine.CW f 0 ∧ Chambers.Affine.occupied f 0 ∧ Q (Chambers.Affine.sizes f 0)}
+def Chambers.Affine.emptySubset : Set Chambers.Coeff :=
+{f | f ∈ Chambers.U ∧ (Chambers.field f).cycles = ∅}
+def Chambers.Affine.equalCounts : ℕ∞ × ℕ∞ → Prop :=
+fun n => n.1 = n.2
+def Chambers.Affine.unequalCounts : ℕ∞ × ℕ∞ → Prop :=
+fun n => n.1 ≠ n.2
+def Chambers.Affine.parameterDomain : ℝ → (ℕ∞ × ℕ∞ → Prop) → Set Chambers.Affine.Parameters :=
+fun s Q => Chambers.Affine.slice (Chambers.Affine.sourceFields s Q) s
+def Chambers.Affine.cyclic : (Q : ℕ∞ × ℕ∞ → Prop) → Chambers.Affine.Cells (-1) Q → Set (Chambers.Affine.Cells (-1) Q) :=
+fun Q x => {x, Chambers.Affine.turnR Q x, Chambers.Affine.turnL Q x}
+def Chambers.Affine.cyclicSets : (Q : ℕ∞ × ℕ∞ → Prop) → Set (Set (Chambers.Affine.Cells (-1) Q)) :=
+fun Q => Set.range (Chambers.Affine.cyclic Q)
+def Chambers.Affine.countEmpty : Cardinal.{0} :=
+Cardinal.mk (ConnectedComponents ↑Chambers.Affine.emptySubset)
+def Chambers.Affine.plusCount : (ℕ∞ × ℕ∞ → Prop) → Cardinal.{0} :=
+fun Q => Cardinal.mk (Chambers.Affine.Cells 1 Q)
+def Chambers.Affine.minusCount : (ℕ∞ × ℕ∞ → Prop) → Cardinal.{0} :=
+fun Q => Cardinal.mk ↑(Chambers.Affine.cyclicSets Q)
+Chambers.Return.neutral_iff_return : ∀ (f : Chambers.Coeff),
+  Chambers.neutral f ↔ ∃ G P r, FourCycles.ReturnAt (Chambers.field f) G P r ∧ deriv P r = 1
+'Chambers.Return.neutral_iff_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.sphere_count_eq : ∀ {f : Chambers.Coeff},
+  ¬Chambers.neutral f → (Chambers.sphereOrbits f).encard = (Chambers.field f).cycles.encard
+'Chambers.sphere_count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.sphere_bound : ∀ {f : Chambers.Coeff},
+  f ∈ Chambers.U →
+    (Chambers.sphereOrbits f).encard ≤ 4 ∧
+      ((Chambers.sphereOrbits f).encard = 4 → FourCycles.ThreeOne (Chambers.field f))
+'Chambers.sphere_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Limit.circuit_of_long : ∀ {ι : Type u_1} {l : Ultrafilter ι} {f : Chambers.Coeff} {F : ι → Chambers.Coeff}
+  {T : ι → ℝ},
+  ¬Chambers.badFinite f →
+    ¬Chambers.badInfinity f →
+      Filter.Tendsto F (↑l) (nhds f) →
+        Filter.Tendsto T (↑l) Filter.atTop →
+          (∀ᶠ (n : ι) in ↑l, ∃ z, Chambers.ClosedOrbit (F n) z (T n)) → Chambers.circuit f
+'Chambers.Limit.circuit_of_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Limit.local_period_bound : ∀ {f : Chambers.Coeff},
+  ¬Chambers.badFinite f →
+    ¬Chambers.badInfinity f →
+      ¬Chambers.circuit f →
+        ∃ D, ∀ᶠ (g : Chambers.Coeff) in nhds f, ∀ (z : ℝ → Chambers.Space) (T : ℝ), Chambers.ClosedOrbit g z T → T < D
+'Chambers.Limit.local_period_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Limit.compact_cycles : ∀ {ι : Type u_1} {l : Ultrafilter ι} {f : Chambers.Coeff} {F : ι → Chambers.Coeff}
+  {T : ι → ℝ} {z : ι → ℝ → Chambers.Space},
+  ¬Chambers.badFinite f →
+    ¬Chambers.badInfinity f →
+      ¬Chambers.circuit f →
+        Filter.Tendsto F (↑l) (nhds f) →
+          (∀ᶠ (n : ι) in ↑l, Chambers.ClosedOrbit (F n) (z n) (T n)) →
+            ∃ x P, Chambers.ClosedOrbit f x P ∧ ∀ (t : ℝ), Filter.Tendsto (fun n => z n t) (↑l) (nhds (x t))
+'Chambers.Limit.compact_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Limit.capture : ∀ {f : Chambers.Coeff},
+  ¬Chambers.badFinite f →
+    ¬Chambers.badInfinity f →
+      ¬Chambers.circuit f →
+        ∀ {S : Set Chambers.Space},
+          (∀ (z : ℝ → Chambers.Space) (T : ℝ), Chambers.ClosedOrbit f z T → ∃ t, S ∈ nhds (z t)) →
+            ∀ᶠ (g : Chambers.Coeff) in nhds f,
+              ∀ (z : ℝ → Chambers.Space) (T : ℝ), Chambers.ClosedOrbit g z T → ∃ t, z t ∈ S
+'Chambers.Limit.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Limit.circuit_limit : ∀ {ι : Type u_1} {l : Ultrafilter ι} {f : Chambers.Coeff} {F : ι → Chambers.Coeff},
+  ¬Chambers.badFinite f →
+    ¬Chambers.badInfinity f →
+      Filter.Tendsto F (↑l) (nhds f) → (∀ᶠ (n : ι) in ↑l, Chambers.circuit (F n)) → Chambers.circuit f
+'Chambers.Limit.circuit_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.regular_iff : ∀ (f : Chambers.Coeff), f ∈ Chambers.U ↔ f ∉ Chambers.events
+'Chambers.regular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.closed_events : IsClosed Chambers.events
+'Chambers.closed_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Capture.count_constant : IsLocallyConstant fun f => (Chambers.sphereOrbits ↑f).encard
+'Chambers.Capture.count_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Capture.mark_constant : ∀ {f : Chambers.Coeff} {p : Chambers.Plane},
+  f ∈ Chambers.U →
+    Chambers.vel f p = 0 →
+      ∀ᶠ (v : Chambers.Coeff × Chambers.Plane) in nhds (f, p),
+        Chambers.vel v.1 v.2 = 0 → Chambers.Affine.sizes v.1 v.2 = Chambers.Affine.sizes f p
+'Chambers.Capture.mark_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Nonfocal.near : ∀ {f : Chambers.Coeff},
+  Chambers.Nonfocal f →
+    ¬Chambers.badInfinity f →
+      Chambers.SimpleZeros f →
+        ∀ᶠ (g : Chambers.Coeff) in nhds f,
+          ¬Chambers.badFinite g ∧
+            ¬Chambers.badInfinity g ∧
+              (∀ (z : ℝ → Chambers.Space) (T : ℝ), ¬Chambers.ClosedOrbit g z T) ∧ ¬Chambers.circuit g
+'Chambers.Nonfocal.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Nonfocal.regular : ∀ {f : Chambers.Coeff},
+  Chambers.Nonfocal f → ¬Chambers.badInfinity f → Chambers.SimpleZeros f → f ∈ Chambers.U
+'Chambers.Nonfocal.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.profile_mem : ∀ {f : Chambers.Coeff}, f ∈ Chambers.U → Chambers.profile f ∈ Chambers.allProfiles
+'Chambers.profile_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.allProfiles_card : Chambers.allProfiles.card = 29
+'Chambers.allProfiles_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.gradient_lower_bound : 15 ≤ Chambers.B2
+'Chambers.gradient_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Affine.empty_fifteen : 15 ≤ Chambers.Affine.countEmpty
+'Chambers.Affine.empty_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.exactly_three_without_positive : Chambers.noPositiveComponents.encard = 3
+'Chambers.exactly_three_without_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Node.exactly_six_meeting_node : (Chambers.Node.meeting Chambers.U).encard = 6
+'Chambers.Node.exactly_six_meeting_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Node.exactly_nine_meeting_zero_or_node : (Chambers.noPositiveComponents ∪
+      Chambers.Node.meeting Chambers.U).encard =
+  9
+'Chambers.Node.exactly_nine_meeting_zero_or_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Affine.expand_surjective : Function.Surjective Chambers.Affine.expand
+'Chambers.Affine.expand_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Affine.UpperEverywhere.expand_bijective : Chambers.Affine.UpperEverywhere →
+  Function.Bijective Chambers.Affine.expand
+'Chambers.Affine.UpperEverywhere.expand_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Affine.count_decomposition : Chambers.B2 =
+  Chambers.Affine.countEmpty + 4 * (Chambers.Affine.countOne 1 + Chambers.Affine.countOne (-1)) +
+    2 * (Chambers.Affine.countTwo 1 + Chambers.Affine.countTwo (-1))
+'Chambers.Affine.count_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Affine.plus_bijective : ∀ (Q : ℕ∞ × ℕ∞ → Prop), Function.Bijective (Chambers.Affine.placeMap 1 Q)
+'Chambers.Affine.plus_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Affine.minus_equiv : ∀ (Q : ℕ∞ × ℕ∞ → Prop),
+  Nonempty (Chambers.Affine.CenteredComponents (-1) Q ≃ ↑(Chambers.Affine.cyclicSets Q))
+'Chambers.Affine.minus_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Affine.normalized_count : Chambers.B2 =
+  Chambers.Affine.countEmpty +
+      4 *
+        (Chambers.Affine.plusCount Chambers.Affine.equalCounts +
+          Chambers.Affine.minusCount Chambers.Affine.equalCounts) +
+    2 *
+      (Chambers.Affine.plusCount Chambers.Affine.unequalCounts +
+        Chambers.Affine.minusCount Chambers.Affine.unequalCounts)
+'Chambers.Affine.normalized_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Affine.exact_of_normalized : Chambers.Affine.countEmpty = 39 →
+  Chambers.Affine.plusCount Chambers.Affine.equalCounts = 13 →
+    Chambers.Affine.minusCount Chambers.Affine.equalCounts = 34 →
+      Chambers.Affine.plusCount Chambers.Affine.unequalCounts = 9 →
+        Chambers.Affine.minusCount Chambers.Affine.unequalCounts = 8 → Chambers.ExactCount
+'Chambers.Affine.exact_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Limit.simple_period_bound : ∀ {f : Chambers.Coeff},
+  Chambers.SimpleZeros f →
+    ¬Chambers.badInfinity f →
+      ¬Chambers.circuit f →
+        ∃ D, ∀ᶠ (g : Chambers.Coeff) in nhds f, ∀ (z : ℝ → Chambers.Space) (T : ℝ), Chambers.ClosedOrbit g z T → T < D
+'Chambers.Limit.simple_period_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Limit.simple_capture : ∀ {f : Chambers.Coeff},
+  Chambers.SimpleZeros f →
+    ¬Chambers.badInfinity f →
+      ¬Chambers.circuit f →
+        ∀ {S : Set Chambers.Space},
+          (∀ (z : ℝ → Chambers.Space) (T : ℝ), Chambers.ClosedOrbit f z T → ∃ t, S ∈ nhds (z t)) →
+            ∀ {W : Chambers.Space → Set Chambers.Space},
+              (∀ (p : Chambers.Space), Chambers.Limit.weak f p → W p ∈ nhds p) →
+                ∀ᶠ (g : Chambers.Coeff) in nhds f,
+                  ∀ (z : ℝ → Chambers.Space) (T : ℝ),
+                    Chambers.ClosedOrbit g z T → (∃ t, z t ∈ S) ∨ ∃ p, Chambers.Limit.weak f p ∧ Set.range z ⊆ W p
+'Chambers.Limit.simple_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Limit.simple_no_circuit : ∀ {f : Chambers.Coeff},
+  Chambers.SimpleZeros f →
+    ¬Chambers.badInfinity f → ¬Chambers.circuit f → ∀ᶠ (g : Chambers.Coeff) in nhds f, ¬Chambers.circuit g
+'Chambers.Limit.simple_no_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Capture.upper : Chambers.Affine.UpperEverywhere
+'Chambers.Capture.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Network.Pivot.ray : ∀ {f : Chambers.Coeff} {N : Chambers.Network f} {p v : Chambers.Plane},
+  N.Pivot p → v ≠ 0 → ∃ q ∈ N.support, ∃ t, 0 < t ∧ Chambers.Sense.vector p q = t • v
+'Chambers.Network.Pivot.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.ShiGeometry.twenty_seven : 27 ≤ Chambers.B2
+'Chambers.ShiGeometry.twenty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Affine.emptyPart_first_two : (Chambers.Affine.emptyPart 0).encard = 3 ∧
+  (Chambers.Affine.emptyPart 1).encard = 6
+'Chambers.Affine.emptyPart_first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hopf.Clean.near : ∀ {f : Chambers.Coeff} {p : Chambers.Plane} {d : ℝ},
+  Chambers.Hopf.Clean f p →
+    Chambers.Hopf.Local f p d →
+      ∀ᶠ (w : Chambers.Coeff × Chambers.Plane) in nhds (f, p),
+        Chambers.vel w.1 w.2 = 0 →
+          (0 < Chambers.tr w.1 w.2 * d → w.1 ∈ Chambers.Affine.emptySubset) ∧
+            (Chambers.tr w.1 w.2 * d < 0 → w.1 ∈ Chambers.U ∧ Chambers.Affine.sizes w.1 w.2 = (1, 1))
+'Chambers.Hopf.Clean.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hopf.Clean.splitting : ∀ {f : Chambers.Coeff} {p : Chambers.Plane} {s : ℝ} {n : ℕ},
+  Chambers.Hopf.Clean f p →
+    Chambers.Hopf.Steps s (n + 1) (f, p) →
+      ∃ᶠ (w : Chambers.Hopf.Mark) in nhds (f, p),
+        Chambers.Hopf.Steps s 0 w ∧ w.1 ∈ Chambers.U ∧ Chambers.Affine.sizes w.1 w.2 = (↑(n + 1), ↑(n + 1))
+'Chambers.Hopf.Clean.splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hopf.Dual.near : ∀ {f : Chambers.Coeff} {p q : Chambers.Plane} {d e : ℝ},
+  Chambers.Hopf.Dual f p q →
+    Chambers.Hopf.Local f p d →
+      Chambers.Hopf.Local f q e →
+        ∀ᶠ (g : Chambers.Coeff) in nhds f,
+          Chambers.vel g p = 0 →
+            Chambers.vel g q = 0 →
+              Chambers.tr g p * d < 0 →
+                Chambers.tr g q * e < 0 →
+                  g ∈ Chambers.U ∧ Chambers.Affine.sizes g p = (2, 1) ∧ Chambers.Affine.sizes g q = (2, 1)
+'Chambers.Hopf.Dual.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Dulac.Certificate.no_circuit : ∀ {f : Chambers.Coeff} (C : Chambers.Dulac.Certificate f),
+  ¬Chambers.badInfinity f → Chambers.SimpleZeros f → Chambers.leadingTag f ≠ 2 ∨ -3 ≤ C.beta → ¬Chambers.circuit f
+'Chambers.Dulac.Certificate.no_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Dulac.Certificate.no_orbit : ∀ {f : Chambers.Coeff} (C : Chambers.Dulac.Certificate f)
+  {z : ℝ → Chambers.Space} {T : ℝ}, Chambers.ClosedOrbit f z T → False
+'Chambers.Dulac.Certificate.no_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Double.Witness.lower : 73 ≤ Chambers.B2
+'Chambers.Double.Witness.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Extreme.Bound.no_circuit : ∀ {p : Chambers.Extreme.Params} {m : Chambers.Plane} {l : ℝ},
+  Chambers.Extreme.Bound p m l →
+    Chambers.Extreme.only p m →
+      ¬Chambers.badInfinity (Chambers.Extreme.form p) →
+        Chambers.SimpleZeros (Chambers.Extreme.form p) → ¬Chambers.circuit (Chambers.Extreme.form p)
+'Chambers.Extreme.Bound.no_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Extreme.Bound.no_orbit : ∀ {p : Chambers.Extreme.Params} {m : Chambers.Plane} {z : ℝ → Chambers.Space}
+  {l P : ℝ},
+  Chambers.Extreme.Bound p m l → Chambers.Extreme.only p m → Chambers.ClosedOrbit (Chambers.Extreme.form p) z P → False
+'Chambers.Extreme.Bound.no_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Extreme.Witness.empty_lower : 25 ≤ Chambers.Affine.countEmpty
+'Chambers.Extreme.Witness.empty_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Extreme.Witness.lower : 89 ≤ Chambers.B2
+'Chambers.Extreme.Witness.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sector.invariant : ∀ {σ : ℝ} {Q : ℕ∞ × ℕ∞ → Prop} {x y : ↑(Chambers.Affine.sourceFields σ Q)},
+  ConnectedComponents.mk x = ConnectedComponents.mk y →
+    (Chambers.Sector.detects Chambers.Sector.split (↑x) 0 ↔ Chambers.Sector.detects Chambers.Sector.split (↑y) 0)
+'Chambers.Sector.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Sector.realized : ∀ (i : Fin 11), Chambers.Sector.row (Chambers.Sector.labels i)
+'Chambers.Sector.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Sector.eleven : 11 ≤ Chambers.Affine.countOne (-1)
+'Chambers.Sector.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Sector.lower : 97 ≤ Chambers.B2
+'Chambers.Sector.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hopf.quintic : ∀ {f : Chambers.Coeff} {p : Chambers.Plane} {s : ℝ},
+  Chambers.vel f p = 0 →
+    Chambers.tr f p = 0 →
+      0 < Chambers.det f p →
+        Chambers.Hopf.first f p = 0 → 0 < Chambers.Hopf.second f p * s → Chambers.Hopf.Steps s 2 (f, p)
+'Chambers.Hopf.quintic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hopf.septic : ∀ {f : Chambers.Coeff} {p : Chambers.Plane} {s : ℝ},
+  Chambers.vel f p = 0 →
+    Chambers.tr f p = 0 →
+      0 < Chambers.det f p →
+        Chambers.Hopf.first f p = 0 →
+          Chambers.Hopf.second f p = 0 → Chambers.Hopf.third f p * s < 0 → Chambers.Hopf.Steps s 3 (f, p)
+'Chambers.Hopf.septic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.OneOrbit.one : 7 ≤ Chambers.Affine.bins 1 Chambers.Affine.equalCounts (1, 1)
+'Chambers.OneOrbit.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.OneOrbit.three : 14 ≤ Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (1, 1)
+'Chambers.OneOrbit.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Beam.Test.no_orbit : ∀ {f : Chambers.Coeff} {V : Chambers.Plane → ℝ} {β : ℝ} {y : ℝ → Chambers.Space} {P : ℝ},
+  Chambers.Beam.Test f V β → Chambers.Beam.sole f → Chambers.Affine.CW f 0 → Chambers.ClosedOrbit f y P → False
+'Chambers.Beam.Test.no_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Wall.angular_ne : ∀ {f : Chambers.Coeff} {v x y : Chambers.Plane},
+  Chambers.Affine.CW f 0 →
+    Chambers.Affine.occupied f 0 →
+      0 ∈ Chambers.Zeros.sources f →
+        v ∈ Chambers.Zeros.sources f →
+          v ≠ 0 →
+            x ∈ Chambers.Zeros.saddles f →
+              y ∈ Chambers.Zeros.saddles f →
+                x ≠ y → Chambers.ang f (Chambers.Affine.act (Chambers.Affine.jac f 0) v) ≠ 0
+'Chambers.Wall.angular_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Wall.rotation_ne : ∀ {f : Chambers.Coeff} {x y z v : Chambers.Plane},
+  Chambers.Affine.CW f 0 →
+    Chambers.Affine.occupied f 0 →
+      Chambers.LeadingRegular f →
+        0 ∈ Chambers.Zeros.sources f →
+          x ∈ Chambers.Zeros.sources f →
+            x ≠ 0 →
+              y ∈ Chambers.Zeros.saddles f →
+                z ∈ Chambers.Zeros.saddles f →
+                  y ≠ z →
+                    Chambers.ang f v = 0 →
+                      0 < Chambers.Sector.pole f v →
+                        Chambers.Affine.wedge v (Chambers.Affine.act (Chambers.Affine.jac f x) v) ≠ 0
+'Chambers.Wall.rotation_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Wall.dual_ne : ∀ {v : Chambers.Plane} {f : Chambers.Coeff},
+  Chambers.Affine.CW f 0 →
+    Chambers.Affine.occupied f 0 →
+      Chambers.Affine.occupied f v →
+        v ≠ 0 → 0 < Chambers.tr f 0 → Chambers.ang f (Chambers.Affine.act (Chambers.Affine.jac f 0) v) ≠ 0
+'Chambers.Wall.dual_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Chart.empty_lower : 39 ≤ Chambers.Affine.countEmpty
+'Chambers.Chart.empty_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Dual.seven_plus : 7 ≤ Chambers.Affine.countTwo 1
+'Chambers.Dual.seven_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Dual.four_minus : 4 ≤ Chambers.Affine.countTwo (-1)
+'Chambers.Dual.four_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.lower145 : 145 ≤ Chambers.B2
+'Chambers.lower145' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Line.Shape.attracts : ∀ {p : FourCycles.DoubleParams} {m : ℝ},
+  Chambers.Line.Shape p → ∀ (g : p.Graph m), p.R m = 0 → m < 1 → g.exponent < 0
+'Chambers.Line.Shape.attracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Line.Shape.repels : ∀ {p : FourCycles.DoubleParams} {m : ℝ},
+  Chambers.Line.Shape p → ∀ (g : p.Graph m), p.R m = 0 → 1 < m → 0 < g.exponent
+'Chambers.Line.Shape.repels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Line.invariant.bound : ∀ {f : Chambers.Coeff} {a v : Chambers.Plane},
+  Chambers.Line.invariant f a v → f ∈ Chambers.U → (Chambers.field f).cycles.encard ≤ 1
+'Chambers.Line.invariant.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.exactly_fifteen_empty_first : Chambers.emptyFirst.encard = 15
+'Chambers.exactly_fifteen_empty_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Trio.two_sources : (Chambers.vacantRow (1, 1, 2, 1)).encard = 1
+'Chambers.Trio.two_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Trio.two_sinks : (Chambers.vacantRow (1, 1, 1, 2)).encard = 1
+'Chambers.Trio.two_sinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Twin.large_sources : (Chambers.vacantRow (3, 2, 2, 0)).encard = 4
+'Chambers.Twin.large_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Twin.large_sinks : (Chambers.vacantRow (3, 2, 0, 2)).encard = 4
+'Chambers.Twin.large_sinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Twin.small_sources : (Chambers.vacantRow (1, 2, 2, 0)).encard = 1
+'Chambers.Twin.small_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Twin.small_sinks : (Chambers.vacantRow (1, 2, 0, 2)).encard = 1
+'Chambers.Twin.small_sinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Single.counts : ∀ {f : Chambers.Coeff},
+  f ∈ Chambers.U →
+    Chambers.Wheel.NoOrbit f →
+      Chambers.angularTag f = 1 →
+        Chambers.leadingTag f = 2 → 0 < (Chambers.Zeros.sources f).ncard ∧ 0 < (Chambers.Zeros.sinks f).ncard
+'Chambers.Single.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Signs.aux_ne : ∀ {f : Chambers.Coeff} {v : Chambers.Plane},
+  f ∈ Chambers.U →
+    Chambers.vel f 0 = 0 →
+      Chambers.Affine.CW f 0 →
+        1 < (Chambers.field f).cycles.encard → v ≠ 0 → Chambers.ang f v = 0 → Chambers.Signs.aux f 0 v ≠ 0
+'Chambers.Signs.aux_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Signs.invariant : ∀ {s : ℝ} {Q : ℕ∞ × ℕ∞ → Prop} {x y : ↑(Chambers.Affine.sourceFields s Q)},
+  ConnectedComponents.mk x = ConnectedComponents.mk y → Chambers.Signs.key x = Chambers.Signs.key y
+'Chambers.Signs.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Signs.code_center : ∀ {f : Chambers.Coeff} {m : Chambers.Plane},
+  0 < Chambers.tr f m → Chambers.Signs.code (Chambers.Affine.center f m, 0) = Chambers.Signs.code (f, m)
+'Chambers.Signs.code_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Pairs.One.bound : 6 ≤ Chambers.Affine.bins 1 Chambers.Affine.equalCounts (2, 2)
+'Chambers.Pairs.One.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Pairs.Ten.bound : 10 ≤ Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (2, 2)
+'Chambers.Pairs.Ten.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.plus_thirteen : 13 ≤ Chambers.Affine.countOne 1
+'Chambers.plus_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.minus_twenty_four : 24 ≤ Chambers.Affine.countOne (-1)
+'Chambers.minus_twenty_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.lower209 : 209 ≤ Chambers.B2
+'Chambers.lower209' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Offset.Shape.nest : ∀ {p : FourCycles.DoubleParams} {m : FourCycles.Plane},
+  Chambers.Offset.Shape p →
+    0 < m.2 → ∀ {ε : ℝ}, ε ≠ 0 → (∀ (g : p.Graph m.2), 0 < ε * g.exponent) → (p.field.nest m).Subsingleton
+'Chambers.Offset.Shape.nest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Tie.Shape.attracts : ∀ {p : FourCycles.DoubleParams} {m : ℝ},
+  Chambers.Tie.Shape p → ∀ (g : p.Graph m), m < 1 → g.exponent < 0
+'Chambers.Tie.Shape.attracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Tie.Shape.repels : ∀ {p : FourCycles.DoubleParams} {m : ℝ},
+  Chambers.Tie.Shape p → ∀ (g : p.Graph m), 1 < m → 0 < g.exponent
+'Chambers.Tie.Shape.repels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Pairs.pair19 : Chambers.Pairs.Birth (-20 / 121, -512 / 213, -1 / 104) (3, 3, 1, 0) 2
+'Chambers.Pairs.pair19' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Pairs.pair20 : Chambers.Pairs.Birth (-15 / 17, 17 / 16, 1 / 12) (3, 2, 1, 1) 2
+'Chambers.Pairs.pair20' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Tie.unequal : ∀ {f : Chambers.Coeff} {u v : Chambers.Plane},
+  f ∈ Chambers.U →
+    Chambers.Tie.wide f 0 →
+      Chambers.Tie.nodes f →
+        Chambers.Signs.root f u →
+          Chambers.Signs.root f v →
+            Chambers.Affine.wedge u v ≠ 0 →
+              0 < Chambers.Signs.weight f 0 u * Chambers.Signs.weight f 0 v →
+                Chambers.Tie.ratio f u ≠ Chambers.Tie.ratio f v
+'Chambers.Tie.unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Tie.invariant : ∀ {s : ℝ} {x y : ↑(Chambers.Affine.sourceFields s Chambers.Affine.equalCounts)},
+  ConnectedComponents.mk x = ConnectedComponents.mk y → (Chambers.Tie.rises x ↔ Chambers.Tie.rises y)
+'Chambers.Tie.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Pairs.Three.bound : 14 ≤ Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (2, 2)
+'Chambers.Pairs.Three.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.minus_twenty_eight : 28 ≤ Chambers.Affine.countOne (-1)
+'Chambers.minus_twenty_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.lower225 : 225 ≤ Chambers.B2
+'Chambers.lower225' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.AlignTrio.two_sources : (Chambers.vacantRow (3, 1, 2, 1)).encard = 3
+'Chambers.AlignTrio.two_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.AlignTrio.two_sinks : (Chambers.vacantRow (3, 1, 1, 2)).encard = 3
+'Chambers.AlignTrio.two_sinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Pairs.six_triples : 6 ≤ Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (3, 3)
+'Chambers.Pairs.six_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.minus_thirty_four : 34 ≤ Chambers.Affine.countOne (-1)
+'Chambers.minus_thirty_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.lower249 : 249 ≤ Chambers.B2
+'Chambers.lower249' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fraction.Shape.separation : ∀ {p : FourCycles.DoubleParams} {t m : ℝ} {g : p.Graph m},
+  Chambers.Fraction.Shape p →
+    ∀ (u : Chambers.Line.Wings g),
+      t ∈ Set.Ioo 0 (Min.min u.L.h u.R.h) →
+        0 < p.V * (FourCycles.DoubleParams.Graph.Track.Q u.R t - FourCycles.DoubleParams.Graph.Track.Q u.L t)
+'Chambers.Fraction.Shape.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fraction.Shape.no_loop : ∀ {p : FourCycles.DoubleParams},
+  Chambers.Fraction.Shape p →
+    ∀ {m : FourCycles.Plane} (L : FourCycles.Loop p.chart.field),
+      FourCycles.Surrounds (Set.range L.z) m → p.chart.field.eval m = 0 → 0 < m.2 → False
+'Chambers.Fraction.Shape.no_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Opposite.Shape.unique : ∀ {p : FourCycles.DoubleParams} {m : Chambers.Plane},
+  Chambers.Opposite.Shape p → 0 < m.2 → m.2 ≠ 1 → (p.field.nest m).Subsingleton
+'Chambers.Opposite.Shape.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Opposite.Shape.multiplier : ∀ {p : FourCycles.DoubleParams} {m : Chambers.Plane},
+  Chambers.Opposite.Shape p →
+    0 < m.2 →
+      m.2 ≠ 1 →
+        ∀ {G : FourCycles.Orbit},
+          p.field.eval m = 0 →
+            FourCycles.Surrounds G m → ∀ {P : ℝ → ℝ} {r : ℝ}, FourCycles.ReturnAt p.field G P r → deriv P r ≠ 1
+'Chambers.Opposite.Shape.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.no_circuit : ∀ {r : Chambers.Fence.Data},
+  r.Ready →
+    0 < r.b →
+      (∀ (p : Chambers.Plane), Chambers.vel r.p.make p = 0 → 0 < Chambers.det r.p.make p) → ¬Chambers.circuit r.p.make
+'Chambers.Fence.no_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Model.loop : ∀ {r : Chambers.Fence.Data} {m : Chambers.Plane},
+  Chambers.Fence.Model r m →
+    (Chambers.zeros r.p.make).Finite → ∃ G, (Chambers.field r.p.make).PeriodicOrbit G ∧ ∀ v ∈ G, 0 ≤ v.2
+'Chambers.Fence.Model.loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Opposite.Box.outer : ∀ {p : FourCycles.DoubleParams},
+  Chambers.Opposite.Box p →
+    ¬Chambers.badInfinity (Chambers.Offset.form p) →
+      Chambers.Hopf.WithOuter (Chambers.Offset.form p) (Chambers.Opposite.mark p p.K)
+'Chambers.Opposite.Box.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hopf.WithOuter.splitting : ∀ {f : Chambers.Coeff} {p : Chambers.Plane} {s : ℝ} {n : ℕ},
+  Chambers.Hopf.WithOuter f p →
+    Chambers.Hopf.Steps s (n + 1) (f, p) →
+      ∃ᶠ (w : Chambers.Hopf.Mark) in nhds (f, p),
+        Chambers.Hopf.Steps s 0 w ∧
+          w.1 ∈ Chambers.U ∧
+            Chambers.Affine.sizes w.1 w.2 = (↑(n + 2), ↑(n + 1)) ∧ ∃ q, Chambers.Affine.sizes w.1 q = (↑(n + 2), 1)
+'Chambers.Hopf.WithOuter.splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Opposite.plus_both : Chambers.Hopf.Both 1 3 2
+'Chambers.Opposite.plus_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Opposite.minus_both : Chambers.Hopf.Both (-1) 3 2
+'Chambers.Opposite.minus_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Opposite.large_both : Chambers.Hopf.Both (-1) 4 3
+'Chambers.Opposite.large_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Dual.nine_plus : 9 ≤ Chambers.Affine.countTwo 1
+'Chambers.Dual.nine_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Dual.eight_minus : 8 ≤ Chambers.Affine.countTwo (-1)
+'Chambers.Dual.eight_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.lower261 : 261 ≤ Chambers.B2
+'Chambers.lower261' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.exact_iff_upper : Chambers.ExactCount ↔
+  Chambers.Affine.countEmpty ≤ 39 ∧
+    Chambers.Affine.plusCount Chambers.Affine.equalCounts ≤ 13 ∧
+      Chambers.Affine.minusCount Chambers.Affine.equalCounts ≤ 34 ∧
+        Chambers.Affine.plusCount Chambers.Affine.unequalCounts ≤ 9 ∧
+          Chambers.Affine.minusCount Chambers.Affine.unequalCounts ≤ 8
+'Chambers.exact_iff_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Trine.sources : (Chambers.vacantRow (3, 1, 3, 0)).encard = 2
+'Chambers.Trine.sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Trine.sinks : (Chambers.vacantRow (3, 1, 0, 3)).encard = 2
+'Chambers.Trine.sinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Twin.high_sources : (Chambers.vacantRow (3, 0, 2, 0)).encard = 1
+'Chambers.Twin.high_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Twin.high_sinks : (Chambers.vacantRow (3, 0, 0, 2)).encard = 1
+'Chambers.Twin.high_sinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Tests.Dual.no_circuit : ∀ {p : Chambers.Offset.Raw} {m n : Chambers.Plane},
+  Chambers.Tests.Dual p m n →
+    Chambers.SimpleZeros p.make →
+      ¬Chambers.badInfinity p.make →
+        Chambers.leadingTag p.make ≠ 2 →
+          (∀ (z : Chambers.Plane), Chambers.vel p.make z = 0 → 0 < Chambers.det p.make z → z = m ∨ z = n) →
+            ¬Chambers.circuit p.make
+'Chambers.Tests.Dual.no_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Tests.Dual.signed : ∀ {p : Chambers.Offset.Raw} {m n : Chambers.Plane},
+  Chambers.Tests.Dual p m n →
+    Chambers.Tests.Signed (Chambers.field p.make) m (Chambers.Tests.Dual.direction p) ∧
+      Chambers.Tests.Signed (Chambers.field p.make) n (-Chambers.Tests.Dual.direction p)
+'Chambers.Tests.Dual.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Tests.Dual.top_first : ∀ {p : Chambers.Offset.Raw} {m n : Chambers.Plane},
+  Chambers.Tests.Dual p m n →
+    Chambers.tr p.make m = 0 → Chambers.Tests.Dual.direction p * Chambers.Hopf.first p.make m < 0
+'Chambers.Tests.Dual.top_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Tests.Dual.bottom_first : ∀ {p : Chambers.Offset.Raw} {m n : Chambers.Plane},
+  Chambers.Tests.Dual p m n →
+    Chambers.tr p.make n = 0 → 0 < Chambers.Tests.Dual.direction p * Chambers.Hopf.first p.make n
+'Chambers.Tests.Dual.bottom_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Wheel.Guard.obstruction : ∀ {f : Chambers.Coeff} {K : Set Chambers.Plane},
+  Chambers.Wheel.Guard f K →
+    Chambers.Wheel.Separate f K →
+      Chambers.LeadingRegular f →
+        Chambers.SimpleZeros f →
+          0 < Chambers.det f 0 →
+            Chambers.tr f 0 ≤ 0 →
+              (∀ᶠ (d : ℝ) in nhdsWithin 0 (Set.Ioi 0), Chambers.Wheel.noPair (Chambers.Wheel.bias f (-d))) →
+                ((Chambers.field f).hyperbolicNest 0).Nonempty ∨ Chambers.tr f 0 = 0 ∧ 0 < Chambers.Hopf.first f 0 →
+                  False
+'Chambers.Wheel.Guard.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Wheel.Guard.produces : ∀ {f g : Chambers.Coeff} {K : Set Chambers.Plane},
+  Chambers.Wheel.Guard g K →
+    0 < Chambers.tr g 0 →
+      Chambers.vel f 0 = 0 ∧ 0 < Chambers.det f 0 ∧ 0 < Chambers.tr f 0 →
+        Chambers.Wheel.Comparison f g K →
+          (∀ p ∈ Chambers.Wheel.rim K, Chambers.vel g p ≠ 0) →
+            (Chambers.zeros f).Finite →
+              (∀ p ∈ closure (Chambers.Wheel.inner K), Chambers.vel f p = 0 → p = 0) →
+                ∃ G,
+                  (Chambers.field f).PeriodicOrbit G ∧ FourCycles.Surrounds G 0 ∧ G ⊆ closure (Chambers.Wheel.inner K)
+'Chambers.Wheel.Guard.produces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Bautin.seven : Cardinal.mk (ConnectedComponents ↑Chambers.Bautin.Weak) = 7
+'Chambers.Bautin.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Bautin.free : ∀ {z : Chambers.Bautin.Mark}, z ∈ Chambers.Bautin.Weak → Chambers.Bautin.Free z.1 z.2
+'Chambers.Bautin.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Bautin.blank : ∀ {z : Chambers.Bautin.Mark},
+  z ∈ Chambers.Bautin.Weak →
+    0 < Chambers.BautinBands.T (Chambers.Bautin.data z).1.1 (Chambers.Bautin.data z).1.2 → Chambers.Bautin.Blank z.1
+'Chambers.Bautin.blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hopf.SimpleMark.one_germ : ∀ {f : Chambers.Coeff} {p : Chambers.Plane} {s : ℝ},
+  Chambers.Hopf.SimpleMark f p →
+    Chambers.Hopf.first f p * s < 0 → Chambers.PathGerm (Chambers.Hopf.grown s 1 f p) (f, p)
+'Chambers.Hopf.SimpleMark.one_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hopf.SimpleMark.two_germ : ∀ {f : Chambers.Coeff} {p : Chambers.Plane} {s : ℝ},
+  Chambers.Hopf.SimpleMark f p →
+    Chambers.Hopf.first f p = 0 →
+      0 < Chambers.Hopf.second f p * s → Chambers.PathGerm (Chambers.Hopf.grown s 2 f p) (f, p)
+'Chambers.Hopf.SimpleMark.two_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hopf.SimpleMark.three_germ : ∀ {f : Chambers.Coeff} {p : Chambers.Plane} {s : ℝ},
+  Chambers.Hopf.SimpleMark f p →
+    Chambers.Hopf.first f p = 0 →
+      Chambers.Hopf.second f p = 0 →
+        Chambers.Hopf.third f p * s < 0 → Chambers.PathGerm (Chambers.Hopf.grown s 3 f p) (f, p)
+'Chambers.Hopf.SimpleMark.three_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.exactly_thirty_nine_vacant : Chambers.vacantComponents.encard = 39
+'Chambers.exactly_thirty_nine_vacant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Affine.countEmpty_exact : Chambers.Affine.countEmpty = 39
+'Chambers.Affine.countEmpty_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.exact_iff_occupied_centered : Chambers.ExactCount ↔
+  Chambers.Affine.countOne 1 ≤ 13 ∧
+    Chambers.Affine.countOne (-1) ≤ 34 ∧ Chambers.Affine.countTwo 1 ≤ 9 ∧ Chambers.Affine.countTwo (-1) ≤ 8
+'Chambers.exact_iff_occupied_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.exact_iff_occupied : Chambers.ExactCount ↔
+  Chambers.Affine.plusCount Chambers.Affine.equalCounts ≤ 13 ∧
+    Chambers.Affine.minusCount Chambers.Affine.equalCounts ≤ 34 ∧
+      Chambers.Affine.plusCount Chambers.Affine.unequalCounts ≤ 9 ∧
+        Chambers.Affine.minusCount Chambers.Affine.unequalCounts ≤ 8
+'Chambers.exact_iff_occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourCycles.DoubleParams.Band.inner_expands : ∀ {p : FourCycles.DoubleParams} {a : FourCycles.Plane} {s : ℝ}
+  (B : p.Band a) {b : ℝ},
+  s ≠ 0 → 0 ≤ b → p.signedCriterion a s b → 0 < s * (deriv (FourCycles.rayReturn p.field a) B.l.r - 1)
+'FourCycles.DoubleParams.Band.inner_expands' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourCycles.DoubleParams.Band.outer_contracts : ∀ {p : FourCycles.DoubleParams} {a : FourCycles.Plane} {s : ℝ}
+  (B : p.Band a) {b : ℝ},
+  s ≠ 0 → 0 ≤ b → p.signedCriterion a s b → s * (deriv (FourCycles.rayReturn p.field a) B.h.r - 1) < 0
+'FourCycles.DoubleParams.Band.outer_contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Bautin.Positive.clean : ∀ {i : Chambers.BautinBands.Row} {z : Chambers.Bautin.Mark},
+  Chambers.Bautin.Positive i → z ∈ Chambers.Bautin.region i → Chambers.Hopf.Clean z.1 z.2
+'Chambers.Bautin.Positive.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Bautin.at_most_eight : Cardinal.mk ↑Chambers.Bautin.attached ≤ 8
+'Chambers.Bautin.at_most_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Binest.count_one : Cardinal.mk ↑(Chambers.Binest.subset 1) = 2
+'Chambers.Binest.count_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Binest.count_three : Cardinal.mk ↑(Chambers.Binest.subset (-1)) = 1
+'Chambers.Binest.count_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Binest.exact_six : 2 * (Cardinal.mk ↑(Chambers.Binest.subset 1) + Cardinal.mk ↑(Chambers.Binest.subset (-1))) =
+  6
+'Chambers.Binest.exact_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Tests.rect_clean : ∀ {m : Chambers.Plane} {f : Chambers.Coeff},
+  Chambers.Chart.Rect f →
+    f 3 < 0 ∨ 1 < f 3 →
+      f 4 ^ 2 + 4 * (1 - f 3) * f 5 < 0 →
+        f 3 ≠ -1 →
+          1 + 2 * f 3 ≠ 0 →
+            f 4 ≠ 0 →
+              Chambers.vel f m = 0 →
+                Chambers.tr f m ≠ 0 → Chambers.Tests.Robust f m → Chambers.Tests.Clean (Chambers.field f) m
+'Chambers.Tests.rect_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Tests.rect_narrow : ∀ {m : Chambers.Plane} {f : Chambers.Coeff},
+  Chambers.Chart.Rect f →
+    f 3 < 0 ∨ 1 < f 3 →
+      f 4 ^ 2 + 4 * (1 - f 3) * f 5 < 0 →
+        f 3 ≠ -1 →
+          1 + 2 * f 3 ≠ 0 →
+            f 4 ≠ 0 →
+              Chambers.vel f m = 0 →
+                Chambers.tr f m ≠ 0 → Chambers.Tests.Opposed f m → Chambers.Tests.Narrow (Chambers.field f) m
+'Chambers.Tests.rect_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Tests.robust_strong : ∀ {p : FourCycles.DoubleParams} {a : Chambers.Plane} {G : Set Chambers.Plane},
+  p.regular →
+    p.q < 0 ∨ 1 < p.q →
+      p.L < -1 / (4 * (1 + 2 * p.q) ^ 2) →
+        p.field.eval a = 0 →
+          0 < a.2 →
+            p.field.trace a ≠ 0 →
+              Chambers.Tests.Robust (Chambers.Perturb.coefficients p.field) a →
+                FourCycles.Surrounds G a → ∀ {P : ℝ → ℝ} {r : ℝ}, FourCycles.ReturnAt p.field G P r → deriv P r ≠ 1
+'Chambers.Tests.robust_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Node.Elliptic.access : ∀ {f : Chambers.Coeff},
+  f ∈ Chambers.U →
+    Chambers.Node.Source f 0 →
+      Chambers.Wheel.Rotor f →
+        (Chambers.Affine.sizes f 0).2 = 1 →
+          Chambers.angularTag f = 1 →
+            Chambers.leadingTag f = 0 → ∃ k, Chambers.Node.Elliptic.Endpoint k ∧ Chambers.Hopf.approaches f k
+'Chambers.Node.Elliptic.access' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.SecWeak.alternative : ∀ {f : Chambers.Coeff},
+  f ∈ Chambers.U →
+    Chambers.Node.Source f 0 →
+      Chambers.Wheel.Rotor f →
+        (Chambers.Affine.sizes f 0).2 = 1 →
+          Chambers.angularTag f = 1 →
+            Chambers.leadingTag f = 0 →
+              Chambers.Hopf.approaches f Chambers.SecWeak.base ∨
+                ∃ a b h d,
+                  Chambers.SecWeak.Gap a b h ∧
+                    Chambers.delta (Chambers.SecWeak.S a b h d) < 0 ∧
+                      0 < d ∧ Chambers.SecWeak.ell a b h d < 0 ∧ Chambers.Hopf.approaches f (Chambers.SecWeak.S a b h d)
+'Chambers.SecWeak.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ChamberInputs.strong_fold : ∀ {p : FourCycles.DoubleParams} {a : FourCycles.Plane} {G : FourCycles.Orbit} {P : ℝ → ℝ}
+  {r : ℝ},
+  p.regular →
+    p.q < 0 ∨ 1 < p.q →
+      p.L < -1 / (4 * (1 + 2 * p.q) ^ 2) →
+        p.field.eval a = 0 →
+          0 < a.2 →
+            p.field.trace a ≠ 0 →
+              FourCycles.Surrounds G a →
+                FourCycles.ReturnAt p.field G P r →
+                  deriv P r = 1 →
+                    ∃ x > 0,
+                      FourCycles.launch a x ∈ G ∧
+                        FourCycles.DoubleParams.SelfHit p.field a x ∧
+                          deriv (FourCycles.rayReturn p.field a) x = 1 ∧
+                            iteratedDeriv 2 (FourCycles.rayReturn p.field a) x < 0 ∧
+                              ∀ (H : FourCycles.Orbit), p.field.PeriodicOrbit H → FourCycles.Surrounds H a → G = H
+'ChamberInputs.strong_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ChamberInputs.Other.companion : ∀ {p : FourCycles.DoubleParams} {m : FourCycles.Plane},
+  p.regular →
+    p.q < 0 ∨ 1 < p.q →
+      p.L < -1 / (4 * (1 + 2 * p.q) ^ 2) →
+        p.field.eval m = 0 →
+          0 < m.2 →
+            p.field.trace m ≠ 0 →
+              ¬(p.field.nest m).Subsingleton →
+                ∃ n, p.field.eval n = 0 ∧ 0 < n.2 ∧ n ≠ m ∧ 0 ≤ p.field.trace n * p.field.trace m
+'ChamberInputs.Other.companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ChamberInputs.twist_disappears : ∀ {p : FourCycles.DoubleParams} {a : FourCycles.Plane} {x : ℝ},
+  p.field.eval a = 0 →
+    0 < a.2 →
+      0 < x →
+        FourCycles.DoubleParams.SelfHit p.field a x →
+          deriv (FourCycles.rayReturn p.field a) x = 1 →
+            iteratedDeriv 2 (FourCycles.rayReturn p.field a) x < 0 →
+              ∀ᶠ (z : ℝ × ℝ) in nhds (0, x), z.1 < 0 → FourCycles.rayReturn (p.twist z.1).field a z.2 < z.2
+'ChamberInputs.twist_disappears' depends on axioms: [propext, Classical.choice, Quot.sound]

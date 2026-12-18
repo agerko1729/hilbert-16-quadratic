@@ -114,7 +114,19 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The archive is a source snapshot. A clean source rebuild and independent
-kernel replay are pending. It corrects the earlier archive by separating
-`TiltThird261.lean` and `TripleThird261.lean`.
+All 782 modules were built from source against the pinned development.
+The build resumed after an interruption, reusing 549 artifacts whose source,
+dependency and object hashes matched the receipts of the same isolated build.
+The remaining 233 modules, including the audit, were compiled in the final
+run. The audit checked 14,239 local declarations, including 10,765 theorems.
+The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The full dependency closure passed `leanchecker --fresh Audit261`.
+The [report](checked.txt) includes the statement and axiom dependencies of
+the main theorems. The replay script hashes the source inputs as
 
+```
+37c4b0b829297c882d1a762ce7670343f5e864d2c134e7aec3aeddbeb6ca7b04
+```
+
+This snapshot supersedes a development archive with a module name collision.
+The separate modules are `TiltThird261.lean` and `TripleThird261.lean`.
