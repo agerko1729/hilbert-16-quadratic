@@ -71,6 +71,10 @@ Local constancy of cycle counts alone would not establish coverage.
 * `OvalOne261.lean` and `VaultRow261.lean` give uniqueness for one
   occupied nest with one or two cycles, one direction and two
   positive-index equilibria.
+* `CrowdNormalizedSix261.lean` proves `Pairs.One.exact_six`. With
+  one direction at infinity and two cycles in a single nest, there
+  are exactly six normalized components, or 24 after the symmetry
+  factor. The following eight are included in that count.
 * `BendRow261.lean` proves `Flank.row_two_exact`. With one direction,
   two finite saddles and both cycles in one nest, there are exactly two
   normalized components, hence eight in the full space. This subcount
@@ -81,7 +85,11 @@ Local constancy of cycle counts alone would not establish coverage.
 * For one cycle and an empty sink in the same four-equilibrium family,
   `SingleLimit261.lean` reaches a simple Hopf point without any exterior
   cycle or saddle circuit. `SingleMain261.lean` connects the nonsplit
-  part of that weak-focus family. The split part still needs coverage.
+  part of that weak-focus family. `SingleReduce261.lean` reduces the
+  remaining case to an explicit family of weak foci with two saddles.
+  `RichCompare261.lean` rules out a first contact on the active side
+  under the stated hypotheses on the secant path. The endpoint and
+  coverage of this family are still open in this snapshot.
 * `DuplexStamp261.lean` counts 18 full components attached to the
   simultaneous simple Hopf families. This count uses an access condition.
 
@@ -132,14 +140,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 27,957 local declarations, including 20,846 theorems.
-The 1,651 source modules include the audit. The last build compiled 34
-modules and reused 1,617 artifacts whose source, dependency and object
+The audit checked 29,804 local declarations, including 22,275 theorems.
+The 1,800 source modules include the audit. The last build compiled 81
+modules and reused 1,719 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-e8d3f4abb448ae16be310e81f052934ea45d731b53c52681a2c7cfc03615ee9d
+aba633a9a06820980c32a27e2269ed12dee152eee8f1b6e1794b9931c1d67b51
 ```

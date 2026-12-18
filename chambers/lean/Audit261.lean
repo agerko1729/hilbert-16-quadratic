@@ -80,6 +80,13 @@ import SctJumpClose261
 import SingleLimit261
 import SingleMain261
 import SctJumpSide261
+import SingleReduce261
+import AscendShelfLanding261
+import SctJumpPersist261
+import CrowdDescending261
+import CrowdThickness261
+import RichArea261
+import CrowdNormalizedSix261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -549,3 +556,27 @@ set_option pp.fullNames true
 #print axioms Chambers.Twin.Branch.Mixed.aligned_joins
 #check @Chambers.Sct.Jump.Frame.grows
 #print axioms Chambers.Sct.Jump.Frame.grows
+#check @Chambers.Twin.Branch.Mixed.reaches
+#print axioms Chambers.Twin.Branch.Mixed.reaches
+#check @Chambers.Twin.Branch.Mixed.stream
+#print axioms Chambers.Twin.Branch.Mixed.stream
+#check @Chambers.Twin.Branch.Mixed.Gear.Live.reaches
+#print axioms Chambers.Twin.Branch.Mixed.Gear.Live.reaches
+#check @Chambers.Duplex.surplus
+#print axioms Chambers.Duplex.surplus
+#check @Chambers.Flank.Hub.connected
+#print axioms Chambers.Flank.Hub.connected
+#check @Chambers.Ascend.Shelf.larger_attached
+#print axioms Chambers.Ascend.Shelf.larger_attached
+#check @Chambers.Sct.Jump.Bed.survives
+#print axioms Chambers.Sct.Jump.Bed.survives
+#check @Chambers.Fence.Crowd.Carry.nonnegative
+#print axioms Chambers.Fence.Crowd.Carry.nonnegative
+#check @Chambers.Fence.Crowd.Doubled.positive
+#print axioms Chambers.Fence.Crowd.Doubled.positive
+#check @Chambers.Sct.Rich.excludes
+#print axioms Chambers.Sct.Rich.excludes
+#check @Chambers.Fence.Crowd.double_same
+#print axioms Chambers.Fence.Crowd.double_same
+#check @Chambers.Pairs.One.exact_six
+#print axioms Chambers.Pairs.One.exact_six
