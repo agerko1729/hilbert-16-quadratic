@@ -102,13 +102,18 @@ Local constancy of cycle counts alone would not establish coverage.
   two-saddle family, does its chamber meet one of the two known
   branches? The precise hypothesis is `OneOrbit.Plus.Closes`.
   `HoldPrime261.lean` gives a strict normal form for this case.
-  `HoldTraced261.lean` gives a local continuation criterion.
-* `StrandPanel261.lean` identifies a homoclinic contact by an analytic
-  splitting function in the specified family of two-cycle fields.
-  `StrandDescent261.lean` proves access to the trace-zero wall there.
-  Access still leaves a connectivity question on that wall.
-* `AscendBasinSeptic261.lean` records the possible obstructions to
-  reaching an order-three weak focus with the other nest empty.
+  `HoldStart261.lean` connects the original chamber to that
+  family. `HoldReach261.lean` transports the chamber through a
+  short displacement even at a limit of reachable parameters.
+* `StrandPairEnd261.lean` proves `Sct.doubles_count`. For three
+  directions, one finite saddle, one source and two cycles around
+  that source, exactly two normalized components occur. The proof
+  connects each of the two labels to the order-two focus family.
+  It includes simultaneous saddle and finite-equilibrium collisions.
+* `AscendBasinLand261.lean` proves `Ascend.Basin.indefinite_weak`.
+  In the chart where the parameters `q` and `C` are positive, a
+  chamber with three cycles around the mark and the other nest empty
+  reaches the trace-zero surface. Other charts remain open.
 * `DuplexStamp261.lean` counts 18 full components attached to the
   simultaneous simple Hopf families. This count uses an access condition.
 
@@ -159,14 +164,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 35,578 local declarations, including 26,254 theorems.
-The 2,034 source modules include the audit. The last build compiled 86
-modules and reused 1,948 artifacts whose source, dependency and object
+The audit checked 37,370 local declarations, including 27,590 theorems.
+The 2,129 source modules include the audit. The last build compiled 96
+modules and reused 2,033 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-72d7cfbbacca2dda1e78701db53369dc9e56a30854fb7f75dabd2a3a1b9e846c
+e74d5668bc1af67d12d7c0f71f0a9c1f1a2a7cd18a9dad8035b1c2cc75385640
 ```

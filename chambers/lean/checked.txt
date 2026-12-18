@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 72d7cfbbacca2dda1e78701db53369dc9e56a30854fb7f75dabd2a3a1b9e846c
-2034 local modules, including the audit.
-Compiled 86 modules. Reused 1948 local modules.
+Local SHA-256 e74d5668bc1af67d12d7c0f71f0a9c1f1a2a7cd18a9dad8035b1c2cc75385640
+2129 local modules, including the audit.
+Compiled 96 modules. Reused 2033 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 35578 declarations including 26254 theorems from 2033 modules.
+Checked 37370 declarations including 27590 theorems from 2128 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -1218,3 +1218,50 @@ Chambers.OneOrbit.Plus.of_survivors : Chambers.OneOrbit.Plus.Closes → Chambers
             ∀ (G : FourCycles.Orbit),
               (Chambers.Sct.Jump.decode w).field.PeriodicOrbit G → (∃ x ∈ G, u < x.2) → 0 < p.gap w
 'Chambers.Sct.Jump.Wire.Panel.receives' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Wheel.Rotor.clock_center : ∀ {f : Chambers.Coeff} {G : Set Chambers.Plane},
+  Chambers.Wheel.Rotor f →
+    (Chambers.field f).PeriodicOrbit G → (∀ p ∈ G, 0 ≤ Chambers.Wheel.spin f p) → FourCycles.Surrounds G 0
+'Chambers.Wheel.Rotor.clock_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Hold.Air.capture : ∀ {P : Chambers.Sct.Base} {l : ℝ} {B : Chambers.Plane},
+  Chambers.Sct.Hold.Air P →
+    Chambers.Sct.Hold.Pass P B l →
+      ∀ᶠ (w : Chambers.Sct.Base × Chambers.Sct.Base × ℝ) in nhds (P, Chambers.Sct.Hold.E B, 0),
+        0 < w.2.2 →
+          Chambers.Sct.Rich.pool w.1 → ¬Chambers.Sct.Cut.FreeWall w.1 → Chambers.Sct.Hold.crossing (w.1 + w.2.2 • w.2.1)
+'Chambers.Sct.Hold.Air.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Hold.start : ∀ {a : Chambers.Twin.Pair} {e : ℝ},
+  Chambers.Twin.Branch.Survivor a e → ∃ P, Chambers.Sct.Hold.state (a.form e) P
+'Chambers.Sct.Hold.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Hold.cone_reach : ∀ {f : Chambers.Coeff} {P : Chambers.Sct.Base} {B : Chambers.Plane} {l r : ℝ},
+  Chambers.Sct.Rich.Box P r →
+    Chambers.Sct.Hold.Pass P B l →
+      P ∈ closure (Chambers.Sct.Hold.space f) →
+        ∀ᶠ (w : Chambers.Sct.Base × ℝ) in nhds (Chambers.Sct.Hold.E B, 0),
+          0 < w.2 → P + w.2 • w.1 ∈ interior (Chambers.Sct.Hold.space f)
+'Chambers.Sct.Hold.cone_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Hold.reach : ∀ {f : Chambers.Coeff} {P : Chambers.Sct.Base} {r : ℝ},
+  Chambers.Sct.Rich.Box P r →
+    P ∈ closure (Chambers.Sct.Hold.space f) →
+      ∀ {L : ℝ → Chambers.Sct.Base},
+        L 0 = P →
+          HasDerivAt L (Chambers.Sct.Hold.E (Chambers.Sct.Hold.steer P r)) 0 →
+            ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), L t ∈ interior (Chambers.Sct.Hold.space f)
+'Chambers.Sct.Hold.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Basin.indefinite_weak : ∀ {p : FourCycles.Params},
+  Chambers.Ascend.Basin.Win p →
+    0 < p.q → 0 < p.C → ∃ t, Chambers.Ascend.Basin.Mark t.chart ∧ t.src = Chambers.Ascend.vertex t.chart
+'Chambers.Ascend.Basin.indefinite_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Jump.Fade.pair_quint : ∀ {f : Chambers.Coeff},
+  f ∈ Chambers.Sct.PairModel → Chambers.Sct.Jump.Fade.Terminal f
+'Chambers.Sct.Jump.Fade.pair_quint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Jump.Fade.Label.unique : ∀ {v : Chambers.Sct.Jump.Site} {f g : Chambers.Coeff},
+  Chambers.Sct.Jump.Fade.Clean v →
+    Chambers.Sct.Jump.Fade.Label f v → Chambers.Sct.Jump.Fade.Label g v → JoinedIn Chambers.U f g
+'Chambers.Sct.Jump.Fade.Label.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Sct.doubles_count : (ConnectedComponents.mk '' Chambers.Sct.doubles).encard = 2
+'Chambers.Sct.doubles_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.doubles_compare : ∀ {x y : ↑Chambers.Sct.Row},
+  x ∈ Chambers.Sct.doubles →
+    y ∈ Chambers.Sct.doubles →
+      Chambers.Sct.bit x = Chambers.Sct.bit y → ConnectedComponents.mk x = ConnectedComponents.mk y
+'Chambers.Sct.doubles_compare' depends on axioms: [propext, Classical.choice, Quot.sound]

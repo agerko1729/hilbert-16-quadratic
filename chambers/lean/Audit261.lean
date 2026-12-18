@@ -101,6 +101,10 @@ import AscendBasinTrack261
 import AscendBasinSpeed261
 import AscendBasinCarry261
 import StrandCatch261
+import HoldReach261
+import AscendBasinLand261
+import StrandPairEnd261
+import AscendDuetCap261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -636,3 +640,23 @@ set_option pp.fullNames true
 #print axioms Chambers.Sct.Jump.Wire.Panel.emits
 #check @Chambers.Sct.Jump.Wire.Panel.receives
 #print axioms Chambers.Sct.Jump.Wire.Panel.receives
+#check @Chambers.Wheel.Rotor.clock_center
+#print axioms Chambers.Wheel.Rotor.clock_center
+#check @Chambers.Sct.Hold.Air.capture
+#print axioms Chambers.Sct.Hold.Air.capture
+#check @Chambers.Sct.Hold.start
+#print axioms Chambers.Sct.Hold.start
+#check @Chambers.Sct.Hold.cone_reach
+#print axioms Chambers.Sct.Hold.cone_reach
+#check @Chambers.Sct.Hold.reach
+#print axioms Chambers.Sct.Hold.reach
+#check @Chambers.Ascend.Basin.indefinite_weak
+#print axioms Chambers.Ascend.Basin.indefinite_weak
+#check @Chambers.Sct.Jump.Fade.pair_quint
+#print axioms Chambers.Sct.Jump.Fade.pair_quint
+#check @Chambers.Sct.Jump.Fade.Label.unique
+#print axioms Chambers.Sct.Jump.Fade.Label.unique
+#check @Chambers.Sct.doubles_count
+#print axioms Chambers.Sct.doubles_count
+#check @Chambers.Sct.doubles_compare
+#print axioms Chambers.Sct.doubles_compare

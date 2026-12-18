@@ -33,6 +33,11 @@ One cycle with two finite saddles, a source and a sink gives
 [one normalized chamber](lean/RichRow261.lean) when the source is marked
 and rotation is fixed. Space and time reversal give four in that family.
 
+For three directions at infinity, one finite saddle, one source and
+two nested cycles, there are [exactly two normalized components](lean/StrandPairEnd261.lean).
+For one direction, [one access question](lean/SectorOneRest261.lean)
+remains in the single-nest count of 13.
+
 The [remaining three upper bounds](lean/ExactThreeBounds261.lean)
 are equivalent jointly to the target equality. [Problem261.lean](lean/Problem261.lean)
 defines the coefficient space, the events and the target. Defining
