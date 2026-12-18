@@ -82,14 +82,24 @@ Local constancy of cycle counts alone would not establish coverage.
   sign condition for preserving the equilibria under radial deformation.
   `BendReach261.lean` and `BendSame261.lean` provide the paths needed
   for coverage.
-* For one cycle and an empty sink in the same four-equilibrium family,
-  `SingleLimit261.lean` reaches a simple Hopf point without any exterior
-  cycle or saddle circuit. `SingleMain261.lean` connects the nonsplit
-  part of that weak-focus family. `SingleReduce261.lean` reduces the
-  remaining case to an explicit family of weak foci with two saddles.
-  `RichCompare261.lean` rules out a first contact on the active side
-  under the stated hypotheses on the secant path. The endpoint and
-  coverage of this family are still open in this snapshot.
+* `RichRow261.lean` proves `Twin.Branch.Mixed.exact_one`. Fields
+  with one direction, two finite saddles, a source, a sink and
+  a single cycle around the marked source give one normalized component.
+  Time and space symmetries give four full components in the corresponding
+  mixed family. `SingleReduce261.lean` reduces the covering problem to
+  a family of weak foci. `RichPass261.lean` proves that a path through
+  these foci reaches an invariant line in finite parameter time.
+  `RichNetwork261.lean` excludes circuits at the endpoint using a
+  monotone function on each side of the line. `RichHome261.lean` and
+  `RichCovered261.lean` connect the path to a fixed representative.
+  The connection for two sources with a surviving exterior cycle
+  remains open.
+* `StrandPanel261.lean` identifies a homoclinic contact by an analytic
+  splitting function in the specified family of two-cycle fields.
+  `StrandDescent261.lean` proves access to the trace-zero wall there.
+  Access still leaves a connectivity question on that wall.
+* `AscendBasinSeptic261.lean` records the possible obstructions to
+  reaching an order-three weak focus with the other nest empty.
 * `DuplexStamp261.lean` counts 18 full components attached to the
   simultaneous simple Hopf families. This count uses an access condition.
 
@@ -140,14 +150,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 29,804 local declarations, including 22,275 theorems.
-The 1,800 source modules include the audit. The last build compiled 81
-modules and reused 1,719 artifacts whose source, dependency and object
+The audit checked 34,249 local declarations, including 25,347 theorems.
+The 1,949 source modules include the audit. The last build compiled 165
+modules and reused 1,784 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-aba633a9a06820980c32a27e2269ed12dee152eee8f1b6e1794b9931c1d67b51
+fd550aa804fe94c876e9dc44d11968a9ee567f16fc6947d6bf91d2e97d4cdcb8
 ```

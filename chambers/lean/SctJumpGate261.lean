@@ -49,7 +49,7 @@ theorem stop (hm : IsMinOn (fun w:Site=>w.2.1) (shell f u) v) : (decode v).α=0 
   exact he.not_ge (hm (subset_closure hw))
 omit hv in
 theorem lower_exit : ∃ v∈shell f u,(decode v).α=0 ∨ circuit (F v):=by
-  obtain ⟨v,hv,hm⟩:=h.compact.exists_isMinOn ⟨u,subset_closure h.entry⟩
+  obtain ⟨v,hv,hm⟩:=h.compact.exists_isMinOn h.present
     (show ContinuousOn (fun w:Site=>w.2.1) _ from continuous_snd.fst.continuousOn)
   exact ⟨v,hv,h.stop hv hm⟩
 end Bed

@@ -39,14 +39,13 @@ theorem Fixed.other (h : Fixed u) (he : u.1=v.1):Fixed v:=by
   simpa only [he] using h
 structure Bed (f : Coeff) (u : Site) : Prop where
   fixed : Fixed u
-  place : Place u
-  join : JoinedIn U f (F u)
+  entry : (room f u).Nonempty
   two : (field f).cycles.encard=2
 
 namespace Bed
 variable (h : Bed f u)
 include h
-theorem entry : u∈room f u:=⟨rfl,le_rfl,h.place,h.join⟩
+theorem present : (shell f u).Nonempty:=h.entry.mono subset_closure
 theorem pressure (hv : v∈room f u) : deep (decode v):=
   hv.2.2.1.deep (h.fixed.other hv.1) hv.2.2.2.target_mem ((count hv.2.2.2).symm.trans h.two)
 theorem compact : IsCompact (shell f u):=by
@@ -65,15 +64,16 @@ theorem skeleton (hv : v∈shell f u) : u.1=v.1 ∧ u.2.2.1≤v.2.2.1 ∧ 2≤v.
   exact closure_minimal (show room f u ⊆ P from fun z hz=>⟨hz.1,hz.2.1,((decode z).A_gt (h.pressure hz).1).le⟩) hp hv
 theorem upper (hv : v∈shell f u) : (decode v).indefinite:=by
   obtain ⟨he,_,ha⟩:=h.skeleton hv
-  have hp:=h.place.1.2
-  change 0<u.1.2 ∧ 0<u.1.1 ∧ u.1.1<1 at hp
-  rw [he] at hp
+  obtain ⟨w,hw⟩:=h.entry
+  have hp:=hw.2.2.1.1.2
+  change 0<w.1.2 ∧ 0<w.1.1 ∧ w.1.1<1 at hp
+  rw [←hw.1,he] at hp
   exact ⟨lt_of_lt_of_le two_pos ha,hp⟩
 end Bed
 theorem closes (h : v∈shell f u) : Close f v:=(mem_closure_iff_frequently.mp h).mono fun _ h=>h.2.2.2
 
 theorem model_bed {g : Coeff} (h : g∈PairModel):∃ u,Bed g u:=by
   obtain ⟨p,m,h,rfl,hg,ho⟩:=h
-  exact ⟨recode p,⟨h.2.2.1.1.2.1.2.1,h.2.1⟩,⟨h.1,_,h.2.2.2.1,h.2.2.2.2⟩,
-    JoinedIn.refl hg,congrArg Prod.fst ho⟩
+  exact ⟨recode p,⟨h.2.2.1.1.2.1.2.1,h.2.1⟩,
+    ⟨recode p,rfl,le_rfl,⟨h.1,_,h.2.2.2.1,h.2.2.2.2⟩,JoinedIn.refl hg⟩,congrArg Prod.fst ho⟩
 end Chambers.Sct.Jump

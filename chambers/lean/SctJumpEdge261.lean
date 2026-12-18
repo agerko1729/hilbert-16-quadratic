@@ -76,7 +76,7 @@ theorem smaller (hp : Place v) (hc : ¬circuit (F v)) : ∃ w∈room f u,w.2.1<v
   exact ⟨P t,⟨he.trans hh.1.symm,he'.trans_eq hh.2.1.symm,hp.place,hj⟩,hh.2.2.trans_lt (sub_lt_self _ hpos)⟩
 omit hv in
 theorem falls : ∃ v∈shell f u, badFinite (F v) ∨ circuit (F v):=by
-  obtain ⟨v,hv,hm⟩:=h.compact.exists_isMinOn ⟨u,subset_closure h.entry⟩
+  obtain ⟨v,hv,hm⟩:=h.compact.exists_isMinOn h.present
     (show ContinuousOn (fun w:Site=>w.2.1) _ from continuous_snd.fst.continuousOn)
   refine ⟨v,hv,?_⟩
   by_contra! hn

@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 aba633a9a06820980c32a27e2269ed12dee152eee8f1b6e1794b9931c1d67b51
-1800 local modules, including the audit.
-Compiled 81 modules. Reused 1719 local modules.
+Local SHA-256 fd550aa804fe94c876e9dc44d11968a9ee567f16fc6947d6bf91d2e97d4cdcb8
+1949 local modules, including the audit.
+Compiled 165 modules. Reused 1784 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 29804 declarations including 22275 theorems from 1799 modules.
+Checked 34249 declarations including 25347 theorems from 1948 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -1095,3 +1095,62 @@ Chambers.Sct.Jump.Reaches.singles : Chambers.Sct.Jump.Reaches → Chambers.Sct.S
 'Chambers.Fence.Crowd.double_same' depends on axioms: [propext, Classical.choice, Quot.sound]
 Chambers.Pairs.One.exact_six : Chambers.Affine.bins 1 Chambers.Affine.equalCounts (2, 2) = 6
 'Chambers.Pairs.One.exact_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Rich.land : ∀ {P : Chambers.Sct.Base},
+  Chambers.Sct.Cut.FreeWall P →
+    Chambers.Sct.Rich.pool P →
+      ∃ t r,
+        0 < t ∧
+          (∀ x ∈ Set.Ico 0 t,
+              Chambers.Sct.Rich.pool (Chambers.Sct.Rich.advance P x) ∧
+                Chambers.Sct.Cut.FreeWall (Chambers.Sct.Rich.advance P x)) ∧
+            Chambers.Sct.Rich.Landing (Chambers.Sct.Rich.advance P t) r
+'Chambers.Sct.Rich.land' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Sct.Rich.Axis.Point.no_circuit : ∀ (q : Chambers.Sct.Rich.Axis.Point),
+  ¬Chambers.badInfinity q.f → Chambers.SimpleZeros q.f → Chambers.leadingTag q.f = 0 → ¬Chambers.circuit q.f
+'Chambers.Sct.Rich.Axis.Point.no_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Twin.Pair.Skeleton.flat : ∀ {a : Chambers.Twin.Pair},
+  a.Skeleton → 0 < a.β → a.μ = 0 → Chambers.Hopf.Clean (a.form (-a.β)) (1, 0)
+'Chambers.Twin.Pair.Skeleton.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Rich.Box.home : ∀ {P : Chambers.Sct.Base} {r : ℝ} {n : Chambers.Plane},
+  Chambers.Sct.Rich.Box P r →
+    Chambers.Sct.Cut.FreeWall P →
+      Chambers.vel P.W n = 0 →
+        0 < Chambers.det P.W n → n ≠ 0 → JoinedIn Chambers.Twin.Pair.mixed (P.W, 0, n) Chambers.Twin.Branch.Mixed.stop
+'Chambers.Sct.Rich.Box.home' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Twin.Branch.Mixed.exact_one : Chambers.Twin.Branch.Mixed.included.encard = 1
+'Chambers.Twin.Branch.Mixed.exact_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Fence.Crowd.single_reduced : ∀ {x : ↑Chambers.SecWeak.Row},
+  Chambers.profile ↑x = (1, 1, 2, 1) →
+    Chambers.Affine.sizes (↑x) 0 = (1, 1) →
+      Chambers.Fence.Crowd.Landed (Chambers.reflect ↑x) ∨
+        Chambers.Fence.Crowd.Exterior (Chambers.reflect ↑x) ∨ Chambers.Fence.Crowd.Bare (Chambers.reflect ↑x)
+'Chambers.Fence.Crowd.single_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Basin.obstruction : ∀ {x : ↑Chambers.U} {m : Chambers.Plane},
+  (↑x, m) ∈ Chambers.Bautin.Lane →
+    Chambers.angularTag ↑x = 3 →
+      (Chambers.field ↑x).cycles.encard = 3 →
+        ConnectedComponents.mk x ∉ Chambers.Bautin.attached →
+          ∃ p,
+            JoinedIn Chambers.U (↑x) (-Chambers.Bautin.model p) ∧
+              Chambers.Ascend.Basin.Win p ∧
+                ∀ E ≤ Chambers.Ascend.Basin.floor p, E ≤ p.e → ∃ h, ¬Chambers.Ascend.Basin.Clear h.chart
+'Chambers.Ascend.Basin.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Basin.Waves.firm : ∀ {p : FourCycles.Params} {m : Chambers.Plane} {L I J R : ℝ},
+  Chambers.Ascend.Basin.Waves p m L I J R →
+    Chambers.Ascend.Basin.Index p →
+      0 < p.A → 0 ≤ p.β → 0 ≤ p.C → Chambers.SimpleZeros (Chambers.Bautin.model p) → Chambers.Ascend.Basin.Win p
+'Chambers.Ascend.Basin.Waves.firm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Basin.Area.negative_simple : ∀ {p : FourCycles.Params},
+  Chambers.Ascend.Basin.Area p →
+    p.q < 0 →
+      ∀ {m : Chambers.Plane},
+        p.field.eval m = 0 → 0 < m.2 → 0 < p.field.det m → Chambers.SimpleZeros (Chambers.Bautin.model p)
+'Chambers.Ascend.Basin.Area.negative_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Jump.Wire.Panel.exact_event : ∀ {v : Chambers.Sct.Jump.Site} {c : Chambers.Sct.Jump.Knot v}
+  (p : Chambers.Sct.Jump.Wire.Panel v c) {w : Chambers.Sct.Jump.Site},
+  p.Rails w →
+    Chambers.Sct.Jump.Well (Chambers.Sct.Jump.decode w) → (Chambers.circuit (Chambers.Sct.Jump.F w) ↔ p.gap w = 0)
+'Chambers.Sct.Jump.Wire.Panel.exact_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Jump.Wire.pair_weak : ∀ {f : Chambers.Coeff},
+  f ∈ Chambers.Sct.PairModel → Chambers.Sct.Jump.Wire.WeakGate f
+'Chambers.Sct.Jump.Wire.pair_weak' depends on axioms: [propext, Classical.choice, Quot.sound]

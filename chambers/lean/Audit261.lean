@@ -87,6 +87,13 @@ import CrowdDescending261
 import CrowdThickness261
 import RichArea261
 import CrowdNormalizedSix261
+import RichRow261
+import CrowdQuarter261
+import AscendBasinSeptic261
+import AscendBasinFirm261
+import AscendBasinOpp261
+import StrandPanel261
+import StrandDescent261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -580,3 +587,25 @@ set_option pp.fullNames true
 #print axioms Chambers.Fence.Crowd.double_same
 #check @Chambers.Pairs.One.exact_six
 #print axioms Chambers.Pairs.One.exact_six
+#check @Chambers.Sct.Rich.land
+#print axioms Chambers.Sct.Rich.land
+#check @Chambers.Sct.Rich.Axis.Point.no_circuit
+#print axioms Chambers.Sct.Rich.Axis.Point.no_circuit
+#check @Chambers.Twin.Pair.Skeleton.flat
+#print axioms Chambers.Twin.Pair.Skeleton.flat
+#check @Chambers.Sct.Rich.Box.home
+#print axioms Chambers.Sct.Rich.Box.home
+#check @Chambers.Twin.Branch.Mixed.exact_one
+#print axioms Chambers.Twin.Branch.Mixed.exact_one
+#check @Chambers.Fence.Crowd.single_reduced
+#print axioms Chambers.Fence.Crowd.single_reduced
+#check @Chambers.Ascend.Basin.obstruction
+#print axioms Chambers.Ascend.Basin.obstruction
+#check @Chambers.Ascend.Basin.Waves.firm
+#print axioms Chambers.Ascend.Basin.Waves.firm
+#check @Chambers.Ascend.Basin.Area.negative_simple
+#print axioms Chambers.Ascend.Basin.Area.negative_simple
+#check @Chambers.Sct.Jump.Wire.Panel.exact_event
+#print axioms Chambers.Sct.Jump.Wire.Panel.exact_event
+#check @Chambers.Sct.Jump.Wire.pair_weak
+#print axioms Chambers.Sct.Jump.Wire.pair_weak

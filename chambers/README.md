@@ -27,7 +27,13 @@ has no hypotheses. The exact counts include
 [39 chambers without cycles](lean/EmptyExact261.lean),
 [18 with two occupied nests and one direction at infinity](lean/CrowdNine261.lean),
 and [8 with four cycles](lean/AscendFour261.lean). The last two categories
-overlap. The [remaining three upper bounds](lean/ExactThreeBounds261.lean)
+overlap. For one direction at infinity, there are also exactly
+[24 chambers with two cycles in a single nest](lean/CrowdNormalizedSix261.lean).
+One cycle with two finite saddles, a source and a sink gives
+[one normalized chamber](lean/RichRow261.lean) when the source is marked
+and rotation is fixed. Space and time reversal give four in that family.
+
+The [remaining three upper bounds](lean/ExactThreeBounds261.lean)
 are equivalent jointly to the target equality. [Problem261.lean](lean/Problem261.lean)
 defines the coefficient space, the events and the target. Defining
 `Chambers.ExactCount` as a proposition does not prove it.

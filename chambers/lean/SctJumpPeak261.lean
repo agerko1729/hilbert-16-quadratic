@@ -109,19 +109,23 @@ theorem bound_near (ha : 0<(decode v).α) : ∀ᶠ w in 𝓝 v,Confinement.Bound
     continuousAt_snd.fst.eventually_const_lt k.well.bound.2.1,
     (at_alpha hq hA).eventually_const_lt ha,hl.eventually_lt (at_beta hq hA) k.excess] with w hp hq hA ha hb
   exact ⟨⟨hp.2.2.1,hq,hp.2.1.ne',Saddle.theta_pos _ hp⟩,hA,ha.le,hb.le⟩
-theorem stable (ha : 0<(decode v).α) (hc : ¬circuit (F v)) :
-    ∀ᶠ w in 𝓝 v,Dry w → Frame w a:=by
+theorem regular_near (ha : 0<(decode v).α) :
+    ∀ᶠ w in 𝓝 v,Dry w → ¬circuit (F w) → Frame w a:=by
   have hz:=(works k.q).prodMk k.smooth.continuousAt
   have ht : tr (F v) (a v)<0:=(Ascend.trace ..).symm.trans_lt (k.tr_neg ha)
   have hd : 0<det (F v) (a v):=k.pos.trans_eq (Ascend.determinant ..)
-  filter_upwards [k.bound_near ha,range_near k.well.mode,k.well.no_circuit hc,
+  filter_upwards [k.bound_near ha,range_near k.well.mode,
     k.smooth.eventually_analyticAt,eventually_eventually_nhds.mpr k.solve,
     hz.eventually (Zeros.det_continuous.continuousAt.eventually_const_lt hd),
-    hz.eventually (Zeros.tr_continuous.continuousAt.eventually_lt_const ht)] with w hb hp hc hs he hd ht hx
+    hz.eventually (Zeros.tr_continuous.continuousAt.eventually_lt_const ht)] with w hb hp hs he hd ht hx hc
   have hy:=hx.high hp he.self_of_nhds
-  refine ⟨hp,⟨⟨he.self_of_nhds,hd,?_⟩,ht⟩,hc hx,hy,hs,he⟩
+  refine ⟨hp,⟨⟨he.self_of_nhds,hd,?_⟩,ht⟩,hc,hy,hs,he⟩
   intro n hn hn'
   exact (Ascend.determinant ..).symm.trans_lt (others hb ((Ascend.evalu ..).trans he.self_of_nhds)
     hy (hd.trans_eq (Ascend.determinant ..).symm) n (hx.high hp hn).le hn' ((Ascend.evalu ..).trans hn))
+theorem stable (ha : 0<(decode v).α) (hc : ¬circuit (F v)) :
+    ∀ᶠ w in 𝓝 v,Dry w → Frame w a:=by
+  filter_upwards [k.regular_near ha,k.well.no_circuit hc] with w hw hc hh
+  exact hw hh (hc hh)
 end Peak
 end Chambers.Sct.Jump
