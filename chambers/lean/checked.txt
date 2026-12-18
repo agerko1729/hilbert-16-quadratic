@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 e8f04ad01206a3fe2cfb79c2ccc927d75407252fc213877c1a2bd42260e772c7
-2308 local modules, including the audit.
-Compiled 180 modules. Reused 2128 local modules.
+Local SHA-256 277227a6bb82ff3d5592f7d058834d113e5e99bd238644ed2a90d0bd0dc6b228
+2524 local modules, including the audit.
+Compiled 53 modules. Reused 2471 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 40131 declarations including 29725 theorems from 2307 modules.
+Checked 44136 declarations including 32657 theorems from 2523 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -1286,3 +1286,65 @@ Chambers.Sct.singles_count : (ConnectedComponents.mk '' Chambers.Sct.singles).en
   Chambers.Skies.East x Bool.false →
     Chambers.Skies.East y Bool.false → ConnectedComponents.mk x = ConnectedComponents.mk y
 'Chambers.Skies.East.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.two_nests_exact : Cardinal.mk ↑Chambers.twoNestComponents = 34
+'Chambers.two_nests_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.exact_iff_two : Chambers.ExactCount ↔
+  Chambers.Affine.plusCount Chambers.Affine.equalCounts ≤ 13 ∧
+    Chambers.Affine.minusCount Chambers.Affine.equalCounts ≤ 34
+'Chambers.exact_iff_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Dual.exact_eight : Chambers.Affine.countTwo (-1) = 8
+'Chambers.Dual.exact_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Hold.Stop.level : ∀ {f : Chambers.Coeff} {P : Chambers.Sct.Base} {r : ℝ},
+  Chambers.Sct.Hold.Stop f P r → P.first = 0 → Chambers.Sct.Hold.lock f
+'Chambers.Sct.Hold.Stop.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Sct.Hold.one_of_doubles : Chambers.Sct.Hold.doubles → Chambers.Affine.countOne 1 = 13
+'Chambers.Sct.Hold.one_of_doubles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Hold.Wall.Params.Track.sweep : ∀ {p : Chambers.Sct.Hold.Wall.Params} {z : ℝ} {f : Chambers.Coeff},
+  p.Track →
+    Chambers.Sct.Hold.Edge f (p.point z) →
+      p.num < 0 →
+        ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          ∀ᶠ (q : Chambers.Sct.Hold.Wall.Params) in nhds (p.path t), Chambers.Sct.Hold.Edge f (q.point z)
+'Chambers.Sct.Hold.Wall.Params.Track.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Hold.Wall.Params.Track.energy_rate : ∀ {p : Chambers.Sct.Hold.Wall.Params},
+  p.Track → HasDerivAt (fun t => (p.path t).energy) (2 * p.c * p.energy) 0
+'Chambers.Sct.Hold.Wall.Params.Track.energy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.one_connected : ∀ {x y : ↑Chambers.Skies.Family},
+  Chambers.profile ↑x = (3, 1, 1, 2) →
+    Chambers.profile ↑y = (3, 1, 1, 2) → ConnectedComponents.mk x = ConnectedComponents.mk y
+'Chambers.Skies.one_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Jump.Shoal.pair_quint : ∀ {f : Chambers.Coeff},
+  f ∈ Chambers.Sct.Jump.Shoal.PairModel → Chambers.Sct.Jump.Shoal.Terminal f
+'Chambers.Sct.Jump.Shoal.pair_quint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Jump.Shoal.Cove.small : ∀ {b : Chambers.Plane},
+  Chambers.Sct.Jump.Shoal.Cove.Chart b →
+    b.1 ≤ 1 / 100 → ¬Chambers.circuit (Chambers.Sct.Jump.F (Chambers.Sct.Jump.Shoal.Cove.map b))
+'Chambers.Sct.Jump.Shoal.Cove.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Chambers.twoNestComponents : Set (ConnectedComponents ↑Chambers.U) :=
+{c |
+  ∃ f, ConnectedComponents.mk f = c ∧ ∃ p q, Chambers.Affine.occupied (↑f) p ∧ Chambers.Affine.occupied (↑f) q ∧ p ≠ q}
+@Chambers.Sct.Hold.Wall.Params.Track.arrives : ∀ {p : Chambers.Sct.Hold.Wall.Params} {z : ℝ} {f : Chambers.Coeff},
+  p.Track → p.num < 0 → Chambers.Sct.Hold.Edge f (p.point z) → Chambers.Sct.Hold.lock f
+'Chambers.Sct.Hold.Wall.Params.Track.arrives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Sct.Hold.finish : Chambers.Sct.Hold.doubles
+'Chambers.Sct.Hold.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.OneOrbit.Plus.exact_seven : Chambers.Affine.bins 1 Chambers.Affine.equalCounts (1, 1) = 7
+'Chambers.OneOrbit.Plus.exact_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.one_nest_plus : Chambers.Affine.plusCount Chambers.Affine.equalCounts = 13
+'Chambers.one_nest_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.reduced_count : Chambers.B2 = 125 + 4 * Chambers.Affine.minusCount Chambers.Affine.equalCounts
+'Chambers.reduced_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.exact_iff_one : Chambers.ExactCount ↔ Chambers.Affine.minusCount Chambers.Affine.equalCounts ≤ 34
+'Chambers.exact_iff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.last_sum : Chambers.Affine.minusCount Chambers.Affine.equalCounts =
+  Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (1, 1) +
+      Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (2, 2) +
+    Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (3, 3)
+'Chambers.last_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.exact_iff_last_rows : Chambers.ExactCount ↔
+  Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (1, 1) ≤ 14 ∧
+    Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (2, 2) ≤ 14 ∧
+      Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (3, 3) ≤ 6
+'Chambers.exact_iff_last_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Sct.Jump.Shoal.Cove.pairs_join : Chambers.Sct.Jump.Shoal.PairsJoin
+'Chambers.Sct.Jump.Shoal.Cove.pairs_join' depends on axioms: [propext, Classical.choice, Quot.sound]

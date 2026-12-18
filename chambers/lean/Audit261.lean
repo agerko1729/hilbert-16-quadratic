@@ -110,6 +110,15 @@ import AscendDuets261
 import SkiesBoth261
 import SkiesEastern261
 import ReedSingleEnd261
+import ExactTwoBounds261
+import WallEnergy261
+import SkiesWestern261
+import ShoalQuint261
+import CoveTerminal261
+import LastRows261
+import SkiesMiddleFinite261
+import CoveEnd261
+import ShoalAccess261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -679,3 +688,42 @@ set_option pp.fullNames true
 #print axioms Chambers.Sct.singles_count
 #check @Chambers.Skies.East.mixed
 #print axioms Chambers.Skies.East.mixed
+#check @Chambers.two_nests_exact
+#print axioms Chambers.two_nests_exact
+#check @Chambers.exact_iff_two
+#print axioms Chambers.exact_iff_two
+#check @Chambers.Dual.exact_eight
+#print axioms Chambers.Dual.exact_eight
+#check @Chambers.Sct.Hold.Stop.level
+#print axioms Chambers.Sct.Hold.Stop.level
+#check @Chambers.Sct.Hold.one_of_doubles
+#print axioms Chambers.Sct.Hold.one_of_doubles
+#check @Chambers.Sct.Hold.Wall.Params.Track.sweep
+#print axioms Chambers.Sct.Hold.Wall.Params.Track.sweep
+#check @Chambers.Sct.Hold.Wall.Params.Track.energy_rate
+#print axioms Chambers.Sct.Hold.Wall.Params.Track.energy_rate
+#check @Chambers.Skies.one_connected
+#print axioms Chambers.Skies.one_connected
+#check @Chambers.Sct.Jump.Shoal.pair_quint
+#print axioms Chambers.Sct.Jump.Shoal.pair_quint
+#check @Chambers.Sct.Jump.Shoal.Cove.small
+#print axioms Chambers.Sct.Jump.Shoal.Cove.small
+#print Chambers.twoNestComponents
+#check @Chambers.Sct.Hold.Wall.Params.Track.arrives
+#print axioms Chambers.Sct.Hold.Wall.Params.Track.arrives
+#check @Chambers.Sct.Hold.finish
+#print axioms Chambers.Sct.Hold.finish
+#check @Chambers.OneOrbit.Plus.exact_seven
+#print axioms Chambers.OneOrbit.Plus.exact_seven
+#check @Chambers.one_nest_plus
+#print axioms Chambers.one_nest_plus
+#check @Chambers.reduced_count
+#print axioms Chambers.reduced_count
+#check @Chambers.exact_iff_one
+#print axioms Chambers.exact_iff_one
+#check @Chambers.last_sum
+#print axioms Chambers.last_sum
+#check @Chambers.exact_iff_last_rows
+#print axioms Chambers.exact_iff_last_rows
+#check @Chambers.Sct.Jump.Shoal.Cove.pairs_join
+#print axioms Chambers.Sct.Jump.Shoal.Cove.pairs_join

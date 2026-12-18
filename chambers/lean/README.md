@@ -6,8 +6,9 @@ This source package establishes **at least 261 connected components**. It leaves
 the equality open in Lean. The conclusion of `Chambers.lower261` is
 `261 ≤ Chambers.B2`, with no hypotheses. The type of `Chambers.ExactCount`
 is `Prop`. Its definition records the desired equality. The declaration
-`Chambers.exact_iff_three` reduces that equality to three explicit coverage
-bounds on real parameter sets.
+`Chambers.exact_iff_one` reduces that equality to a single remaining
+upper bound for the family with three directions at infinity and one
+occupied nest.
 
 ## What is counted
 
@@ -33,10 +34,10 @@ splits the count as follows.
 | Parameter set | Checked count or lower bound | Weight |
 |---|---:|---:|
 | No periodic orbit | 39 | 1 |
-| One occupied nest, one angular direction | ≥ 13 | 4 |
+| One occupied nest, one angular direction | 13 | 4 |
 | One occupied nest, three angular directions | ≥ 34 | 4 |
 | Two occupied nests, one angular direction | 9 | 2 |
-| Two occupied nests, three angular directions | ≥ 8 | 2 |
+| Two occupied nests, three angular directions | 8 | 2 |
 
 A nest consists of the cycles enclosing a given equilibrium. The marked
 normalization selects the origin, trace one and one rotation sign. The
@@ -52,10 +53,20 @@ The theorem `Dual.exact_nine` in `CrowdNine261.lean` gives exactly nine
 normalized components with two occupied nests and one direction at infinity.
 Their weight of two gives 18 components in the full space.
 
-In `ExactThreeBounds261.lean` the theorem `Chambers.exact_iff_three`
-proves that `B2 = 261` is equivalent to the three matching upper bounds
-13, 34 and 8 on the five-dimensional families. Each one is still open.
-Local constancy of cycle counts alone would not establish coverage.
+The second two-nest count is eight, proved in `AscendEachEight261.lean`.
+The unconditional theorem `Chambers.two_nests_exact` counts 34 full
+chambers with two occupied nests. The one-nest family with one
+direction has exactly 13 normalized chambers, hence 52 full chambers.
+
+Let N be `Affine.minusCount Affine.equalCounts`, the count in the
+one-nest, three-direction row. In `ExactOneBound261.lean`,
+`Chambers.reduced_count` proves **B₂ = 125 + 4N**. Lean proves
+N ≥ 34. Equality B₂ = 261 is equivalent to N ≤ 34.
+In `LastRows261.lean`, `Chambers.exact_iff_last_rows` makes this
+upper bound equivalent to bounds of 14, 14 and 6 on the normalized
+layers with one, two and three cycles respectively. Matching lower
+bounds for each layer are proved. The three upper bounds in this
+single family remain open. If the count exceeds 261, it is at least 265.
 
 ## Further coverage of the occupied families
 
@@ -92,22 +103,15 @@ Local constancy of cycle counts alone would not establish coverage.
   `RichNetwork261.lean` excludes circuits at the endpoint using a
   monotone function on each side of the line. `RichHome261.lean` and
   `RichCovered261.lean` connect the path to a fixed representative.
-  The connection for two sources with a surviving exterior cycle
-  remains open.
-* `StressExterior261.lean` proves uniqueness with one direction,
-  one saddle, two sources, one sink and one periodic orbit.
-  `SectorOneRest261.lean` proves `OneOrbit.Plus.of_survivors`.
-  It reduces the entire bound of 13 to one access question. When
-  the exterior cycle survives at a weak focus in the two-source,
-  two-saddle family, does its chamber meet one of the two known
-  branches? The precise hypothesis is `OneOrbit.Plus.Closes`.
-  `HoldPrime261.lean` gives a strict normal form for this case.
-  `HoldStart261.lean` connects the original chamber to that
-  family. `HoldReach261.lean` transports the chamber through a
-  short displacement even at a limit of reachable parameters.
-  `HoldBest261.lean` and `HoldGate261.lean` reduce the possible
-  endpoints to vanishing of the first focus coefficient or a double
-  angular root. The invariant-line endpoint is excluded.
+* `LastRows261.lean` proves `OneOrbit.Plus.exact_seven`. With one
+  direction at infinity, the single-cycle layer has exactly seven
+  normalized chambers. The critical case has two sources and two
+  saddles. `HoldGate261.lean` reaches a vanishing first focal quantity
+  or the angular discriminant. `HoldLevel261.lean` handles a
+  simultaneous event. `WallMax261.lean` uses a maximum over a compact
+  family of fields with a double angular root. A variation checked in
+  `HoldCube261.lean` and `WallPulse261.lean` rules out a terminal
+  maximum with strictly negative first focal quantity.
 * `ReedSingleEnd261.lean` proves `Sct.singles_count`. For three
   directions, a single finite saddle and a single source, there is
   just one normalized chamber with one cycle.
@@ -115,7 +119,7 @@ Local constancy of cycle counts alone would not establish coverage.
   For three directions and three cycles in two nests, there is at
   most one normalized chamber for each marked nest size. The lower
   bounds in `Dual.eight_minus` come from representatives with both
-  sizes. The 1+1 case still requires a covering argument.
+  sizes. `AscendEachEight261.lean` completes coverage of the 1+1 case.
 * `SkiesBoth261.lean` and `SkiesEastern261.lean` develop the
   three-direction case of leading degree two with four equilibria.
   See `Skies.Pop.reached` and `Skies.East.mixed` for the precise
@@ -179,14 +183,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 40,131 local declarations, including 29,725 theorems.
-The 2,308 source modules include the audit. The last build compiled 180
-modules and reused 2,128 artifacts whose source, dependency and object
+The audit checked 44,136 local declarations, including 32,657 theorems.
+The 2,524 source modules include the audit. The last build compiled 53
+modules and reused 2,471 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-e8f04ad01206a3fe2cfb79c2ccc927d75407252fc213877c1a2bd42260e772c7
+277227a6bb82ff3d5592f7d058834d113e5e99bd238644ed2a90d0bd0dc6b228
 ```

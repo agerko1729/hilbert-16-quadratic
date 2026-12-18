@@ -23,28 +23,23 @@ separatrices can persist within a chamber.
 ## Formal proof status on 18 December 2026
 
 The upper bound of 261 is **open in Lean**. The [lower-bound theorem](lean/Sum261261.lean)
-has no hypotheses. The exact counts include
-[39 chambers without cycles](lean/EmptyExact261.lean),
-[18 with two occupied nests and one direction at infinity](lean/CrowdNine261.lean),
-and [8 with four cycles](lean/AscendFour261.lean). The last two categories
-overlap. For one direction at infinity, there are also exactly
-[24 chambers with two cycles in a single nest](lean/CrowdNormalizedSix261.lean).
-One cycle with two finite saddles, a source and a sink gives
-[one normalized chamber](lean/RichRow261.lean) when the source is marked
-and rotation is fixed. Space and time reversal give four in that family.
+has no hypotheses. The [unconditional reduction](lean/ExactOneBound261.lean)
+proves **B₂ = 125 + 4N**, where N counts normalized chambers with
+three directions at infinity and cycles around a single equilibrium.
 
-For three directions at infinity, one finite saddle, one source and
-two nested cycles, there are [exactly two normalized components](lean/StrandPairEnd261.lean).
-With a single cycle in that family there is [exactly one](lean/ReedSingleEnd261.lean).
-For three directions with three cycles occupying two nests, Lean also
-proves [coverage for both marked nest sizes](lean/AscendDuets261.lean).
-For one direction, [one access question](lean/SectorOneRest261.lean)
-remains in the single-nest count of 13.
+| Family | Full chamber count in Lean |
+|---|---:|
+| [No cycles](lean/EmptyExact261.lean) | 39 |
+| [One occupied nest and one direction at infinity](lean/ExactOneBound261.lean) | 52 |
+| [Two occupied nests](lean/ExactTwoBounds261.lean) | 34 |
+| One occupied nest and three directions at infinity | 4N ≥ 136 |
 
-The [remaining three upper bounds](lean/ExactThreeBounds261.lean)
-are equivalent jointly to the target equality. [Problem261.lean](lean/Problem261.lean)
-defines the coefficient space, the events and the target. Defining
-`Chambers.ExactCount` as a proposition does not prove it.
+The sole remaining family needs **N ≤ 34**. The [layer reduction](lean/LastRows261.lean)
+makes this equivalent to at most 14, 14 and 6 normalized chambers
+with one, two and three cycles respectively. Lean proves the matching
+lower bounds. If the total exceeds 261, it is at least 265.
+[Problem261.lean](lean/Problem261.lean) defines the coefficient space,
+events and target. `Chambers.ExactCount` names the proposition awaiting proof.
 
 The [build and audit record](lean/README.md) gives the status of this source
 snapshot. The proof of the limit-cycle bound in the parent project is a
