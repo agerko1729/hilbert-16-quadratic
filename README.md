@@ -128,5 +128,13 @@ The optional [coefficient formulation](Coefficients.lean) gives both
 bounds and attainment using twelve real coefficients. Check it separately
 with `lake env lean Coefficients.lean`.
 
+The [five-parameter family](FourCycles/RationalModuli.lean) describes
+quadratic fields near the modified Shi example. The default build skips
+these modules. To check them alongside the main proof, run
+
+```sh
+lake --rehash build +Challenge +Solution +FourCycles.RationalModuli
+```
+
 The [0BSD license](LICENSE) covers the software. The manuscript
 (`paper.pdf` and `arithmetic/paper.tex`) is outside the scope of that license.
