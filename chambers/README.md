@@ -57,8 +57,11 @@ joins any two such fields by a path in U. It uses a
 that also covers the simultaneous limit A, C → ∞. For the other families,
 Lean joins the small-cycle chambers along [three convex regions](lean/ReefDomain261.lean)
 and [across a shared boundary](lean/ReefBridge261.lean).
-[The remaining implication](lean/ReefCover261.lean) displays the
-two global coverage hypotheses needed by this approach.
+[The sink access theorem](lean/SurgeBasin261.lean) covers the
+positive-root sinks as well. [The source reduction](lean/SpringAccess261.lean)
+takes all three source cases to a field with a finite saddle of
+positive trace and a strict angular inequality. The remaining
+coverage condition for this two-cycle sector is `Rock.Spring.Finish`.
 
 [Problem261.lean](lean/Problem261.lean) defines the coefficient space,
 events and target. `Chambers.ExactCount` names the proposition awaiting proof.

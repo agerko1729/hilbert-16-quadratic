@@ -246,27 +246,33 @@ periodic orbits by a change of coordinates at a tie between
 angular directions. [ReefRecruit261.lean](ReefRecruit261.lean)
 transfers the local result to either of the original families.
 
-[ReefCover261.lean](ReefCover261.lean) gives the precise outstanding
-coverage tests `AccessO` and `AccessP`. If they hold, the two local
-classes together with the opposite-root sink class give at most three
-normalized components. Coverage of the full families by these classes
-remains open in this snapshot.
+[SurgeBasin261.lean](SurgeBasin261.lean) proves `sink_class` and
+`sink_access`. They cover the entire two-cycle positive-root sink
+family. The proof minimizes a function with compact sublevel sets.
+[SurgeRide261.lean](SurgeRide261.lean) handles strict outward returns.
+[SurgePulse261.lean](SurgePulse261.lean) gives a variation that strictly
+increases displacement at a neutral contact.
 
-[SurgeMinimum261.lean](SurgeMinimum261.lean) minimizes a function with
-compact sublevel sets in the positive-root sink family. At such a limit
-[SurgeRide261.lean](SurgeRide261.lean) rules out a strict outward return
-inside the old outer cycles. The rotation gives nearby fields a strict
-inward boundary and preserves both cycles in the original chamber.
-[SurgeDirect261.lean](SurgeDirect261.lean) constructs a variation
-at a possible neutral contact.
+[SpringAccess261.lean](SpringAccess261.lean) reduces all three remaining
+source cases in this sector to a single test, `Rock.Spring.Finish`.
+Unconditionally, `visits` joins each such field to another in the family
+with a finite saddle of positive trace satisfying a strict angular
+inequality. The proof excludes loss of a cycle at a neutral contact,
+at a saddle of zero trace, or at the marked equilibrium without
+reaching such a saddle. The implication `upper` gives the desired
+bound of three normalized chambers if `Finish` holds.
 
-In the degree-two chart with two finite equilibria,
-[AscendDuneKnitEnd261.lean](AscendDuneKnitEnd261.lean) proves access
-at the weak-focus boundary of the indicated one-cycle sector. The
-strong contacts in that sector remain hypotheses of `Arch.ordered_of_hitch`.
-With four equilibria, [SkiesHavenBasis261.lean](SkiesHavenBasis261.lean)
-joins the two-cycle fields satisfying the sink conditions of
-`Skies.Median.Coast.Gust.Backing`.
+For a single cycle with three finite saddles,
+[MarinaPort261.lean](MarinaPort261.lean) gives an entry theorem for
+every chamber. [BeaconPilot261.lean](BeaconPilot261.lean) proves a
+strict comparison between variations at a neutral orbit and a homoclinic
+loop under its stated parameter and moment conditions.
+
+For leading degree +2 with two finite equilibria,
+[AscendDunePitchEnd261.lean](AscendDunePitchEnd261.lean) proves a strict
+lower estimate for the variation used at a neutral contact. With four
+equilibria, [SkiesBirchSource261.lean](SkiesBirchSource261.lean)
+gives a one-cycle access theorem under the hypotheses of `reached`.
 
 ## Remaining upper bounds
 
@@ -337,14 +343,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 63,438 local declarations, including 45,163 theorems.
-The 3,778 source modules include the audit. The last build compiled 206
-modules and reused 3,572 artifacts whose source, dependency and object
+The audit checked 65,623 local declarations, including 46,463 theorems.
+The 3,923 source modules include the audit. The last build compiled 146
+modules and reused 3,777 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-ec4461ce44d60fb1cfb52ed8996298d436ea705b6af7eda89a266bdfca6371c9
+3f767dbc59a3653582554bc5d5e08921f00aba0cd43ac3214c931aac60a4b77f
 ```

@@ -166,6 +166,12 @@ import SkiesHavenBasis261
 import SurgeRide261
 import SurgeDirect261
 import AscendDuneKnitEnd261
+import SpringAccess261
+import MarinaPort261
+import BeaconShift261
+import BeaconPilot261
+import SkiesBirchSource261
+import AscendDunePitchEnd261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -1008,3 +1014,31 @@ set_option pp.fullNames true
 #print axioms Chambers.Rock.Surge.Sweep.Rail.ride
 #check @Chambers.Ascend.Dune.Arch.ordered_of_hitch
 #print axioms Chambers.Ascend.Dune.Arch.ordered_of_hitch
+#check @Chambers.Rock.Surge.sink_class
+#print axioms Chambers.Rock.Surge.sink_class
+#check @Chambers.Rock.Surge.sink_access
+#print axioms Chambers.Rock.Surge.sink_access
+#check @Chambers.Rock.Surge.Fold.raises
+#print axioms Chambers.Rock.Surge.Fold.raises
+#check @Chambers.Rock.Spring.forbids
+#print axioms Chambers.Rock.Spring.forbids
+#check @Chambers.Rock.Spring.Land.hot
+#print axioms Chambers.Rock.Spring.Land.hot
+#check @Chambers.Rock.Spring.Slope.sign_shift
+#print axioms Chambers.Rock.Spring.Slope.sign_shift
+#check @Chambers.Rock.Spring.Slope.worth
+#print axioms Chambers.Rock.Spring.Slope.worth
+#check @Chambers.Rock.Spring.visits
+#print axioms Chambers.Rock.Spring.visits
+#check @Chambers.Rock.Spring.upper
+#print axioms Chambers.Rock.Spring.upper
+#check @Chambers.Rock.Marina.enter
+#print axioms Chambers.Rock.Marina.enter
+#check @Chambers.Rock.Beacon.diminish
+#print axioms Chambers.Rock.Beacon.diminish
+#check @Chambers.Rock.Beacon.exactWind
+#print axioms Chambers.Rock.Beacon.exactWind
+#check @Chambers.Skies.Median.Coast.reached
+#print axioms Chambers.Skies.Median.Coast.reached
+#check @Chambers.Ascend.Dune.Arch.Arc.Pitch.direction_active
+#print axioms Chambers.Ascend.Dune.Arch.Arc.Pitch.direction_active
