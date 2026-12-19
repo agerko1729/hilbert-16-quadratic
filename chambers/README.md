@@ -37,7 +37,7 @@ with three directions at infinity and i cycles around a single equilibrium.
 | Two cycles in one nest and three directions | 4N₂ ≥ 56 |
 
 Lean proves equality is equivalent to **N₁ ≤ 14 and N₂ ≤ 14**.
-[Six estimates organized by finite equilibria](lean/CrestSix261.lean)
+[Four estimates organized by finite equilibria](lean/CrestFour261.lean)
 would suffice. For two finite saddles and two finite nonsaddles, Lean now
 proves at most [six normalized chambers with one cycle](lean/WakeEnd261.lean)
 and [four with two nested cycles](lean/InletEnd261.lean). [The gap theorem](lean/LastGap261.lean) shows that if the
@@ -64,10 +64,19 @@ positive trace and a strict angular inequality. The [bypass theorem](lean/HingeM
 fields even across certain exceptional parameters. The
 [terminal interval theorem](lean/HingeRoute261.lean) controls the
 pair of sign changes along strictly turning paths. The [weak-focus reduction](lean/HingeOreDim261.lean)
-covers all nonpositive first coefficients. With a positive coefficient
-and an inward return, the covering condition `Hinge.Ore.Glow` remains
-open. A [strict comparison](lean/HingeGustStrict261.lean) applies at
-every radius for which the return exists throughout a given parameter interval.
+covers all nonpositive first coefficients.
+
+The [three-saddle proof](lean/HingePierEnd261.lean) covers all two-cycle
+fields with one nonsaddle and three finite saddles. A missed class
+would give a weak pair in the opposite-root family. A limiting field
+minimizing the parameter A still has a periodic orbit. At a neutral
+orbit the [strict return comparison](lean/HingePierKite261.lean)
+gives an inward return at a smaller A. A
+[second comparison](lean/HingeGustStamp261.lean) puts this field in the
+closure of the missed classes, contradicting minimality. The
+[one-saddle proof](lean/SkiesPoplarDoubles261.lean) covers pairs with
+three nonsaddles and one finite saddle. Both sectors have at most
+three normalized chambers each.
 
 [Problem261.lean](lean/Problem261.lean) defines the coefficient space,
 events and target. `Chambers.ExactCount` names the proposition awaiting proof.

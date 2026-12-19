@@ -300,11 +300,19 @@ chamber labels into these coordinates.
 [HingeOreDim261.lean](HingeOreDim261.lean) proves the covering
 result for a nonpositive first focus coefficient and an inward return.
 It uses two connected parameter regions and [two rational
-examples](HingeOreSamples261.lean). The remaining condition
-`Hinge.Ore.Glow` concerns a positive coefficient and an inward return.
-[HingeGustStrict261.lean](HingeGustStrict261.lean) proves a strict
-return comparison along an explicit line in the weak section,
-including at a neutral periodic orbit.
+examples](HingeOreSamples261.lean).
+
+The [three-saddle proof](HingePierEnd261.lean) covers all two-cycle
+fields with one nonsaddle and three finite saddles. A missed class
+would give a weak pair in the opposite-root family. A limiting field
+minimizing the parameter A still has a periodic orbit. At a neutral
+orbit the [strict return comparison](HingePierKite261.lean)
+gives an inward return at a smaller A. A
+[second comparison](HingeGustStamp261.lean) puts this field in the
+closure of the missed classes, contradicting minimality. The
+[one-saddle proof](SkiesPoplarDoubles261.lean) covers pairs with
+three nonsaddles and one finite saddle. Both sectors have at most
+three normalized chambers each.
 
 [SkiesAshWall261.lean](SkiesAshWall261.lean) connects source pairs
 meeting the indicated weak section. [AscendDuneBoomEnd261.lean](AscendDuneBoomEnd261.lean)
@@ -316,7 +324,7 @@ provides an exclusion criterion in the one-cycle analysis.
 
 `Last.tally i a b` counts normalized components met by fields with
 i cycles in one nest, a nonsaddle finite equilibria and b finite saddles.
-`CrestSix261.lean` proves that the six starred estimates in
+`CrestFour261.lean` proves that the four starred estimates in
 the table are sufficient for B₂ = 261. Each star marks an **open**
 upper bound in this snapshot.
 
@@ -324,14 +332,14 @@ upper bound in this snapshot.
 |---:|---:|---:|---:|
 | 1 | 1 | 1 | 2 |
 | 2 | 0 | ≤ 2 * | ≤ 2 * |
-| 3 | 1 | ≤ 4 * | ≤ 3 * |
+| 3 | 1 | ≤ 4 * | ≤ 3 |
 | 2 | 2 | ≤ 6 | ≤ 4 |
-| 1 | 3 | ≤ 1 * | ≤ 3 * |
+| 1 | 3 | ≤ 1 * | ≤ 3 |
 
 `InletEnd261.lean` proves the unstarred bound for two nonsaddles,
 two saddles and two cycles. [WakeEnd261.lean](WakeEnd261.lean)
 proves `Sct.Inlet.singles_count` for one cycle with the same equilibrium
-counts. The stars are hypotheses of `Last.six_bounds`. The theorems `lower261`, `three_nested`
+counts. The stars are hypotheses of `Last.four_bounds`. The theorems `lower261`, `three_nested`
 and `two_rows` have no hypotheses.
 
 ## Guide to the proof
@@ -381,14 +389,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 71,047 local declarations, including 49,102 theorems.
-The 4,223 source modules include the audit. The last build compiled 117
-modules and reused 4,106 artifacts whose source, dependency and object
+The audit checked 73,221 local declarations, including 50,206 theorems.
+The 4,357 source modules include the audit. The last build compiled 135
+modules and reused 4,222 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-880ead49d9b7f6d704bb719837382a3ec4b1c2a6cf51874c49ce518b49862e4a
+8c80ea55ac1f10e3ae5446b48e63f268b14a092e2a2baa21e8ed917409bb8ca3
 ```

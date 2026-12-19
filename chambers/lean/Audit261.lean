@@ -184,6 +184,12 @@ import SkiesYewPressure261
 import AscendDuneSplashFlow261
 import AscendDuneSplashLight261
 import AscendDuneBoomEnd261
+import CrestFive261
+import PorticoFilmEnd261
+import PorticoRise261
+import SkiesRowanWeak261
+import AscendDunePondEnd261
+import CrestFour261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -1124,3 +1130,45 @@ set_option pp.fullNames true
 #print axioms Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Up.tracks
 #check @Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Travel.clean
 #print axioms Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Travel.clean
+#check @Chambers.Hinge.Ore.bad_limit
+#print axioms Chambers.Hinge.Ore.bad_limit
+#check @Chambers.Hinge.Ore.reserve
+#print axioms Chambers.Hinge.Ore.reserve
+#check @Chambers.Hinge.Ore.bad_low
+#print axioms Chambers.Hinge.Ore.bad_low
+#check @Chambers.Hinge.Ore.stamp
+#print axioms Chambers.Hinge.Ore.stamp
+#check @Chambers.Hinge.Pier.crossed
+#print axioms Chambers.Hinge.Pier.crossed
+#check @Chambers.Hinge.Pier.hot_tip
+#print axioms Chambers.Hinge.Pier.hot_tip
+#check @Chambers.Hinge.Pier.View.grade
+#print axioms Chambers.Hinge.Pier.View.grade
+#check @Chambers.Hinge.Pier.Go.bottom
+#print axioms Chambers.Hinge.Pier.Go.bottom
+#check @Chambers.Hinge.Pier.Go.opens
+#print axioms Chambers.Hinge.Pier.Go.opens
+#check @Chambers.Hinge.Pier.impossible
+#print axioms Chambers.Hinge.Pier.impossible
+#check @Chambers.Hinge.Pier.opposite
+#print axioms Chambers.Hinge.Pier.opposite
+#check @Chambers.Hinge.Pier.uniform
+#print axioms Chambers.Hinge.Pier.uniform
+#check @Chambers.Hinge.Pier.weak_all
+#print axioms Chambers.Hinge.Pier.weak_all
+#check @Chambers.Hinge.Pier.upper
+#print axioms Chambers.Hinge.Pier.upper
+#check @Chambers.Last.five_bounds
+#print axioms Chambers.Last.five_bounds
+#check @Chambers.Portico.Data.Visit.all
+#print axioms Chambers.Portico.Data.Visit.all
+#check @Chambers.Portico.Current.obstacle
+#print axioms Chambers.Portico.Current.obstacle
+#check @Chambers.Skies.Median.Haven.Rowan.weak
+#print axioms Chambers.Skies.Median.Haven.Rowan.weak
+#check @Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.ordered
+#print axioms Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.ordered
+#check @Chambers.Skies.Median.doubles
+#print axioms Chambers.Skies.Median.doubles
+#check @Chambers.Last.four_bounds
+#print axioms Chambers.Last.four_bounds
