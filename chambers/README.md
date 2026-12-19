@@ -63,8 +63,11 @@ takes all three source cases to a field with a finite saddle of
 positive trace and a strict angular inequality. The [bypass theorem](lean/HingeMarch261.lean) connects regular
 fields even across certain exceptional parameters. The
 [terminal interval theorem](lean/HingeRoute261.lean) controls the
-pair of sign changes along strictly turning paths. The remaining
-coverage condition for this two-cycle sector is `Rock.Spring.Finish`.
+pair of sign changes along strictly turning paths. The [weak-focus reduction](lean/HingeOreDim261.lean)
+covers all nonpositive first coefficients. With a positive coefficient
+and an inward return, the covering condition `Hinge.Ore.Glow` remains
+open. A [strict comparison](lean/HingeGustStrict261.lean) applies at
+every radius for which the return exists throughout a given parameter interval.
 
 [Problem261.lean](lean/Problem261.lean) defines the coefficient space,
 events and target. `Chambers.ExactCount` names the proposition awaiting proof.

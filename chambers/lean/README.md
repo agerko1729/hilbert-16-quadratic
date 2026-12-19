@@ -290,6 +290,28 @@ sink case with four finite equilibria. [QuayEnd261.lean](QuayEnd261.lean)
 and [AscendDuneKnobEnd261.lean](AscendDuneKnobEnd261.lean) give further
 continuation results in the one-cycle and two-equilibrium problems.
 
+[HingeWeak261.lean](HingeWeak261.lean) and
+[HingePort261.lean](HingePort261.lean) take the two-cycle source
+problem with three finite saddles to the marked trace-zero section.
+[HingeOreEdges261.lean](HingeOreEdges261.lean) proves the five strict
+inequalities describing the eligible section in secant coordinates.
+[HingeOreTravel261.lean](HingeOreTravel261.lean) transports the
+chamber labels into these coordinates.
+[HingeOreDim261.lean](HingeOreDim261.lean) proves the covering
+result for a nonpositive first focus coefficient and an inward return.
+It uses two connected parameter regions and [two rational
+examples](HingeOreSamples261.lean). The remaining condition
+`Hinge.Ore.Glow` concerns a positive coefficient and an inward return.
+[HingeGustStrict261.lean](HingeGustStrict261.lean) proves a strict
+return comparison along an explicit line in the weak section,
+including at a neutral periodic orbit.
+
+[SkiesAshWall261.lean](SkiesAshWall261.lean) connects source pairs
+meeting the indicated weak section. [AscendDuneBoomEnd261.lean](AscendDuneBoomEnd261.lean)
+proves approach to a repelling weak focus in the larger-source pair
+sector with negative θ. [PorticoColour261.lean](PorticoColour261.lean)
+provides an exclusion criterion in the one-cycle analysis.
+
 ## Remaining upper bounds
 
 `Last.tally i a b` counts normalized components met by fields with
@@ -359,14 +381,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 69,135 local declarations, including 47,955 theorems.
-The 4,107 source modules include the audit. The last build compiled 185
-modules and reused 3,922 artifacts whose source, dependency and object
+The audit checked 71,047 local declarations, including 49,102 theorems.
+The 4,223 source modules include the audit. The last build compiled 117
+modules and reused 4,106 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-9d61c3102d31da12ae3ed7320aed63cba04083896db8d7782d78b106bc17f08f
+880ead49d9b7f6d704bb719837382a3ec4b1c2a6cf51874c49ce518b49862e4a
 ```

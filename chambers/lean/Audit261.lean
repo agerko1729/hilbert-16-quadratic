@@ -176,6 +176,14 @@ import HingeRoute261
 import SkiesLarchSink261
 import QuayEnd261
 import AscendDuneKnobEnd261
+import HingeGustStrict261
+import HingeGustSheet261
+import PorticoColour261
+import SkiesAshWall261
+import SkiesYewPressure261
+import AscendDuneSplashFlow261
+import AscendDuneSplashLight261
+import AscendDuneBoomEnd261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -1080,3 +1088,39 @@ set_option pp.fullNames true
 #print axioms Chambers.Skies.Median.negative_sink
 #check @Chambers.Ascend.Dune.Arch.ordered
 #print axioms Chambers.Ascend.Dune.Arch.ordered
+#check @Chambers.Hinge.track
+#print axioms Chambers.Hinge.track
+#check @Chambers.Hinge.Active.same
+#print axioms Chambers.Hinge.Active.same
+#check @Chambers.Hinge.descent
+#print axioms Chambers.Hinge.descent
+#check @Chambers.Hinge.weak_suffices
+#print axioms Chambers.Hinge.weak_suffices
+#check @Chambers.Hinge.Ore.land
+#print axioms Chambers.Hinge.Ore.land
+#check @Chambers.Hinge.Ore.solves
+#print axioms Chambers.Hinge.Ore.solves
+#check @Chambers.Hinge.Ore.projection
+#print axioms Chambers.Hinge.Ore.projection
+#check @Chambers.Hinge.Ore.Samples.gives
+#print axioms Chambers.Hinge.Ore.Samples.gives
+#check @Chambers.Hinge.Ore.dim
+#print axioms Chambers.Hinge.Ore.dim
+#check @Chambers.Hinge.Ore.Glow
+#print axioms Chambers.Hinge.Ore.Glow
+#check @Chambers.Hinge.Ore.close
+#print axioms Chambers.Hinge.Ore.close
+#check @Chambers.Hinge.Ore.Gust.strict
+#print axioms Chambers.Hinge.Ore.Gust.strict
+#check @Chambers.Portico.Data.Colour.blank
+#print axioms Chambers.Portico.Data.Colour.blank
+#check @Chambers.Skies.Median.Haven.Ash.wall
+#print axioms Chambers.Skies.Median.Haven.Ash.wall
+#check @Chambers.Skies.Median.Haven.Yew.circuit_pressure
+#print axioms Chambers.Skies.Median.Haven.Yew.circuit_pressure
+#check @Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.reached
+#print axioms Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.reached
+#check @Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Up.tracks
+#print axioms Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Up.tracks
+#check @Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Travel.clean
+#print axioms Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Travel.clean

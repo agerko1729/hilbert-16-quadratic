@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 9d61c3102d31da12ae3ed7320aed63cba04083896db8d7782d78b106bc17f08f
-4107 local modules, including the audit.
-Compiled 185 modules. Reused 3922 local modules.
+Local SHA-256 880ead49d9b7f6d704bb719837382a3ec4b1c2a6cf51874c49ce518b49862e4a
+4223 local modules, including the audit.
+Compiled 117 modules. Reused 4106 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 69135 declarations including 47955 theorems from 4106 modules.
+Checked 71047 declarations including 49102 theorems from 4222 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -2292,3 +2292,100 @@ Chambers.Skies.Median.negative_sink : Chambers.Skies.Median.Bridges (Chambers.Sk
 'Chambers.Skies.Median.negative_sink' depends on axioms: [propext, Classical.choice, Quot.sound]
 Chambers.Ascend.Dune.Arch.ordered : Chambers.Ascend.Dune.Ordered 1 Bool.false Bool.true
 'Chambers.Ascend.Dune.Arch.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hinge.track : ∀ {m z : Chambers.Plane} {X : Type u_1} [inst : TopologicalSpace X] {I : Set X},
+  IsPreconnected I →
+    ∀ {P : X → Chambers.Coeff},
+      ContinuousOn P I →
+        (∀ s ∈ I,
+            Chambers.leadingTag (P s) = -2 ∧
+              Chambers.vel (P s) m = 0 ∧ Chambers.Hinge.Direct (P s) m ∧ Chambers.Hinge.eligible (P s) m z) →
+          ∀ {a b : X}, a ∈ I → b ∈ I → Chambers.Hinge.Aligned (P a) z → Chambers.Hinge.Aligned (P b) z
+'Chambers.Hinge.track' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hinge.Active.same : ∀ {f : Chambers.Coeff},
+  Chambers.Hinge.Active f →
+    ∀ (a : Chambers.Coeff),
+      ∀ᶠ (g : Chambers.Coeff) in nhds f, Chambers.Hinge.Active g → (Chambers.Hinge.Beam g a ↔ Chambers.Hinge.Beam f a)
+'Chambers.Hinge.Active.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hinge.descent : ∀ {f a : Chambers.Coeff},
+  Chambers.Hinge.Land f →
+    0 < Chambers.tr f 0 →
+      Chambers.Hinge.Down f 0 → Chambers.Hinge.Beam f a → ∃ g, Chambers.Hinge.Weak g ∧ Chambers.Hinge.Beam g a
+'Chambers.Hinge.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Hinge.weak_suffices : Chambers.Hinge.WeakAll → Chambers.Last.tally 2 1 3 ≤ 3
+'Chambers.Hinge.weak_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hinge.Ore.land : ∀ {A B D W : ℝ},
+  Chambers.Hinge.Land (Chambers.Hinge.Ore.F A B D W) ↔ Chambers.Hinge.Ore.Open A B D W
+'Chambers.Hinge.Ore.land' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Hinge.Ore.solves : Chambers.Hinge.Ore.StandardAll → Chambers.Hinge.WeakAll
+'Chambers.Hinge.Ore.solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hinge.Ore.projection : ∀ {e : ℝ},
+  e = 1 ∨ e = -1 → Prod.fst '' Chambers.Hinge.Ore.mine e = Chambers.Hinge.Ore.region e
+'Chambers.Hinge.Ore.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Hinge.Ore.Samples.gives : ∀ (k : Bool), Chambers.Hinge.Ore.Proof (Chambers.Hinge.Ore.Samples.sign k)
+'Chambers.Hinge.Ore.Samples.gives' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hinge.Ore.dim : ∀ {A B D W : ℝ},
+  Chambers.Hinge.Weak (Chambers.Hinge.Ore.F A B D W) →
+    Chambers.Hinge.Ore.first A B D W ≤ 0 → Chambers.Hinge.Reached (Chambers.Hinge.Ore.F A B D W)
+'Chambers.Hinge.Ore.dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Hinge.Ore.Glow : Prop
+'Chambers.Hinge.Ore.Glow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Hinge.Ore.close : Chambers.Hinge.Ore.Glow → Chambers.Last.tally 2 1 3 ≤ 3
+'Chambers.Hinge.Ore.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Hinge.Ore.Gust.strict : ∀ {p : Chambers.Hinge.Ore.Gust.Vec} {x s t : ℝ},
+  0 < Chambers.Hinge.Ore.Gust.d p →
+    s < t →
+      (∀ u ∈ Set.Icc s t, FourCycles.Confinement.HasRay (Chambers.Hinge.Ore.Gust.tilted p u) 0 x) →
+        Chambers.Hinge.gap (Chambers.Hinge.Ore.Gust.coeff p s) 0 x <
+          Chambers.Hinge.gap (Chambers.Hinge.Ore.Gust.coeff p t) 0 x
+'Chambers.Hinge.Ore.Gust.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Portico.Data.Colour.blank : ∀ {u : Chambers.Portico.Data}, u.Colour → Chambers.Portico.Blank u.model
+'Chambers.Portico.Data.Colour.blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.Median.Haven.Ash.wall : ∀ {v : Chambers.Skies.Median.Haven.Deck} {p : FourCycles.Params}
+  {f : Chambers.Coeff},
+  Chambers.Skies.Median.Haven.Larch.Sap v p →
+    Chambers.Skies.Median.Haven.Ash.Nurse f p → Chambers.Skies.Median.Coast.Gust.Basis 1 f
+'Chambers.Skies.Median.Haven.Ash.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.Median.Haven.Yew.circuit_pressure : ∀ {m : Chambers.Ascend.Joint.Maps} {p : FourCycles.Params}
+  {D : Chambers.Ascend.Point → ℝ} {u : Chambers.Ascend.Point} {d e s : ℝ} (v : Chambers.Bautin.Sky.Flight p),
+  Chambers.Ascend.Joint.Regular m p D u →
+    Chambers.Ascend.Basin.Area p →
+      0 < FourCycles.Variation.κ p →
+        u.2 = Chambers.Ascend.base p →
+          D u = 0 →
+            Chambers.Ascend.Motion.col D Chambers.Ascend.rad u = 0 →
+              0 < d →
+                0 < e →
+                  Chambers.Ascend.Motion.col D (Chambers.Skies.Median.Haven.Yew.pull p d e) u ≤ 0 →
+                    s ^ 2 = 1 →
+                      ∃ l,
+                        ∃ a > 0,
+                          ∀ (y : ℝ),
+                            0 < y → a * (1 + y) ≤ -s * l.act (s • (Chambers.Skies.Median.Haven.Yew.pull p d e).2) y
+'Chambers.Skies.Median.Haven.Yew.circuit_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.reached : ∀ {p : FourCycles.Params},
+  Chambers.Ascend.Dune.Rig 2 Bool.false p →
+    p.θ < 0 → ∃ q, Nonempty (Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Destination (Chambers.Bautin.model p) q)
+'Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Up.tracks : ∀ {x : ℝ} {p : FourCycles.Params},
+  Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Up p →
+    x ∈ Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.I p →
+      FourCycles.One.index p < x →
+        Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Travel (Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.routeP p)
+          (Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.step
+            (Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.route p x)
+            (Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.gainC p x))
+          (Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.gainC p x)
+          (Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.time p x) (-x)
+'Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Up.tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Travel.clean : ∀ {f : Chambers.Coeff} {a : ℝ}
+  {g : ℝ → FourCycles.Params} {k t : ℝ},
+  Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Travel g (Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.step (g t) k)
+      k a t →
+    Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Up (g t) →
+      Chambers.Ascend.Dune.Good (g t) →
+        0 < k →
+          (∃ᶠ (s : ℝ) in nhdsWithin t (Set.Iio t),
+              Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Fruit f (g s) ∧
+                Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Up (g s)) →
+            ¬Chambers.circuit (Chambers.Bautin.model (g t))
+'Chambers.Ascend.Dune.Arch.Arc.Loom.Boom.Splash.Travel.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
