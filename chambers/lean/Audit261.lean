@@ -190,6 +190,11 @@ import PorticoRise261
 import SkiesRowanWeak261
 import AscendDunePondEnd261
 import CrestFour261
+import ZephyrGlenHome261
+import AscendDuneBraidLimit261
+import AscendDuneRillEnd261
+import SkiesHollyUnique261
+import PorticoPennEnd261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -1172,3 +1177,49 @@ set_option pp.fullNames true
 #print axioms Chambers.Skies.Median.doubles
 #check @Chambers.Last.four_bounds
 #print axioms Chambers.Last.four_bounds
+#check @Chambers.Ascend.Dune.Zephyr.Shear.calm
+#print axioms Chambers.Ascend.Dune.Zephyr.Shear.calm
+#check @Chambers.Ascend.Dune.Zephyr.Shear.derivative
+#print axioms Chambers.Ascend.Dune.Zephyr.Shear.derivative
+#check @Chambers.Ascend.Dune.Zephyr.vacant
+#print axioms Chambers.Ascend.Dune.Zephyr.vacant
+#check @Chambers.Ascend.Dune.Zephyr.Move.lowFold
+#print axioms Chambers.Ascend.Dune.Zephyr.Move.lowFold
+#check @Chambers.Ascend.Dune.Zephyr.reduction
+#print axioms Chambers.Ascend.Dune.Zephyr.reduction
+#check @Chambers.Ascend.Dune.Zephyr.Air.rear_free
+#print axioms Chambers.Ascend.Dune.Zephyr.Air.rear_free
+#check @Chambers.Ascend.Dune.Zephyr.Lane.home
+#print axioms Chambers.Ascend.Dune.Zephyr.Lane.home
+#check @Chambers.Ascend.Dune.Zephyr.Lake.Pair.positive
+#print axioms Chambers.Ascend.Dune.Zephyr.Lake.Pair.positive
+#check @Chambers.Ascend.Dune.Zephyr.Lake.Pair.good
+#print axioms Chambers.Ascend.Dune.Zephyr.Lake.Pair.good
+#check @Chambers.Ascend.Dune.Zephyr.Lake.interval
+#print axioms Chambers.Ascend.Dune.Zephyr.Lake.interval
+#check @Chambers.Ascend.Dune.Zephyr.Lake.path
+#print axioms Chambers.Ascend.Dune.Zephyr.Lake.path
+#check @Chambers.Ascend.Dune.Zephyr.Lake.home
+#print axioms Chambers.Ascend.Dune.Zephyr.Lake.home
+#check @Chambers.Ascend.Dune.Zephyr.Glen.limit_size
+#print axioms Chambers.Ascend.Dune.Zephyr.Glen.limit_size
+#check @Chambers.Ascend.Dune.Zephyr.Glen.stays_green
+#print axioms Chambers.Ascend.Dune.Zephyr.Glen.stays_green
+#check @Chambers.Ascend.Dune.Zephyr.Glen.lift
+#print axioms Chambers.Ascend.Dune.Zephyr.Glen.lift
+#check @Chambers.Ascend.Dune.Zephyr.Glen.landing
+#print axioms Chambers.Ascend.Dune.Zephyr.Glen.landing
+#check @Chambers.Ascend.Dune.Zephyr.Glen.home
+#print axioms Chambers.Ascend.Dune.Zephyr.Glen.home
+#check @Chambers.Ascend.Dune.Braid.region
+#print axioms Chambers.Ascend.Dune.Braid.region
+#check @Chambers.Ascend.Dune.Braid.tight
+#print axioms Chambers.Ascend.Dune.Braid.tight
+#check @Chambers.Ascend.Dune.Braid.incident
+#print axioms Chambers.Ascend.Dune.Braid.incident
+#check @Chambers.Ascend.Dune.Stream.Rill.ordered
+#print axioms Chambers.Ascend.Dune.Stream.Rill.ordered
+#check @Chambers.Portico.Data.Ember.move
+#print axioms Chambers.Portico.Data.Ember.move
+#check @Chambers.Skies.Median.Haven.Holly.Touch.unique
+#print axioms Chambers.Skies.Median.Haven.Holly.Touch.unique

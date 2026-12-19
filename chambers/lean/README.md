@@ -320,6 +320,25 @@ proves approach to a repelling weak focus in the larger-source pair
 sector with negative θ. [PorticoColour261.lean](PorticoColour261.lean)
 provides an exclusion criterion in the one-cycle analysis.
 
+## Two finite nonsaddles
+
+For one cycle about a sink, `ZephyrFolds261.lean` varies the horizontal
+equation by a multiple of the vertical one and rescales the chart.
+This path reaches a weak focus or a neutral return with nonpositive
+displacement at all smaller radii. It cannot meet a saddle circuit
+first. The proof tracks the two branches through the coordinate change.
+In `ZephyrLakeEnd261.lean` the square-root-free criterion for two
+equilibria has interval fibers in the position of the weak focus.
+It gives access to a known chamber for nonnegative first coefficient
+when q > 1/3 or (1 + 2q)(1 + A) < 5. In `ZephyrGlenHome261.lean`
+the negative-coefficient case follows an explicit curve in A and β
+up to the first vanishing. A strict differential inequality on the
+other half-plane and a trapping curve exclude loss of either mark
+and a circuit, respectively.
+
+The ordered source case for two cycles is proved in
+`AscendDuneRillEnd261.lean`. The sink cases remain open.
+
 ## Remaining upper bounds
 
 `Last.tally i a b` counts normalized components met by fields with
@@ -389,14 +408,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 73,221 local declarations, including 50,206 theorems.
-The 4,357 source modules include the audit. The last build compiled 135
-modules and reused 4,222 artifacts whose source, dependency and object
+The audit checked 76,385 local declarations, including 51,695 theorems.
+The 4,513 source modules include the audit. The last build compiled 157
+modules and reused 4,356 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-8c80ea55ac1f10e3ae5446b48e63f268b14a092e2a2baa21e8ed917409bb8ca3
+8f53099f61e7655d1e5f2df9edbf861e31a355cbca12161e9bb09c11f9de2d93
 ```

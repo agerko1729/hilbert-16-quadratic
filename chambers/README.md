@@ -78,6 +78,11 @@ closure of the missed classes, contradicting minimality. The
 three nonsaddles and one finite saddle. Both sectors have at most
 three normalized chambers each.
 
+With two finite nonsaddles, a [shear of the field](lean/ZephyrFolds261.lean)
+reduces the one-cycle sink case to a weak focus or a neutral orbit.
+Lean covers [attracting ordinary weak foci](lean/ZephyrGlenHome261.lean)
+and a [range of repelling and higher-order foci](lean/ZephyrLakeEnd261.lean).
+
 [Problem261.lean](lean/Problem261.lean) defines the coefficient space,
 events and target. `Chambers.ExactCount` names the proposition awaiting proof.
 

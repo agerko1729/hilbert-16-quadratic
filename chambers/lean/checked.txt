@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 8c80ea55ac1f10e3ae5446b48e63f268b14a092e2a2baa21e8ed917409bb8ca3
-4357 local modules, including the audit.
-Compiled 135 modules. Reused 4222 local modules.
+Local SHA-256 8f53099f61e7655d1e5f2df9edbf861e31a355cbca12161e9bb09c11f9de2d93
+4513 local modules, including the audit.
+Compiled 157 modules. Reused 4356 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 73221 declarations including 50206 theorems from 4356 modules.
+Checked 76385 declarations including 51695 theorems from 4512 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -2468,3 +2468,150 @@ Chambers.Skies.Median.doubles : Chambers.Last.tally 2 3 1 ≤ 3
 Chambers.Last.four_bounds : Chambers.Last.tally 1 2 0 ≤ 2 →
   Chambers.Last.tally 1 3 1 ≤ 4 → Chambers.Last.tally 1 1 3 ≤ 1 → Chambers.Last.tally 2 2 0 ≤ 2 → Chambers.ExactCount
 'Chambers.Last.four_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Shear.calm : ∀ {m z : Chambers.Plane} {p d : FourCycles.Params} {s w : ℝ},
+  Chambers.Ascend.Dune.Zephyr.Shear p d s w →
+    w < s →
+      Chambers.Ascend.Dune.Backing 1 Bool.true p m z →
+        Chambers.Bautin.Sky.Pure (Chambers.Bautin.model d) → ¬Chambers.circuit (Chambers.Bautin.model d)
+'Chambers.Ascend.Dune.Zephyr.Shear.calm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Shear.derivative : ∀ {m : Chambers.Plane} {x : ℝ} {p d : FourCycles.Params} {s w : ℝ}
+  (h : Chambers.Ascend.Dune.Zephyr.Shear p d s w),
+  FourCycles.One.Stable.Cross d m x →
+    0 < deriv (fun t => (FourCycles.Saddle.chart p).tippedGap (h.widen m) (t, s * x)) (s / w - 1)
+'Chambers.Ascend.Dune.Zephyr.Shear.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.vacant : ∀ {p : FourCycles.Params} {t : ℝ},
+  Chambers.Ascend.Dune.Good p →
+    0 < t →
+      (∀ r ∈ Set.Ico 0 t, Chambers.Ascend.Dune.Rig 1 Bool.true (Chambers.Ascend.Dune.Zephyr.path p r)) →
+        Chambers.Ascend.Dune.Top (Chambers.Ascend.Dune.Zephyr.path p t)
+'Chambers.Ascend.Dune.Zephyr.vacant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Move.lowFold : ∀ {m z : Chambers.Plane} {x : ℝ} {p : FourCycles.Params} {T t : ℝ}
+  (h : Chambers.Ascend.Dune.Zephyr.Move p m z T),
+  t ∈ Set.Ioo 0 T →
+    h.Swept t →
+      FourCycles.One.Stable.Cross (Chambers.Ascend.Dune.Zephyr.path p t) (h.first t) x →
+        Chambers.Ascend.Dune.Zephyr.LowFold (Chambers.Ascend.Dune.Zephyr.path p t) (h.first t) x
+'Chambers.Ascend.Dune.Zephyr.Move.lowFold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.reduction : ∀ {p : FourCycles.Params},
+  Chambers.Ascend.Dune.Rig 1 Bool.true p →
+    0 < p.θ →
+      Chambers.Ascend.Dune.Zephyr.Weak (Chambers.Bautin.model p) ∨
+        Chambers.Ascend.Dune.Zephyr.Obstacle (Chambers.Bautin.model p)
+'Chambers.Ascend.Dune.Zephyr.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Air.rear_free : ∀ {p : FourCycles.Params},
+  Chambers.Ascend.Dune.Zephyr.Air p → Chambers.Bautin.Sky.Mismatch p.flipped
+'Chambers.Ascend.Dune.Zephyr.Air.rear_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Lane.home : ∀ {f : Chambers.Coeff} {p : FourCycles.Params},
+  Chambers.Ascend.Dune.Good p →
+    Chambers.Ascend.Dune.Stream.Rill.Seed p →
+      Chambers.Ascend.Dune.Touch 1 Bool.true f (Chambers.Ascend.Shelf.code p) → Chambers.Ascend.Dune.Zephyr.Home f
+'Chambers.Ascend.Dune.Zephyr.Lane.home' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Lake.Pair.positive : ∀ {p : FourCycles.Params} {u : ℝ},
+  Chambers.Ascend.Dune.Zephyr.Lake.Pair p u →
+    Chambers.Bautin.Sky.Pure (Chambers.Bautin.model p) → ∀ (y : ℝ), 0 < Chambers.Ascend.Dune.Zephyr.Lake.F p u p.A y
+'Chambers.Ascend.Dune.Zephyr.Lake.Pair.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Lake.Pair.good : ∀ {p : FourCycles.Params} {u : ℝ},
+  Chambers.Ascend.Dune.Zephyr.Lake.Pair p u →
+    (∀ (y : ℝ), 0 < Chambers.Ascend.Dune.Zephyr.Lake.F p u p.A y) → Chambers.Ascend.Dune.Good p
+'Chambers.Ascend.Dune.Zephyr.Lake.Pair.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.Dune.Zephyr.Lake.interval : ∀ (p : FourCycles.Params) (u : ℝ),
+  Convex ℝ (Chambers.Ascend.Dune.Zephyr.Lake.fibre p u)
+'Chambers.Ascend.Dune.Zephyr.Lake.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Lake.path : ∀ {p : FourCycles.Params},
+  Chambers.Ascend.Dune.Sun p → IsPathConnected (Chambers.Ascend.Dune.Zephyr.Lake.area p)
+'Chambers.Ascend.Dune.Zephyr.Lake.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Lake.home : ∀ {f : Chambers.Coeff} {p : FourCycles.Params},
+  Chambers.Ascend.Dune.Zephyr.Air p →
+    Chambers.Ascend.Dune.Zephyr.Lake.low p p.A →
+      0 ≤ Chambers.Ascend.score p →
+        Chambers.Ascend.Dune.Touch 1 Bool.true f (Chambers.Ascend.Shelf.code p) → Chambers.Ascend.Dune.Zephyr.Home f
+'Chambers.Ascend.Dune.Zephyr.Lake.home' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Glen.limit_size : ∀ {p : FourCycles.Params} {t : ℝ},
+  Chambers.Ascend.Dune.Sun p →
+    0 < t →
+      Chambers.Ascend.Dune.Zephyr.Glen.S p t = 0 →
+        (∀ u ∈ Set.Ico 0 t, Chambers.Ascend.Dune.Zephyr.Glen.S p u < 0) →
+          (∀ u ∈ Set.Icc 0 t, 0 < Chambers.Ascend.Dune.Zephyr.Glen.b p u) →
+            0 < p.θ → Chambers.Ascend.Dune.Zephyr.Glen.D p t < 5
+'Chambers.Ascend.Dune.Zephyr.Glen.limit_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Glen.stays_green : ∀ {p : FourCycles.Params} {t : ℝ} {i : Chambers.Plane} {B : ℝ},
+  Chambers.Ascend.Dune.Zephyr.Air p →
+    0 < t →
+      (∀ u ∈ Set.Ico 0 t, Chambers.Ascend.Dune.Zephyr.Glen.Green (Chambers.Ascend.Dune.Zephyr.Glen.run p u) i) →
+        Chambers.Ascend.Dune.Stream.Rill.Rule (Chambers.Ascend.Dune.Zephyr.Glen.run p t) i B →
+          Chambers.Ascend.Dune.Zephyr.Glen.S p t ≤ 0 →
+            Chambers.Ascend.Dune.Zephyr.Glen.Green (Chambers.Ascend.Dune.Zephyr.Glen.run p t) i
+'Chambers.Ascend.Dune.Zephyr.Glen.stays_green' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Glen.lift : ∀ {p : FourCycles.Params} (u : Chambers.Bautin.Sky.Flight p),
+  Chambers.Ascend.Dune.Rest p →
+    Chambers.Ascend.score p < 0 →
+      ∃ l, ∃ r > 0, ∀ (y : ℝ), 0 < y → r * (1 + y) ≤ l.act (Chambers.Ascend.Dune.Zephyr.Glen.velP p) y
+'Chambers.Ascend.Dune.Zephyr.Glen.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Glen.landing : ∀ {f : Chambers.Coeff} {p : FourCycles.Params} {t : ℝ} {i : Chambers.Plane}
+  {B : ℝ},
+  Chambers.Ascend.Dune.Zephyr.Glen.Rain f p →
+    p.A ≠ Chambers.Ascend.Dune.Stream.Rill.stop p →
+      Chambers.Ascend.Dune.Zephyr.Glen.Fence p i B →
+        0 < t →
+          (∀ u ∈ Set.Ico 0 t, Chambers.Ascend.Dune.Zephyr.Glen.Flow f p i u) →
+            Chambers.Ascend.Dune.Zephyr.Glen.Flow f p i t ∨ Chambers.Ascend.Dune.Zephyr.Home f
+'Chambers.Ascend.Dune.Zephyr.Glen.landing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Zephyr.Glen.home : ∀ {f : Chambers.Coeff} {p : FourCycles.Params},
+  Chambers.Ascend.Dune.Zephyr.Glen.Rain f p → Chambers.Ascend.Dune.Zephyr.Home f
+'Chambers.Ascend.Dune.Zephyr.Glen.home' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Braid.region : ∀ {m : Chambers.Plane} {x : ℝ} {p : FourCycles.Params},
+  Chambers.Ascend.Dune.Sun p →
+    0 < p.θ →
+      0 ≤ p.β →
+        FourCycles.One.Stable.Cross p m x →
+          p.field.trace m < 0 → deriv (Chambers.Ascend.Duets.D p m) x ≤ 0 → Chambers.Ascend.Basin.Area p
+'Chambers.Ascend.Dune.Braid.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Braid.tight : ∀ {p : FourCycles.Params},
+  Chambers.Ascend.Dune.Sun p →
+    Chambers.Ascend.Basin.Area p →
+      ∀ {q : ℕ → FourCycles.Params} {z : ℕ → Chambers.Plane} {r : ℕ → ℝ},
+        (∀ (n : ℕ), Chambers.Ascend.Dune.Sun (q n)) →
+          (∀ (n : ℕ), Chambers.Ascend.Basin.Area (q n)) →
+            Filter.Tendsto (fun n => Chambers.Ascend.Shelf.code (q n)) Filter.atTop
+                (nhds (Chambers.Ascend.Shelf.code p)) →
+              (∀ (n : ℕ), FourCycles.One.Stable.Cross (q n) (z n) (r n)) →
+                (∀ (n : ℕ), deriv (Chambers.Ascend.Duets.D (q n) (z n)) (r n) ≤ 0) →
+                  ∃ m x,
+                    Chambers.Ascend.Dune.Bay p m ∧
+                      Chambers.Ascend.Dune.Stream.Rill.pt p x ∈
+                          closure (Set.range fun n => Chambers.Ascend.Dune.Stream.Rill.pt (q n) (r n)) ∧
+                        (x = 0 ∧ p.field.trace m = 0 ∨ FourCycles.One.Stable.Cross p m x)
+'Chambers.Ascend.Dune.Braid.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Braid.incident : ∀ {m : Chambers.Plane} {x : ℝ} {p : FourCycles.Params} {s t : ℝ}
+  (u : Chambers.Bautin.Sky.Flight p),
+  Chambers.Ascend.Dune.Sun p →
+    p.q < 1 / 2 →
+      Chambers.Ascend.Dune.Stream.Rill.H p < 0 →
+        ∀ (a : Chambers.Ascend.Dune.Arch.Arc.Loom.Scene p m),
+          FourCycles.One.Stable.Cross p m x →
+            deriv (Chambers.Ascend.Duets.D p m) x = 0 →
+              0 ≤ s →
+                0 < t →
+                  (fderiv ℝ a.gap (Chambers.Ascend.Dune.Stream.Rill.pt p x))
+                        (Chambers.Ascend.Dune.Stream.Rill.crosswind p (Chambers.Ascend.Dune.Stream.Rill.wind p s (-t)),
+                          0) =
+                      0 →
+                    ∃ l,
+                      ∃ r > 0,
+                        ∀ (y : ℝ),
+                          0 < y →
+                            l.act
+                                (Chambers.Ascend.Dune.Stream.Rill.speedF p
+                                  (Chambers.Ascend.Dune.Stream.Rill.wind p s (-t)))
+                                y ≤
+                              -r * (1 + y)
+'Chambers.Ascend.Dune.Braid.incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.Dune.Stream.Rill.ordered : Chambers.Ascend.Dune.Ordered 2 Bool.false Bool.false
+'Chambers.Ascend.Dune.Stream.Rill.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Portico.Data.Ember.move : ∀ {f : Chambers.Coeff} {u : Chambers.Portico.Data},
+  Chambers.Portico.Data.Ember f u → Chambers.Portico.Solo f → ∃ z, Chambers.Portico.Data.Crest f z
+'Chambers.Portico.Data.Ember.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.Median.Haven.Holly.Touch.unique : ∀ {p : FourCycles.Params} {x y : ℝ} {m : Chambers.Plane},
+  Chambers.Skies.Median.Haven.Holly.Touch p m x →
+    p.field.trace m < 0 → Chambers.Skies.Median.Haven.Holly.Touch p m y → x = y
+'Chambers.Skies.Median.Haven.Holly.Touch.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
