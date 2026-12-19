@@ -160,6 +160,12 @@ import AscendDuneCourseEnds261
 import AscendDuneArchPort261
 import SkiesGustExtra261
 import SkiesEchoPort261
+import CrestSix261
+import AscendDuneKnitLanding261
+import SkiesHavenBasis261
+import SurgeRide261
+import SurgeDirect261
+import AscendDuneKnitEnd261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -984,3 +990,21 @@ set_option pp.fullNames true
 #print axioms Chambers.Skies.Median.Coast.sink_docked
 #check @Chambers.Skies.Median.Coast.source_docked
 #print axioms Chambers.Skies.Median.Coast.source_docked
+#check @Chambers.Last.six_bounds
+#print axioms Chambers.Last.six_bounds
+#check @Chambers.Sct.Inlet.singles_count
+#print axioms Chambers.Sct.Inlet.singles_count
+#check @Chambers.Ascend.Dune.Arch.Knit.peak_hit
+#print axioms Chambers.Ascend.Dune.Arch.Knit.peak_hit
+#check @Chambers.Skies.Median.Coast.Gust.sink_connected
+#print axioms Chambers.Skies.Median.Coast.Gust.sink_connected
+#check @Chambers.Rock.Surge.Trip.caught
+#print axioms Chambers.Rock.Surge.Trip.caught
+#check @Chambers.Rock.Surge.Trip.noWitness
+#print axioms Chambers.Rock.Surge.Trip.noWitness
+#check @Chambers.Rock.Surge.contact_sign
+#print axioms Chambers.Rock.Surge.contact_sign
+#check @Chambers.Rock.Surge.Sweep.Rail.ride
+#print axioms Chambers.Rock.Surge.Sweep.Rail.ride
+#check @Chambers.Ascend.Dune.Arch.ordered_of_hitch
+#print axioms Chambers.Ascend.Dune.Arch.ordered_of_hitch

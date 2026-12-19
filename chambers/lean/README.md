@@ -252,11 +252,27 @@ classes together with the opposite-root sink class give at most three
 normalized components. Coverage of the full families by these classes
 remains open in this snapshot.
 
+[SurgeMinimum261.lean](SurgeMinimum261.lean) minimizes a function with
+compact sublevel sets in the positive-root sink family. At such a limit
+[SurgeRide261.lean](SurgeRide261.lean) rules out a strict outward return
+inside the old outer cycles. The rotation gives nearby fields a strict
+inward boundary and preserves both cycles in the original chamber.
+[SurgeDirect261.lean](SurgeDirect261.lean) constructs a variation
+at a possible neutral contact.
+
+In the degree-two chart with two finite equilibria,
+[AscendDuneKnitEnd261.lean](AscendDuneKnitEnd261.lean) proves access
+at the weak-focus boundary of the indicated one-cycle sector. The
+strong contacts in that sector remain hypotheses of `Arch.ordered_of_hitch`.
+With four equilibria, [SkiesHavenBasis261.lean](SkiesHavenBasis261.lean)
+joins the two-cycle fields satisfying the sink conditions of
+`Skies.Median.Coast.Gust.Backing`.
+
 ## Remaining upper bounds
 
 `Last.tally i a b` counts normalized components met by fields with
 i cycles in one nest, a nonsaddle finite equilibria and b finite saddles.
-`CrestRemaining261.lean` proves that the seven starred estimates in
+`CrestSix261.lean` proves that the six starred estimates in
 the table are sufficient for B₂ = 261. Each star marks an **open**
 upper bound in this snapshot.
 
@@ -265,12 +281,13 @@ upper bound in this snapshot.
 | 1 | 1 | 1 | 2 |
 | 2 | 0 | ≤ 2 * | ≤ 2 * |
 | 3 | 1 | ≤ 4 * | ≤ 3 * |
-| 2 | 2 | ≤ 6 * | ≤ 4 |
+| 2 | 2 | ≤ 6 | ≤ 4 |
 | 1 | 3 | ≤ 1 * | ≤ 3 * |
 
 `InletEnd261.lean` proves the unstarred bound for two nonsaddles,
-two saddles and two cycles. The stars are hypotheses of
-`Last.seven_bounds`. The theorems `lower261`, `three_nested`
+two saddles and two cycles. [WakeEnd261.lean](WakeEnd261.lean)
+proves `Sct.Inlet.singles_count` for one cycle with the same equilibrium
+counts. The stars are hypotheses of `Last.six_bounds`. The theorems `lower261`, `three_nested`
 and `two_rows` have no hypotheses.
 
 ## Guide to the proof
@@ -320,14 +337,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 60,398 local declarations, including 43,428 theorems.
-The 3,573 source modules include the audit. The last build compiled 232
-modules and reused 3,341 artifacts whose source, dependency and object
+The audit checked 63,438 local declarations, including 45,163 theorems.
+The 3,778 source modules include the audit. The last build compiled 206
+modules and reused 3,572 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-f6dda95b262a812cd18fce5cca1752d7d4282b6c09ecd44bdc5d9fe6eabacfb6
+ec4461ce44d60fb1cfb52ed8996298d436ea705b6af7eda89a266bdfca6371c9
 ```

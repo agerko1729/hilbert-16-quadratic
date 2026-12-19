@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 f6dda95b262a812cd18fce5cca1752d7d4282b6c09ecd44bdc5d9fe6eabacfb6
-3573 local modules, including the audit.
-Compiled 232 modules. Reused 3341 local modules.
+Local SHA-256 ec4461ce44d60fb1cfb52ed8996298d436ea705b6af7eda89a266bdfca6371c9
+3778 local modules, including the audit.
+Compiled 206 modules. Reused 3572 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 60398 declarations including 43428 theorems from 3572 modules.
+Checked 63438 declarations including 45163 theorems from 3777 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -2039,3 +2039,48 @@ Chambers.Sct.Inlet.Basin.squeeze : Chambers.Sct.Inlet.Basin.solved Chambers.Sct.
   Chambers.Skies.Median.Backing 1 1 w →
     Chambers.Skies.Median.Coast.Plain w → 0 ≤ Chambers.Skies.Median.Coast.eve w → Chambers.Skies.Median.Coast.East w
 'Chambers.Skies.Median.Coast.source_docked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Last.six_bounds : Chambers.Last.tally 1 2 0 ≤ 2 →
+  Chambers.Last.tally 1 3 1 ≤ 4 →
+    Chambers.Last.tally 1 1 3 ≤ 1 →
+      Chambers.Last.tally 2 2 0 ≤ 2 →
+        Chambers.Last.tally 2 3 1 ≤ 3 → Chambers.Last.tally 2 1 3 ≤ 3 → Chambers.ExactCount
+'Chambers.Last.six_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Sct.Inlet.singles_count : Chambers.Last.tally 1 2 2 ≤ 6
+'Chambers.Sct.Inlet.singles_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Arch.Knit.peak_hit : ∀ {f : Chambers.Coeff} {p : FourCycles.Params}
+  {a : Chambers.Ascend.Dune.Arch.Knit.Design p} (c : a.Choice),
+  (∃ᶠ (w : Chambers.Ascend.Shelf.Site × ℝ) in nhds (Chambers.Ascend.Shelf.code p, 0),
+      Chambers.Ascend.Dune.Arch.Knit.TrackPeak f c.Y c.L w) →
+    ∃ t > 0,
+      ∀ x ∈ Set.Ioc 0 t,
+        Chambers.Ascend.Dune.Touch 1 Bool.false f
+          (Chambers.Ascend.Shelf.code (Chambers.Ascend.Dune.Arch.Knit.stand p x))
+'Chambers.Ascend.Dune.Arch.Knit.peak_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Skies.Median.Coast.Gust.sink_connected : Chambers.Skies.Median.Bridges (Chambers.Skies.Median.Backing 2 (-1))
+'Chambers.Skies.Median.Coast.Gust.sink_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Rock.Surge.Trip.caught : ∀ {q C : ℝ} {m : Chambers.Plane} {r : Chambers.Rock.Surge.Slice} {f : Chambers.Coeff}
+  (w : Chambers.Rock.Surge.Trip f q C r m),
+  m = Chambers.Rock.Surge.root q r →
+    Chambers.Rock.Surge.b r = 0 →
+      Chambers.Rock.Surge.gap q C r = 0 → Chambers.Rock.Reef.Lens.Meets f Chambers.Rock.Reef.Kind.right
+'Chambers.Rock.Surge.Trip.caught' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Rock.Surge.Trip.noWitness : ∀ {q C : ℝ} {m : Chambers.Plane} {r : Chambers.Rock.Surge.Slice}
+  {f : Chambers.Coeff} (w : Chambers.Rock.Surge.Trip f q C r m),
+  m ∈ (Chambers.field (Chambers.Rock.Surge.F q C r)).good → ¬w.Witness
+'Chambers.Rock.Surge.Trip.noWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Rock.Surge.contact_sign : ∀ {q C : ℝ} {r : Chambers.Rock.Surge.Slice},
+  Chambers.Rock.Surge.Area q C r →
+    Chambers.Rock.Surge.Eqv q C r fun m =>
+      Chambers.Rock.Surge.action q C r (Chambers.Rock.Surge.contact q C r) m - Chambers.Rock.Surge.b r * (m.2 - 1) ^ 2
+'Chambers.Rock.Surge.contact_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Rock.Surge.Sweep.Rail.ride : ∀ {q C : ℝ} {m : Chambers.Plane} {r : Chambers.Rock.Surge.Slice} {t y s : ℝ}
+  {f : Chambers.Coeff},
+  Chambers.Rock.Surge.Sweep.Rail q C y r m s →
+    Chambers.Rock.Surge.Carries f q C r m →
+      Chambers.Rock.Surge.Wing q C r m y →
+        t ∈ Set.Ioc 0 s → Chambers.Rock.Surge.Sweep.move q C (r, t) ∈ Chambers.Rock.Surge.trail f q C
+'Chambers.Rock.Surge.Sweep.Rail.ride' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.Dune.Arch.ordered_of_hitch : (∀ (f : Chambers.Coeff) (c : FourCycles.Params) (m : Chambers.Plane)
+    (x : ℝ), Chambers.Ascend.Dune.Channel.Hitch f c m x → Chambers.Ascend.Dune.Balance.Home Bool.false f) →
+  Chambers.Ascend.Dune.Ordered 1 Bool.false Bool.true
+'Chambers.Ascend.Dune.Arch.ordered_of_hitch' depends on axioms: [propext, Classical.choice, Quot.sound]

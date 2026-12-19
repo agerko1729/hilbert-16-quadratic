@@ -37,8 +37,10 @@ with three directions at infinity and i cycles around a single equilibrium.
 | Two cycles in one nest and three directions | 4N₂ ≥ 56 |
 
 Lean proves equality is equivalent to **N₁ ≤ 14 and N₂ ≤ 14**.
-[Seven estimates organized by finite equilibria](lean/CrestRemaining261.lean)
-would suffice. [The gap theorem](lean/LastGap261.lean) shows that if the
+[Six estimates organized by finite equilibria](lean/CrestSix261.lean)
+would suffice. For two finite saddles and two finite nonsaddles, Lean now
+proves at most [six normalized chambers with one cycle](lean/WakeEnd261.lean)
+and [four with two nested cycles](lean/InletEnd261.lean). [The gap theorem](lean/LastGap261.lean) shows that if the
 total exceeds 261, it is at least 265.
 
 The [triple-nest covering proof](lean/CrestThree261.lean) now includes
