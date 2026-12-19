@@ -136,6 +136,17 @@ import CrestGap261
 import CrestRemaining261
 import SkiesLineChange261
 import SkiesLandings261
+import AscendDuneShared261
+import AscendDuneRows261
+import AscendDuneDrySink261
+import AscendDuneSinkWeak261
+import LagoonSunset261
+import SkiesJetSink261
+import JettyContacts261
+import JettyDoubleAccess261
+import AscendDuneHarbor261
+import LagoonSame261
+import SkiesCoastShear261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -834,3 +845,57 @@ set_option pp.fullNames true
 #print axioms Chambers.Skies.Median.singles_bound
 #check @Chambers.Skies.Median.doubles_bound
 #print axioms Chambers.Skies.Median.doubles_bound
+#check @Chambers.Ascend.Dune.Sheet.paired
+#print axioms Chambers.Ascend.Dune.Sheet.paired
+#check @Chambers.Ascend.Dune.Sheet.single
+#print axioms Chambers.Ascend.Dune.Sheet.single
+#check @Chambers.Ascend.Dune.reachable
+#print axioms Chambers.Ascend.Dune.reachable
+#check @Chambers.Ascend.Dune.signed_short
+#print axioms Chambers.Ascend.Dune.signed_short
+#check @Chambers.Ascend.Dune.Gulf.weak
+#print axioms Chambers.Ascend.Dune.Gulf.weak
+#check @Chambers.Sct.Inlet.Sheet.Valid.dusk
+#print axioms Chambers.Sct.Inlet.Sheet.Valid.dusk
+#check @Chambers.Skies.Median.positive_source
+#print axioms Chambers.Skies.Median.positive_source
+#check @Chambers.Skies.Median.positive_sink
+#print axioms Chambers.Skies.Median.positive_sink
+#check @Chambers.Corners.Room.surround
+#print axioms Chambers.Corners.Room.surround
+#check @Chambers.Corners.enter
+#print axioms Chambers.Corners.enter
+#check @Chambers.Jetty.opening
+#print axioms Chambers.Jetty.opening
+#check @Chambers.Ascend.Basin.Curl.prepared
+#print axioms Chambers.Ascend.Basin.Curl.prepared
+#check @Chambers.Jetty.Cargo.tight
+#print axioms Chambers.Jetty.Cargo.tight
+#check @Chambers.Jetty.minimum_alternative
+#print axioms Chambers.Jetty.minimum_alternative
+#check @Chambers.Sct.Inlet.Sheet.Valid.same_sink
+#print axioms Chambers.Sct.Inlet.Sheet.Valid.same_sink
+#check @Chambers.Skies.Median.Coast.sink_avoids
+#print axioms Chambers.Skies.Median.Coast.sink_avoids
+#check @Chambers.Skies.Median.Coast.source_avoids
+#print axioms Chambers.Skies.Median.Coast.source_avoids
+#check @Chambers.Ascend.Dune.Sail.ordered
+#print axioms Chambers.Ascend.Dune.Sail.ordered
+#check @Chambers.Jetty.bridge
+#print axioms Chambers.Jetty.bridge
+#check @Chambers.Ascend.Basin.Curl.regular
+#print axioms Chambers.Ascend.Basin.Curl.regular
+#check @Chambers.Jetty.detects
+#print axioms Chambers.Jetty.detects
+#check @Chambers.Jetty.Arrival.choices
+#print axioms Chambers.Jetty.Arrival.choices
+#check @Chambers.Jetty.Arrival.crossing
+#print axioms Chambers.Jetty.Arrival.crossing
+#check @Chambers.Jetty.minimum_trace
+#print axioms Chambers.Jetty.minimum_trace
+#check @Chambers.Jetty.least_pair_access
+#print axioms Chambers.Jetty.least_pair_access
+#check @ChamberNegativeAction.path
+#print axioms ChamberNegativeAction.path
+#check @ChamberNegativeAction.connection
+#print axioms ChamberNegativeAction.connection

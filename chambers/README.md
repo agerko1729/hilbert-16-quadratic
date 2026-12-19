@@ -20,7 +20,7 @@ need not exclude a field.
 This is a chamber count for the cycle discriminant. Finer distinctions among
 separatrices can persist within a chamber.
 
-## Formal proof status on 18 December 2026
+## Formal proof status on 19 December 2026
 
 The upper bound of 261 is **open in Lean**. The [lower-bound theorem](lean/Sum261261.lean)
 has no hypotheses. The [unconditional reduction](lean/CrestThree261.lean)
@@ -44,6 +44,12 @@ total exceeds 261, it is at least 265.
 The [triple-nest covering proof](lean/CrestThree261.lean) now includes
 the outer orbit. It uses a [deformed boundary](lean/CrestMotion261.lean)
 to force the required displacement even when the old orbits approach a saddle.
+
+For a sink with two cycles and three finite saddles in the opposite-root
+family, the [new access theorem](lean/JettyDoubleAccess261.lean)
+takes both cycles to an attracting weak focus of order two.
+It uses [the saddle and neutral return comparisons](lean/JettyChoice261.lean)
+in the manuscript. Connectivity of the entire family is still open.
 
 [Problem261.lean](lean/Problem261.lean) defines the coefficient space,
 events and target. `Chambers.ExactCount` names the proposition awaiting proof.

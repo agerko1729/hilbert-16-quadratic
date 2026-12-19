@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 ea2b634189881b0f2d65eabebe6129bb32608e199062fd715773b23f9384da1b
-2858 local modules, including the audit.
-Compiled 120 modules. Reused 2738 local modules.
+Local SHA-256 b22162d50d2b627fbd1b9a2da4a686b1d8640e3beec0cf4a4062b59a40a7e2a9
+3185 local modules, including the audit.
+Compiled 136 modules. Reused 3049 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 48506 declarations including 35920 theorems from 2857 modules.
+Checked 54060 declarations including 39536 theorems from 3184 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -1617,3 +1617,209 @@ Chambers.Skies.Median.singles_bound : Chambers.Skies.Median.Bridges (Chambers.Sk
 Chambers.Skies.Median.doubles_bound : Chambers.Skies.Median.Bridges (Chambers.Skies.Median.Backing 2 1) →
   Chambers.Skies.Median.Bridges (Chambers.Skies.Median.Backing 2 (-1)) → Chambers.Last.tally 2 3 1 ≤ 3
 'Chambers.Skies.Median.doubles_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.Dune.Sheet.paired : ∀ (b : Bool), Chambers.Ascend.Dune.Shared 2 b
+'Chambers.Ascend.Dune.Sheet.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.Dune.Sheet.single : ∀ (b : Bool), Chambers.Ascend.Dune.Shared 1 b
+'Chambers.Ascend.Dune.Sheet.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.reachable : ∀ {n : ℕ},
+  n ≠ 0 →
+    Chambers.Last.sector n 2 0 ⊆ Chambers.Ascend.Dune.attached n Bool.true ∪ Chambers.Ascend.Dune.attached n Bool.false
+'Chambers.Ascend.Dune.reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.signed_short : ∀ {n : ℕ},
+  n ≠ 0 →
+    Chambers.Ascend.Dune.linked n Bool.true → Chambers.Ascend.Dune.linked n Bool.false → Chambers.Last.tally n 2 0 ≤ 2
+'Chambers.Ascend.Dune.signed_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Gulf.weak : ∀ {m : Chambers.Plane} {c : FourCycles.Params} {z : Chambers.Plane},
+  Chambers.Ascend.Dune.Backing 1 Bool.true c m z →
+    c.θ < 0 →
+      ∃ v,
+        Chambers.Ascend.Dune.Gulf.Desk (Chambers.Ascend.Shelf.form v)
+            (Chambers.Ascend.vertex (Chambers.Ascend.Shelf.form v)) ∧
+          (Chambers.Ascend.Shelf.form v).α = 0 ∧
+            ¬Chambers.circuit (Chambers.Bautin.model (Chambers.Ascend.Shelf.form v)) ∧
+              Chambers.Ascend.Dune.Touch 1 Bool.true (Chambers.Bautin.model c) v
+'Chambers.Ascend.Dune.Gulf.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Inlet.Sheet.Valid.dusk : ∀ {f : Chambers.Coeff} {t : ℝ} {a : Chambers.Sct.Inlet.Sheet},
+  a.Valid →
+    0 < a.u →
+      0 ≤ t →
+        t ^ 2 < 4 * a.Δ →
+          JoinedIn Chambers.U f (a.F t) → (Chambers.field f).cycles.encard = 1 → Chambers.Sct.Inlet.Sheet.Dusk f
+'Chambers.Sct.Inlet.Sheet.Valid.dusk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Skies.Median.positive_source : Chambers.Skies.Median.Bridges (Chambers.Skies.Median.Branch 1 1)
+'Chambers.Skies.Median.positive_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Skies.Median.positive_sink : Chambers.Skies.Median.Bridges (Chambers.Skies.Median.Branch 1 (-1))
+'Chambers.Skies.Median.positive_sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Corners.Room.surround : ∀ {f : Chambers.Coeff} {m : Chambers.Plane} {G : Set Chambers.Plane},
+  Chambers.Corners.Room f m → (Chambers.field f).PeriodicOrbit G → FourCycles.Surrounds G m
+'Chambers.Corners.Room.surround' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Corners.enter : ∀ {n : ℕ} {x : ↑Chambers.Last.Row},
+  x ∈ Chambers.Last.sector n 1 3 → 0 < n → ∃ g ∈ Chambers.Corners.Images n, JoinedIn Chambers.U (↑x) g
+'Chambers.Corners.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Jetty.opening : ∀ {m : Chambers.Plane} {K : Set Chambers.Plane} {J : ℝ} {p : FourCycles.Params}
+  {a : Chambers.Ascend.Basin.Patch → Chambers.Plane},
+  Chambers.Ascend.Basin.Area p →
+    m ∈ p.field.good →
+      0 < m.2 →
+        Chambers.SimpleZeros (Chambers.Bautin.model p) →
+          p.field.trace m < 0 →
+            Chambers.Ascend.Basin.Vale.Core p m J →
+              Chambers.Wheel.Guard (Chambers.Ascend.Basin.Turn.central p m) K →
+                Chambers.Wheel.Separate (Chambers.Ascend.Basin.Turn.central p m) K →
+                  Chambers.Ascend.Basin.Vale.Pin p m a →
+                    ∀ᶠ (d : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                      ∃ x > J,
+                        FourCycles.One.Stable.Cross (Chambers.Jetty.crest p m d)
+                          (a (Chambers.Ascend.Basin.code (Chambers.Jetty.crest p m d))) x
+'Chambers.Jetty.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Basin.Curl.prepared : ∀ {p : FourCycles.Params} {m : Chambers.Plane} {L I J : ℝ},
+  Chambers.Ascend.Basin.Curl p m L I J →
+    Chambers.Ascend.LeastSide p →
+      ∀ {a : Chambers.Ascend.Basin.Patch → Chambers.Plane},
+        Chambers.Ascend.Basin.Vale.Pin p m a →
+          Chambers.Jetty.ClosedSide a (Chambers.Ascend.Basin.code p) J →
+            Chambers.Corners.Loaded 2 (Chambers.Bautin.model p) m
+'Chambers.Ascend.Basin.Curl.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Jetty.Cargo.tight : ∀ (h : Chambers.Jetty.Cargo),
+  h.chart.q < 0 →
+    ∃ φ,
+      ∃ (_ : StrictMono φ),
+        ∃ c, h.LimitRoot c ∧ Filter.Tendsto (fun n => (h.nests (φ n)).c) (↑Chambers.Ascend.Basin.Peak.tail) (nhds c)
+'Chambers.Jetty.Cargo.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Jetty.minimum_alternative : ∀ {p : FourCycles.Params} {m : Chambers.Plane},
+  Chambers.Ascend.LeastSide p →
+    p.field.trace m < 0 →
+      Chambers.Corners.Loaded 2 (Chambers.Bautin.model p) m →
+        ∃ w,
+          w.chart.field.trace w.src = 0 ∨
+            w.chart.field.trace w.src < 0 ∧
+              (∃! G, w.chart.field.PeriodicOrbit G) ∧
+                Chambers.neutral (Chambers.Bautin.model w.chart) ∧
+                  Chambers.circuit (Chambers.Bautin.model w.chart) ∧ 0 < Chambers.Trident.G w.chart
+'Chambers.Jetty.minimum_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Inlet.Sheet.Valid.same_sink : ∀ {f : Chambers.Coeff} {t : ℝ} {a : Chambers.Sct.Inlet.Sheet},
+  a.Valid →
+    0 < a.u →
+      t ≤ 0 →
+        t ^ 2 < 4 * a.Δ →
+          JoinedIn Chambers.U f (Chambers.Sct.reverse (a.F t)) →
+            (Chambers.field f).cycles.encard = 1 →
+              Chambers.Sct.Inlet.Sheet.OuterHeat f ∨
+                Chambers.Sct.Inlet.Sheet.HighHeat f ∨ Chambers.Sct.Inlet.Sheet.LowHeat f
+'Chambers.Sct.Inlet.Sheet.Valid.same_sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.Median.Coast.sink_avoids : ∀ {w : Chambers.Trine.Data} {t : ℝ},
+  w.Roots →
+    Chambers.Skies.Median.test w < 0 →
+      Chambers.Skies.Median.rate w < t →
+        Chambers.Skies.Median.Turns (Chambers.Skies.Median.atRate w t) →
+          w.f ∈ Chambers.U →
+            (Chambers.Affine.sizes w.f w.q).2 = 1 →
+              Chambers.tr w.f w.q < 0 → ¬Chambers.circuit (Chambers.Skies.Median.atRate w t).f
+'Chambers.Skies.Median.Coast.sink_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.Median.Coast.source_avoids : ∀ {w : Chambers.Trine.Data} {t : ℝ},
+  w.Roots →
+    Chambers.Skies.Median.test w < 0 →
+      t < Chambers.Skies.Median.rate w →
+        Chambers.Skies.Median.Turns (Chambers.Skies.Median.atRate w t) →
+          w.f ∈ Chambers.U →
+            (Chambers.Affine.sizes w.f w.q).2 = 1 →
+              0 < Chambers.tr w.f w.q → ¬Chambers.circuit (Chambers.Skies.Median.atRate w t).f
+'Chambers.Skies.Median.Coast.source_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.Dune.Sail.ordered : Chambers.Ascend.Dune.Ordered 1 Bool.true Bool.true
+'Chambers.Ascend.Dune.Sail.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Jetty.bridge : ∀ {p : FourCycles.Params} {m s : Chambers.Plane},
+  Chambers.Trident.Sound p m →
+    0 < Chambers.Trident.G p →
+      Chambers.Crest.Tip p s → Chambers.circuit (Chambers.Bautin.model p) → Nonempty (ChamberHomoclinic.Path p s.2)
+'Chambers.Jetty.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Basin.Curl.regular : ∀ {p : FourCycles.Params} {m : Chambers.Plane} {L I J : ℝ},
+  Chambers.Ascend.Basin.Curl p m L I J →
+    Chambers.Ascend.LeastSide p → ¬Chambers.circuit (Chambers.Bautin.model p) → Chambers.Bautin.model p ∈ Chambers.U
+'Chambers.Ascend.Basin.Curl.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Jetty.detects : ∀ {m : Chambers.Plane} {v u : Chambers.Ascend.Basin.Patch} {k : Chambers.Sct.Jump.Knot u}
+  (P : Chambers.Sct.Jump.Wire.Flex.Panel u k),
+  P.Rails v →
+    Chambers.Trident.Sound (Chambers.Ascend.Basin.form v) m →
+      (Chambers.Ascend.Basin.form v).field.trace m ≤ 0 →
+        0 < Chambers.Trident.G (Chambers.Ascend.Basin.form v) →
+          Chambers.circuit (Chambers.Bautin.model (Chambers.Ascend.Basin.form v)) → P.gap v = 0
+'Chambers.Jetty.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Jetty.Arrival.choices : ∀ {p : FourCycles.Params} {a : Chambers.Ascend.Basin.Patch → Chambers.Plane}
+  (w : Chambers.Jetty.Arrival p),
+  w.chart.q < 0 →
+    w.chart.field.trace w.src < 0 →
+      Chambers.Ascend.Basin.Vale.Pin w.chart w.src a →
+        ∃ k P,
+          (∃ d, w.Favours a d ∧ (fderiv ℝ P.gap (Chambers.Ascend.Basin.code w.chart)) (0, d) < 0) ∧
+            ∃ d, w.Favours a d ∧ 0 < (fderiv ℝ P.gap (Chambers.Ascend.Basin.code w.chart)) (0, d)
+'Chambers.Jetty.Arrival.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Jetty.Arrival.crossing : ∀ {p : FourCycles.Params} {J : ℝ} {a : Chambers.Ascend.Basin.Patch → Chambers.Plane}
+  (w : Chambers.Jetty.Arrival p) {d : Chambers.Ascend.Base}
+  {k : Chambers.Sct.Jump.Knot (Chambers.Ascend.Basin.code w.chart)} {b : Bool}
+  (P : Chambers.Sct.Jump.Wire.Flex.Panel (Chambers.Ascend.Basin.code w.chart) k),
+  Chambers.Ascend.Basin.signed b ((fderiv ℝ P.gap (Chambers.Ascend.Basin.code w.chart)) (0, d)) →
+    w.chart.q < 0 →
+      w.chart.field.trace w.src < 0 →
+        Chambers.Ascend.Basin.Vale.Pin w.chart w.src a →
+          w.c < J →
+            Chambers.Ascend.Basin.Vale.Core w.chart w.src J →
+              w.Favours a d →
+                (∀ᶠ (n : ℕ) in ↑Chambers.Ascend.Basin.Peak.tail,
+                    Chambers.Jetty.flank b (P.gap (Chambers.Ascend.Basin.code (w.v n)))) →
+                  False
+'Chambers.Jetty.Arrival.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Jetty.minimum_trace : ∀ {p : FourCycles.Params} {m : Chambers.Plane},
+  Chambers.Ascend.LeastSide p →
+    p.field.trace m < 0 → Chambers.Corners.Loaded 2 (Chambers.Bautin.model p) m → ∃ w, w.chart.field.trace w.src = 0
+'Chambers.Jetty.minimum_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Jetty.least_pair_access : ∀ {p : FourCycles.Params} {m : Chambers.Plane},
+  Chambers.Ascend.LeastSide p →
+    p.field.trace m < 0 →
+      Chambers.Corners.Loaded 2 (Chambers.Bautin.model p) m →
+        ∃ w,
+          w.chart.field.trace w.src = 0 ∧
+            Chambers.Hopf.first (Chambers.Bautin.model w.chart) w.src = 0 ∧
+              Chambers.Hopf.second (Chambers.Bautin.model w.chart) w.src < 0 ∧
+                (∀ (G : FourCycles.Orbit), ¬w.chart.field.PeriodicOrbit G) ∧
+                  ∃ φ,
+                    StrictMono φ ∧
+                      Filter.Tendsto (fun n => (w.nests (φ n)).l) Filter.atTop (nhds 0) ∧
+                        Filter.Tendsto (fun n => (w.nests (φ n)).c) Filter.atTop (nhds 0)
+'Chambers.Jetty.least_pair_access' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ChamberNegativeAction.path : ∀ {p : FourCycles.Params} {h : ℝ} {Γ : FourCycles.Orbit} {P : ℝ → ℝ} {s : ℝ},
+  0 < p.A →
+    -1 / 2 < p.q →
+      p.q < 0 →
+        0 ≤ p.θ →
+          0 < p.α →
+            ∀ (a : ChamberHomoclinic.Path p h),
+              FourCycles.ReturnAt p.field Γ P s →
+                deriv P s = 1 →
+                  Γ ⊆ FourCycles.upperHalfPlane →
+                    ∃ c d, p.A + c.h = h ∧ (∃ t, c.z = fun s => a.z (s + t)) ∧ ChamberNegativeAction.Contact d
+'ChamberNegativeAction.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ChamberNegativeAction.connection : ∀ {p : FourCycles.Params} {y u : ℝ} (a : ChamberHomoclinic.Path p u),
+  -1 / 2 < p.q →
+    p.q < 0 →
+      0 < p.C →
+        0 ≤ p.α →
+          0 < p.β →
+            0 < y →
+              y < p.A →
+                0 < p.R y →
+                  ∃ c t,
+                    p.A + c.h = u ∧
+                      (c.z = fun s => a.z (s + t)) ∧
+                        ChamberEndpointVariation.Splits c ∧
+                          0 < ChamberEndpointVariation.outer c ChamberTimeIntegral.jDir ∧
+                            0 < ChamberEndpointVariation.outer c ChamberTimeIntegral.eDir ∧
+                              (p.α = 0 →
+                                ∀ (v : ℝ),
+                                  ChamberTimeIntegral.slope (ChamberTimeIntegral.loop c)
+                                      (ChamberNegativeAction.hopf p v) =
+                                    ChamberNegativeAction.rise p +
+                                      v *
+                                        (ChamberTimeIntegral.slope (ChamberTimeIntegral.loop c)
+                                            ChamberTimeIntegral.eDir -
+                                          p.A))
+'ChamberNegativeAction.connection' depends on axioms: [propext, Classical.choice, Quot.sound]

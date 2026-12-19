@@ -162,6 +162,42 @@ test for a converging family. The three applications in `CrestThree261.lean`
 complete the proof of `Chambers.Ascend.Basin.Vale.three_connected`,
 which supplies coverage for the triple nests.
 
+## Access to the three-saddle family
+
+`CornersRows261.lean` proves that every occupied chamber with three
+finite saddles has a representative in one of the two normalized
+families, allowing the indicated changes of orientation and time.
+In the family with opposite damping roots, suppose the marked
+equilibrium is a sink and there are two cycles.
+[JettyDoubleAccess261.lean](JettyDoubleAccess261.lean) proves that the
+chamber approaches a field with zero marked trace, vanishing first
+focal coefficient and strictly negative second focal coefficient.
+Along a subsequence both return radii tend to zero. There is no
+periodic orbit at the limit. A circuit at the limit is still possible
+in this theorem.
+
+The proof holds q and C fixed and minimizes A on the part of the
+chamber containing the two cycles. `JettyContacts261.lean` proves
+that a strong sink at the minimum would have a unique neutral
+orbit and a circuit. `JettyMoor261.lean` turns this circuit into
+a homoclinic orbit in affine time. `JettyChoice261.lean` applies
+the return comparisons in `ChamberNegativeAction.path` to the
+physical return and the two saddle branches. It obtains two
+variations decreasing A, with opposite signs for the derivative of
+the saddle separation. `JettyCrossing261.lean` rules out a minimum
+on either side of the separation. `JettyCollapse261.lean` and
+`JettyWeak261.lean` identify the surviving alternative. These
+results leave open whether all the starting chambers meet one
+connected family of order-two unfoldings.
+
+There are also new results for other equilibrium configurations.
+`LagoonSame261.lean` covers the single-cycle sink cases on the
+same side of the cut in the four-equilibrium chart of degree zero.
+`AscendDuneHarbor261.lean` proves `Sail.ordered` for one of the
+two-equilibrium families of degree two. `SkiesCoastShear261.lean`
+excludes saddle circuits along certain shears toward zero trace.
+The [report](checked.txt) gives the full hypotheses for each result.
+
 ## Remaining upper bounds
 
 `Last.tally i a b` counts normalized components met by fields with
@@ -230,14 +266,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 48,506 local declarations, including 35,920 theorems.
-The 2,858 source modules include the audit. The last build compiled 120
-modules and reused 2,738 artifacts whose source, dependency and object
+The audit checked 54,060 local declarations, including 39,536 theorems.
+The 3,185 source modules include the audit. The last build compiled 136
+modules and reused 3,049 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-ea2b634189881b0f2d65eabebe6129bb32608e199062fd715773b23f9384da1b
+b22162d50d2b627fbd1b9a2da4a686b1d8640e3beec0cf4a4062b59a40a7e2a9
 ```
