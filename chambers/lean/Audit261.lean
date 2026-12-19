@@ -172,6 +172,10 @@ import BeaconShift261
 import BeaconPilot261
 import SkiesBirchSource261
 import AscendDunePitchEnd261
+import HingeRoute261
+import SkiesLarchSink261
+import QuayEnd261
+import AscendDuneKnobEnd261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -1042,3 +1046,37 @@ set_option pp.fullNames true
 #print axioms Chambers.Skies.Median.Coast.reached
 #check @Chambers.Ascend.Dune.Arch.Arc.Pitch.direction_active
 #print axioms Chambers.Ascend.Dune.Arch.Arc.Pitch.direction_active
+#check @Chambers.Hinge.enter
+#print axioms Chambers.Hinge.enter
+#check @Chambers.Hinge.beginHot
+#print axioms Chambers.Hinge.beginHot
+#check @Chambers.Hinge.orbit_saddle
+#print axioms Chambers.Hinge.orbit_saddle
+#check @Chambers.Hinge.Safe.ceiling
+#print axioms Chambers.Hinge.Safe.ceiling
+#check @Chambers.Hinge.Safe.reg
+#print axioms Chambers.Hinge.Safe.reg
+#check @Chambers.Hinge.rejects
+#print axioms Chambers.Hinge.rejects
+#check @Chambers.Hinge.sharp_live
+#print axioms Chambers.Hinge.sharp_live
+#check @Chambers.Hinge.bypass
+#print axioms Chambers.Hinge.bypass
+#check @Chambers.Hinge.Passage
+#print axioms Chambers.Hinge.Passage
+#check @Chambers.Hinge.works
+#print axioms Chambers.Hinge.works
+#check @Chambers.Hinge.terminal
+#print axioms Chambers.Hinge.terminal
+#check @Chambers.Hinge.Fleet.reaches
+#print axioms Chambers.Hinge.Fleet.reaches
+#check @Chambers.Hinge.Route.start
+#print axioms Chambers.Hinge.Route.start
+#check @Chambers.Hinge.Route.interval
+#print axioms Chambers.Hinge.Route.interval
+#check @Chambers.Quay.from_beach
+#print axioms Chambers.Quay.from_beach
+#check @Chambers.Skies.Median.negative_sink
+#print axioms Chambers.Skies.Median.negative_sink
+#check @Chambers.Ascend.Dune.Arch.ordered
+#print axioms Chambers.Ascend.Dune.Arch.ordered

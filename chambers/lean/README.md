@@ -262,6 +262,17 @@ at a saddle of zero trace, or at the marked equilibrium without
 reaching such a saddle. The implication `upper` gives the desired
 bound of three normalized chambers if `Finish` holds.
 
+[HingeAligned261.lean](HingeAligned261.lean) shows that only the chosen
+saddle can occur as a limit of points on surrounding periodic orbits.
+[HingeRoof261.lean](HingeRoof261.lean) bounds the number of such orbits
+by two when the marked trace is positive. [HingeMarch261.lean](HingeMarch261.lean)
+proves that regular members of a connected family in `Hinge.Patch`
+belong to the same chamber. The proof allows the family itself to pass
+through exceptional fields. It uses translations of small segments
+that keep their homogeneous terms fixed. [HingeRoute261.lean](HingeRoute261.lean)
+proves the terminal interval criterion for two sign changes along
+strictly turning paths. These results hold without assuming `Finish`.
+
 For a single cycle with three finite saddles,
 [MarinaPort261.lean](MarinaPort261.lean) gives an entry theorem for
 every chamber. [BeaconPilot261.lean](BeaconPilot261.lean) proves a
@@ -273,6 +284,11 @@ For leading degree +2 with two finite equilibria,
 lower estimate for the variation used at a neutral contact. With four
 equilibria, [SkiesBirchSource261.lean](SkiesBirchSource261.lean)
 gives a one-cycle access theorem under the hypotheses of `reached`.
+
+[SkiesLarchSink261.lean](SkiesLarchSink261.lean) treats the negative
+sink case with four finite equilibria. [QuayEnd261.lean](QuayEnd261.lean)
+and [AscendDuneKnobEnd261.lean](AscendDuneKnobEnd261.lean) give further
+continuation results in the one-cycle and two-equilibrium problems.
 
 ## Remaining upper bounds
 
@@ -343,14 +359,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 65,623 local declarations, including 46,463 theorems.
-The 3,923 source modules include the audit. The last build compiled 146
-modules and reused 3,777 artifacts whose source, dependency and object
+The audit checked 69,135 local declarations, including 47,955 theorems.
+The 4,107 source modules include the audit. The last build compiled 185
+modules and reused 3,922 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-3f767dbc59a3653582554bc5d5e08921f00aba0cd43ac3214c931aac60a4b77f
+9d61c3102d31da12ae3ed7320aed63cba04083896db8d7782d78b106bc17f08f
 ```

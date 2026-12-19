@@ -60,7 +60,10 @@ and [across a shared boundary](lean/ReefBridge261.lean).
 [The sink access theorem](lean/SurgeBasin261.lean) covers the
 positive-root sinks as well. [The source reduction](lean/SpringAccess261.lean)
 takes all three source cases to a field with a finite saddle of
-positive trace and a strict angular inequality. The remaining
+positive trace and a strict angular inequality. The [bypass theorem](lean/HingeMarch261.lean) connects regular
+fields even across certain exceptional parameters. The
+[terminal interval theorem](lean/HingeRoute261.lean) controls the
+pair of sign changes along strictly turning paths. The remaining
 coverage condition for this two-cycle sector is `Rock.Spring.Finish`.
 
 [Problem261.lean](lean/Problem261.lean) defines the coefficient space,
