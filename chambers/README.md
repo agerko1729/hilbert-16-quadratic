@@ -1,105 +1,56 @@
 # The cycle discriminant of planar quadratic vector fields
 
-[Read the manuscript (PDF, 540 pages)](paper.pdf) · [Download the LaTeX source and ancillary files](source.zip) · [Lean source and verification instructions](lean/)
-
-[261 portraits (PDF)](portraits.pdf) · [Page index](atlas/index.tsv) · [How to read and reproduce the drawings](atlas/)
-
-For each real planar vector field of degree at most two, consider its Poincaré
-compactification. Exclude nonhyperbolic equilibria, neutral periodic orbits,
-and **closed directed** chains of saddle connections. Take the closure of this
-union in the full space of twelve coefficients. The manuscript counts the
-connected components of the complement. An individual saddle connection
-need not exclude a field.
-
-## Manuscript claim
+**There are exactly 261 connected components in the complement of the cycle discriminant.**
+[Exact261.lean](lean/Exact261.lean) proves the equality with no hypotheses.
+[ChambersByCount261.lean](lean/ChambersByCount261.lean) gives the distribution.
 
 | Periodic orbits | 0 | 1 | 2 | 3 | 4 | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| Components | 39 | 84 | 98 | 32 | 8 | 261 |
+| Components | 39 | 84 | 98 | 32 | 8 | **261** |
 
-This is a chamber count for the cycle discriminant. Finer distinctions among
-separatrices can persist within a chamber.
+## Downloads
 
-## Formal proof status on 19 December 2026
+* [Manuscript (PDF, 545 pages)](paper.pdf) · [LaTeX and ancillary files (ZIP)](source.zip) · [Submission metadata](metadata.txt)
+* [Lean source and build instructions](lean/README.md) · [Lean package (ZIP)](lean.zip) · [Kernel verification record](lean/checked.txt)
+* [261 phase portraits (PDF)](portraits.pdf) · [Page index](atlas/index.tsv) · [Drawing conventions and source](atlas/)
 
-The upper bound of 261 is **open in Lean**. The [lower-bound theorem](lean/Sum261261.lean)
-has no hypotheses. The [unconditional reduction](lean/CrestThree261.lean)
-proves **B₂ = 149 + 4(N₁ + N₂)**. Nᵢ counts normalized chambers
-with three directions at infinity and i cycles around a single equilibrium.
+## Scope
 
-| Family | Full chamber count in Lean |
-|---|---:|
-| [No cycles](lean/EmptyExact261.lean) | 39 |
-| [One occupied nest and one direction at infinity](lean/ExactOneBound261.lean) | 52 |
-| [Two occupied nests](lean/ExactTwoBounds261.lean) | 34 |
-| [Three cycles in one nest and three directions](lean/CrestThree261.lean) | 24 |
-| One cycle and three directions | 4N₁ ≥ 56 |
-| Two cycles in one nest and three directions | 4N₂ ≥ 56 |
+Vary all twelve coefficients of the two polynomials of degree at most
+two. On the closed northern hemisphere of the Poincaré sphere, exclude
+fields with a nonhyperbolic equilibrium, a periodic orbit of transverse
+multiplier one, or a nonempty closed directed chain of saddle connections.
+Take the closure of their union in coefficient space. This is the
+[cycle discriminant](lean/Problem261.lean).
 
-Lean proves equality is equivalent to **N₁ ≤ 14 and N₂ ≤ 14**.
-[Four estimates organized by finite equilibria](lean/CrestFour261.lean)
-would suffice. For two finite saddles and two finite nonsaddles, Lean now
-proves at most [six normalized chambers with one cycle](lean/WakeEnd261.lean)
-and [four with two nested cycles](lean/InletEnd261.lean). [The gap theorem](lean/LastGap261.lean) shows that if the
-total exceeds 261, it is at least 265.
+No coordinate or time symmetries are factored out of the final count.
+Open saddle connections can change within a component. The theorem
+gives no count of isotopy classes of complete phase portraits.
 
-The [triple-nest covering proof](lean/CrestThree261.lean) now includes
-the outer orbit. It uses a [deformed boundary](lean/CrestMotion261.lean)
-to force the required displacement even when the old orbits approach a saddle.
+## Verification
 
-For a sink with two cycles and three finite saddles in the opposite-root
-family, the [new access theorem](lean/JettyDoubleAccess261.lean)
-takes both cycles to an attracting weak focus of order two.
-It uses [the saddle and neutral return comparisons](lean/JettyChoice261.lean)
-in the manuscript. The [connectivity theorem](lean/DeltaBay261.lean)
-joins any two such fields by a path in U. It uses a
-[uniform estimate on saddle loops](lean/DeltaTube261.lean)
-that also covers the simultaneous limit A, C → ∞. For the other families,
-Lean joins the small-cycle chambers along [three convex regions](lean/ReefDomain261.lean)
-and [across a shared boundary](lean/ReefBridge261.lean).
-[The sink access theorem](lean/SurgeBasin261.lean) covers the
-positive-root sinks as well. [The source reduction](lean/SpringAccess261.lean)
-takes all three source cases to a field with a finite saddle of
-positive trace and a strict angular inequality. The [bypass theorem](lean/HingeMarch261.lean) connects regular
-fields even across certain exceptional parameters. The
-[terminal interval theorem](lean/HingeRoute261.lean) controls the
-pair of sign changes along strictly turning paths. The [weak-focus reduction](lean/HingeOreDim261.lean)
-covers all nonpositive first coefficients.
+The [fresh kernel replay](lean/checked.txt) checks the total, the
+distribution, and [existence of 261 integer representatives](lean/IntegralCoverage261.lean)
+such that every field in the complement is joined by a path to exactly
+one representative. The axiom dependencies of all local declarations
+are contained in `propext`, `Classical.choice` and `Quot.sound`.
 
-The [three-saddle proof](lean/HingePierEnd261.lean) covers all two-cycle
-fields with one nonsaddle and three finite saddles. A missed class
-would give a weak pair in the opposite-root family. A limiting field
-minimizing the parameter A still has a periodic orbit. At a neutral
-orbit the [strict return comparison](lean/HingePierKite261.lean)
-gives an inward return at a smaller A. A
-[second comparison](lean/HingeGustStamp261.lean) puts this field in the
-closure of the missed classes, contradicting minimality. The
-[one-saddle proof](lean/SkiesPoplarDoubles261.lean) covers pairs with
-three nonsaddles and one finite saddle. Both sectors have at most
-three normalized chambers each.
+The proof of the count is independent of the numerical cube radius
+and of the particular integer list in the paper. These have separate
+arguments and checks in the manuscript. The atlas is illustrative.
+For the 222 occupied chambers, the disk shows the flow of a limiting
+field and the insets show the cycles after perturbation schematically.
 
-With two finite nonsaddles, a [shear of the field](lean/ZephyrFolds261.lean)
-reduces the one-cycle sink case to a weak focus or a neutral orbit.
-Lean covers [attracting ordinary weak foci](lean/ZephyrGlenHome261.lean)
-and a [range of repelling and higher-order foci](lean/ZephyrLakeEnd261.lean).
+The paper and its ancillary checks build separately from the Lean
+chamber project. To rebuild the paper, extract `source.zip` into a
+new directory and run pdfLaTeX on `main.tex` until references stabilize.
+See `anc/README.txt` for the exact field tables and the earlier return
+comparisons. The [separate replay for §17](return-comparisons.txt)
+prints 2,596 declarations and expands 1,115 premises. Its digest matches
+the 158 Lean modules, name lists and checker in the manuscript archive.
+Appendix A connects the manuscript and the Lean chamber proof.
 
-[Problem261.lean](lean/Problem261.lean) defines the coefficient space,
-events and target. `Chambers.ExactCount` names the proposition awaiting proof.
-
-The [build and audit record](lean/README.md) gives the status of this source
-snapshot. The proof of the limit-cycle bound in the parent project is a
-dependency. The Palomar record for that project does not verify this count.
-The separate Lean comparisons in the manuscript's ancillary files address
-individual return maps.
-
-## Files and reproducibility
-
-`source.zip` is the manuscript's submission package. Extract it to a new
-directory and compile `main.tex` with pdfLaTeX until the references stabilize.
-The directory `anc/` includes the exact field tables and the paper's auxiliary
-checks. See `anc/chamber-keys.tsv` for the correspondence between the
-primitive integer examples and the weak-focus families.
-
-The chamber proofs in `lean/` build separately against
-[the pinned parent revision](https://github.com/agerko1729/hilbert-16-quadratic/tree/6d37592575d94f88fe62dfdfc4c5bff25506a7fd).
-They leave the original Lake targets and theorem statements unchanged.
+To replay the Lean chamber proof, follow the
+[build instructions](lean/README.md#reproduction) using a clean
+checkout of the [pinned parent revision](https://github.com/agerko1729/hilbert-16-quadratic/tree/6d37592575d94f88fe62dfdfc4c5bff25506a7fd).
+The original Lake targets and theorem statements are unchanged.

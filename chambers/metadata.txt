@@ -1,0 +1,11 @@
+Title
+The cycle discriminant of planar quadratic vector fields
+
+Authors
+
+
+Primary category
+math.DS
+
+Abstract
+The complement of the cycle discriminant of real planar quadratic vector fields has exactly $261$ connected components. For zero through four periodic orbits the respective counts are $39,84,98,32,8$. We exclude nonhyperbolic equilibria, periodic orbits of transverse multiplier one and closed directed saddle chains on the compactified disk, taking closure in the full twelve-dimensional coefficient space. Open saddle connections are allowed. The upper bound requires showing that every component meets one of the families we classify, even when orbits shrink, coalesce or approach a circuit at infinity. A separate Lean proof gives the total and its distribution by orbit count. We also construct primitive integer representatives and show that, in bounded coordinates on two five-parameter families, each component contains a cube of radius $10^{-4700}$.

@@ -4,23 +4,28 @@
 
 **[Read the paper (PDF, 381 pages)](paper.pdf)** · [Download the PDF](paper.pdf?raw=true) · [LaTeX source](arithmetic/paper.tex)
 
-## Cycle chambers of quadratic fields
+## 261 cycle chambers of planar quadratic fields
 
-[Chamber-count manuscript (PDF)](chambers/paper.pdf) · [Sources and proof status](chambers/) · [Lean development](chambers/lean/)
+[Chamber manuscript (PDF)](chambers/paper.pdf) · [LaTeX and data](chambers/source.zip) · [Lean theorem](chambers/lean/Exact261.lean) · [Replay instructions](chambers/lean/README.md) · [Verification record](chambers/lean/checked.txt)
 
 [261 phase portraits (PDF)](chambers/portraits.pdf) · [Guide and page index](chambers/atlas/)
 
-The separate manuscript *The cycle discriminant of planar quadratic vector fields*
-argues for exactly **261 connected components** of a specified open subset of
-the twelve-dimensional coefficient space. The Lean development is **in progress**.
-The [fresh Lean replay](chambers/lean/checked.txt) verifies **B₂ ≥ 261**.
-The [unconditional identity](chambers/lean/CrestThree261.lean) is **B₂ = 149 + 4(N₁ + N₂)**.
-Here Nᵢ counts normalized chambers with three directions at infinity and
-i periodic orbits in a single nest. Each Nᵢ is at least 14. The upper
-bounds [N₁ ≤ 14 and N₂ ≤ 14](chambers/lean/README.md#remaining-upper-bounds)
-remain open in Lean.
-The Palomar record below covers the earlier limit-cycle
-results only.
+**The complement of the cycle discriminant has exactly 261 connected
+components** in the space of twelve real coefficients. The
+[definition](chambers/lean/Problem261.lean) excludes nonhyperbolic
+equilibria, periodic orbits of transverse multiplier one and nonempty
+closed directed chains of saddle connections on the compactified disk.
+Open connections are allowed.
+
+| Periodic orbits | 0 | 1 | 2 | 3 | 4 | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Components | 39 | 84 | 98 | 32 | 8 | **261** |
+
+The Lean proofs of the [total](chambers/lean/Exact261.lean) and
+[distribution](chambers/lean/ChambersByCount261.lean) passed
+`leanchecker --fresh`. See the [chamber project](chambers/) for
+scope and downloads. The Palomar record below covers the earlier
+limit-cycle results only.
 
 ## Limit cycles
 

@@ -195,6 +195,17 @@ import AscendDuneBraidLimit261
 import AscendDuneRillEnd261
 import SkiesHollyUnique261
 import PorticoPennEnd261
+import ZephyrCoveEnd261
+import AscendDunePlateauEnd261
+import SkiesHazelReduction261
+import PorticoSummit261
+import CrestLastTwo261
+import ZephyrWaveBuffer261
+import ZephyrDikeAdvance261
+import Exact261
+import ChambersByCount261
+import ChambersLastTable261
+import IntegralCoverage261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -243,6 +254,40 @@ set_option pp.fullNames true
 #print Chambers.B2
 #print Chambers.ExactCount
 #print Chambers.sphereOrbits
+#print Chambers.countLevel
+#print Chambers.countComponents
+#print Chambers.distribution
+#print Chambers.integralField
+#check @Chambers.exact261
+#print axioms Chambers.exact261
+#check @Chambers.components261
+#print axioms Chambers.components261
+#check @Chambers.enumeration261
+#print axioms Chambers.enumeration261
+#check @Chambers.Last.singles_exact
+#print axioms Chambers.Last.singles_exact
+#check @Chambers.Last.doubles_exact
+#print axioms Chambers.Last.doubles_exact
+#check @Chambers.levelEquiv
+#print axioms Chambers.levelEquiv
+#check @Chambers.components_by_count
+#print axioms Chambers.components_by_count
+#check @Chambers.level_components_by_count
+#print axioms Chambers.level_components_by_count
+#check @Chambers.ByCount.at_zero
+#print axioms Chambers.ByCount.at_zero
+#check @Chambers.ByCount.at_one
+#print axioms Chambers.ByCount.at_one
+#check @Chambers.ByCount.at_two
+#print axioms Chambers.ByCount.at_two
+#check @Chambers.ByCount.at_three
+#print axioms Chambers.ByCount.at_three
+#check @Chambers.ByCount.at_four
+#print axioms Chambers.ByCount.at_four
+#check @Chambers.joined_integral
+#print axioms Chambers.joined_integral
+#check @Chambers.integral_coverage261
+#print axioms Chambers.integral_coverage261
 #print Chambers.Affine.family
 #print Chambers.Affine.sizes
 #print Chambers.Affine.sourceFields
@@ -1223,3 +1268,91 @@ set_option pp.fullNames true
 #print axioms Chambers.Portico.Data.Ember.move
 #check @Chambers.Skies.Median.Haven.Holly.Touch.unique
 #print axioms Chambers.Skies.Median.Haven.Holly.Touch.unique
+#check @Chambers.Ascend.Dune.Zephyr.Brook.High.carry
+#print axioms Chambers.Ascend.Dune.Zephyr.Brook.High.carry
+#check @Chambers.Ascend.Dune.Zephyr.Brook.deep
+#print axioms Chambers.Ascend.Dune.Zephyr.Brook.deep
+#check @Chambers.Ascend.Dune.Zephyr.Brook.response_pos
+#print axioms Chambers.Ascend.Dune.Zephyr.Brook.response_pos
+#check @Chambers.Ascend.Dune.Zephyr.Bluff.ride
+#print axioms Chambers.Ascend.Dune.Zephyr.Bluff.ride
+#check @Chambers.Ascend.Dune.Zephyr.Bluff.regular
+#print axioms Chambers.Ascend.Dune.Zephyr.Bluff.regular
+#check @Chambers.Ascend.Dune.Zephyr.Cove.increase
+#print axioms Chambers.Ascend.Dune.Zephyr.Cove.increase
+#check @Chambers.Ascend.Dune.Zephyr.Cove.peak_advance
+#print axioms Chambers.Ascend.Dune.Zephyr.Cove.peak_advance
+#check @Chambers.Ascend.Dune.Zephyr.Cove.weak
+#print axioms Chambers.Ascend.Dune.Zephyr.Cove.weak
+#check @Chambers.Ascend.Dune.Mesa.upright
+#print axioms Chambers.Ascend.Dune.Mesa.upright
+#check @Chambers.Ascend.Dune.Mesa.downward
+#print axioms Chambers.Ascend.Dune.Mesa.downward
+#check @Chambers.Ascend.Dune.Plateau.ordered
+#print axioms Chambers.Ascend.Dune.Plateau.ordered
+#check @Chambers.Skies.Median.Haven.Willow.strong
+#print axioms Chambers.Skies.Median.Haven.Willow.strong
+#check @Chambers.Skies.Median.Haven.Hazel.reduce
+#print axioms Chambers.Skies.Median.Haven.Hazel.reduce
+#check @Chambers.Portico.Hill.Horn
+#print axioms Chambers.Portico.Hill.Horn
+#check @Chambers.Portico.Hill.limit
+#print axioms Chambers.Portico.Hill.limit
+#check @Chambers.Portico.Hill.Crest.quill
+#print axioms Chambers.Portico.Hill.Crest.quill
+#check @Chambers.Skies.Median.singles
+#print axioms Chambers.Skies.Median.singles
+#check @Chambers.Portico.Hill.resolve
+#print axioms Chambers.Portico.Hill.resolve
+#check @Chambers.Portico.upper
+#print axioms Chambers.Portico.upper
+#check @Chambers.Last.two_bounds
+#print axioms Chambers.Last.two_bounds
+#check @Chambers.Ascend.Dune.Zephyr.Slope.degree
+#print axioms Chambers.Ascend.Dune.Zephyr.Slope.degree
+#check @Chambers.Ascend.Dune.Zephyr.Slope.cancel
+#print axioms Chambers.Ascend.Dune.Zephyr.Slope.cancel
+#check @Chambers.Ascend.Dune.Zephyr.Slope.Port.thrust
+#print axioms Chambers.Ascend.Dune.Zephyr.Slope.Port.thrust
+#check @Chambers.Ascend.Dune.Zephyr.Slope.size
+#print axioms Chambers.Ascend.Dune.Zephyr.Slope.size
+#check @Chambers.Ascend.Dune.Zephyr.Slope.incident
+#print axioms Chambers.Ascend.Dune.Zephyr.Slope.incident
+#check @Chambers.Ascend.Dune.Zephyr.Slope.Ridge.profit
+#print axioms Chambers.Ascend.Dune.Zephyr.Slope.Ridge.profit
+#check @Chambers.Ascend.Dune.Zephyr.Dike.Grid.bound
+#print axioms Chambers.Ascend.Dune.Zephyr.Dike.Grid.bound
+#check @Chambers.Ascend.Dune.Zephyr.Dike.Grid.free
+#print axioms Chambers.Ascend.Dune.Zephyr.Dike.Grid.free
+#check @Chambers.Ascend.Dune.Zephyr.Dike.Grid.improves
+#print axioms Chambers.Ascend.Dune.Zephyr.Dike.Grid.improves
+#check @Chambers.Ascend.Dune.Zephyr.Tidepool.raises
+#print axioms Chambers.Ascend.Dune.Zephyr.Tidepool.raises
+#check @Chambers.Ascend.Dune.Glade.arrived
+#print axioms Chambers.Ascend.Dune.Glade.arrived
+#check @Chambers.Ascend.Dune.Glade.safe_summit
+#print axioms Chambers.Ascend.Dune.Glade.safe_summit
+#check @Chambers.Ascend.Dune.Glade.unified
+#print axioms Chambers.Ascend.Dune.Glade.unified
+#check @Chambers.Ascend.Dune.double
+#print axioms Chambers.Ascend.Dune.double
+#check @Chambers.Ascend.Dune.Zephyr.Cliff.home
+#print axioms Chambers.Ascend.Dune.Zephyr.Cliff.home
+#check @Chambers.Ascend.Dune.Zephyr.Tidepool.mixed_falls
+#print axioms Chambers.Ascend.Dune.Zephyr.Tidepool.mixed_falls
+#check @Chambers.Ascend.Dune.Zephyr.Tidepool.Ridge.outrun
+#print axioms Chambers.Ascend.Dune.Zephyr.Tidepool.Ridge.outrun
+#check @Chambers.Ascend.Dune.Zephyr.Tidepool.Quiet.dips
+#print axioms Chambers.Ascend.Dune.Zephyr.Tidepool.Quiet.dips
+#check @Chambers.Ascend.Dune.Zephyr.Tidepool.summit
+#print axioms Chambers.Ascend.Dune.Zephyr.Tidepool.summit
+#check @Chambers.Ascend.Dune.Zephyr.Tidepool.weak_home
+#print axioms Chambers.Ascend.Dune.Zephyr.Tidepool.weak_home
+#check @Chambers.Ascend.Dune.Zephyr.Tidepool.overtake
+#print axioms Chambers.Ascend.Dune.Zephyr.Tidepool.overtake
+#check @Chambers.Ascend.Dune.Zephyr.Tidepool.obstacle
+#print axioms Chambers.Ascend.Dune.Zephyr.Tidepool.obstacle
+#check @Chambers.Ascend.Dune.Zephyr.Tidepool.crosses
+#print axioms Chambers.Ascend.Dune.Zephyr.Tidepool.crosses
+#check @Chambers.Ascend.Dune.Zephyr.Tidepool.single
+#print axioms Chambers.Ascend.Dune.Zephyr.Tidepool.single
