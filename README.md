@@ -14,9 +14,11 @@ The separate manuscript *The cycle discriminant of planar quadratic vector field
 argues for exactly **261 connected components** of a specified open subset of
 the twelve-dimensional coefficient space. The Lean development is **in progress**.
 The [fresh Lean replay](chambers/lean/checked.txt) verifies **B₂ ≥ 261**.
-The [unconditional identity](chambers/lean/ExactOneBound261.lean) is **B₂ = 125 + 4N**.
-Here N counts normalized one-nest chambers with three directions at infinity.
-The [remaining bound](chambers/lean/LastRows261.lean) is N ≤ 34.
+The [unconditional identity](chambers/lean/CrestThree261.lean) is **B₂ = 149 + 4(N₁ + N₂)**.
+Here Nᵢ counts normalized chambers with three directions at infinity and
+i periodic orbits in a single nest. Each Nᵢ is at least 14. The upper
+bounds [N₁ ≤ 14 and N₂ ≤ 14](chambers/lean/README.md#remaining-upper-bounds)
+remain open in Lean.
 The Palomar record below covers the earlier limit-cycle
 results only.
 

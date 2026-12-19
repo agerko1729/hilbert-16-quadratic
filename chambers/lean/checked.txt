@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 f145409d42a95c9d115ff330d6eba42f5160e478660185bf8d3decd77b7ace00
-2739 local modules, including the audit.
-Compiled 105 modules. Reused 2634 local modules.
+Local SHA-256 ea2b634189881b0f2d65eabebe6129bb32608e199062fd715773b23f9384da1b
+2858 local modules, including the audit.
+Compiled 120 modules. Reused 2738 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 47047 declarations including 34849 theorems from 2738 modules.
+Checked 48506 declarations including 35920 theorems from 2857 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -1502,3 +1502,118 @@ Chambers.Sct.Jump.Shoal.back_bound : (ConnectedComponents.mk '' Chambers.Sct.Jum
 @Chambers.Skies.Median.Double.linked : ∀ {w z : Chambers.Trine.Data},
   Chambers.Skies.Median.Double w → Chambers.Skies.Median.Double z → JoinedIn Chambers.U w.f z.f
 'Chambers.Skies.Median.Double.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Crest.roof : ∀ {p : FourCycles.Params},
+  Chambers.Ascend.Basin.Area p → 0 < p.C → ∃ u > p.A, p.R u = 0 ∧ 0 < FourCycles.Confinement.slope p u
+'Chambers.Crest.roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Crest.safe : ∀ {p : FourCycles.Params} {s m : Chambers.Plane} {J : ℝ},
+  Chambers.Ascend.Basin.Area p →
+    0 < p.C →
+      m ∈ p.field.good →
+        0 < m.2 →
+          0 < J →
+            p.field.trace m ≤ 0 →
+              (p.q < 0 → 0 ≤ Chambers.Trident.G p) → Chambers.Crest.Tip p s → Chambers.Crest.Transfer.safe p m s J
+'Chambers.Crest.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Crest.Bend.beyond : ∀ {p : FourCycles.Params} {s m : Chambers.Plane} {J : ℝ} {k : Chambers.Coeff}
+  (d : Chambers.Crest.Bend),
+  p.saddleRange →
+    m ∈ p.field.good →
+      0 < m.2 →
+        Chambers.Ascend.Basin.Vale.Core p m J →
+          m.2 < s.2 →
+            d.Test p m s k J →
+              ∀ᶠ (v : Chambers.Crest.Stage) in nhds (Chambers.Crest.start p m s k), Chambers.Crest.Bend.wins J v
+'Chambers.Crest.Bend.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Crest.Transfer.Formula.works : ∀ {p : FourCycles.Params} {s m : Chambers.Plane} {J : ℝ} {k : Chambers.Coeff}
+  {U : Chambers.Plane → ℝ} {b : ℝ → ℝ},
+  Chambers.Crest.Transfer.Formula p m s k U b →
+    p.saddleRange →
+      m ∈ p.field.good →
+        0 < m.2 →
+          0 < J → Chambers.Crest.Tip p s → m.2 < s.2 → Chambers.Crest.Transfer.safe p m s J → ∃ d, d.Test p m s k J
+'Chambers.Crest.Transfer.Formula.works' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Crest.Transfer.Raw.moves : ∀ {p : FourCycles.Params} {s m : Chambers.Plane} {J : ℝ} {d : Chambers.Ascend.Base}
+  {a : Chambers.Ascend.Basin.Patch → Chambers.Plane} (w : Chambers.Crest.Transfer.Raw p m s d),
+  Chambers.Ascend.Basin.Vale.Pin p m a →
+    Chambers.Ascend.Basin.Area p →
+      0 < p.C →
+        Chambers.Crest.Tip p s →
+          m ∈ p.field.good →
+            0 < m.2 →
+              Chambers.Ascend.Basin.Vale.Core p m J →
+                p.field.trace m ≤ 0 →
+                  (p.q < 0 → 0 ≤ Chambers.Trident.G p) →
+                    ∀ᶠ (v : Chambers.Crest.Transfer.Input) in nhds (Chambers.Crest.Transfer.first p d),
+                      Chambers.Crest.Transfer.advance a J v
+'Chambers.Crest.Transfer.Raw.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Crest.Below.twin : ∀ {p : FourCycles.Params} {m s : Chambers.Plane} {i : ℝ},
+  Chambers.Ascend.Basin.Area p →
+    p.q < 0 →
+      Chambers.Crest.Tip p s →
+        m ∈ p.field.good →
+          0 < m.2 → p.field.trace m ≤ 0 → 0 ≤ i → Nonempty (Chambers.Crest.Transfer.Pulse p m s fun y => y + i)
+'Chambers.Crest.Below.twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Crest.Transfer.wind_raw : ∀ {p : FourCycles.Params} {s : Chambers.Plane} {i : ℝ},
+  Chambers.Ascend.Basin.Mark p →
+    Chambers.Crest.Tip p s →
+      0 ≤ i →
+        0 < Chambers.Ascend.Shelf.grade p →
+          Nonempty (Chambers.Crest.Transfer.Raw p (Chambers.Ascend.vertex p) s (Chambers.Ascend.Basin.Vale.wind p i))
+'Chambers.Crest.Transfer.wind_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Basin.Vale.pressure_scalar : ∀ {p : FourCycles.Params} {i u : ℝ},
+  Chambers.Ascend.Basin.Mark p →
+    0 < p.q →
+      0 ≤ i →
+        p.A < u →
+          p.R u = 0 →
+            ∃ U b,
+              U (p.xNull u, u) = 0 ∧
+                b p.A = 0 ∧
+                  b u = 0 ∧
+                    deriv b u < 0 ∧
+                      (∀ (y : ℝ), 0 < y → y < u → y ≠ p.A → 0 < b y) ∧
+                        (∀ (y : ℝ), 0 < y → ContDiffAt ℝ 2 b y) ∧
+                          ∀ (z : Chambers.Plane),
+                            0 < z.2 →
+                              ContDiffAt ℝ 2 U z ∧
+                                (z.2 + i) * (p.field.eval z).2 + (fderiv ℝ U z) (p.field.eval z) -
+                                    p.field.trace z * U z =
+                                  b z.2
+'Chambers.Ascend.Basin.Vale.pressure_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.Basin.Vale.upper_peak : Chambers.Ascend.Basin.Vale.HighPeak
+'Chambers.Ascend.Basin.Vale.upper_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.Basin.Vale.upper_first : Chambers.Ascend.Basin.Vale.HighFirst
+'Chambers.Ascend.Basin.Vale.upper_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.Basin.Vale.upper_second : Chambers.Ascend.Basin.Vale.HighSecond
+'Chambers.Ascend.Basin.Vale.upper_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Ascend.Basin.Vale.three_connected : Chambers.Ascend.Reaches 3
+'Chambers.Ascend.Basin.Vale.three_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.three_nested : Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (3, 3) = 6
+'Chambers.three_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.exact_iff_pairs : Chambers.ExactCount ↔
+  Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (1, 1) ≤ 14 ∧
+    Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (2, 2) ≤ 14
+'Chambers.exact_iff_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.two_rows : Chambers.B2 =
+  149 +
+    4 *
+      (Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (1, 1) +
+        Chambers.Affine.bins (-1) Chambers.Affine.equalCounts (2, 2))
+'Chambers.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Sct.Inlet.doubles_count : Chambers.Last.tally 2 2 2 ≤ 4
+'Chambers.Sct.Inlet.doubles_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Last.seven_bounds : Chambers.Last.tally 1 2 0 ≤ 2 →
+  Chambers.Last.tally 1 3 1 ≤ 4 →
+    Chambers.Last.tally 1 2 2 ≤ 6 →
+      Chambers.Last.tally 1 1 3 ≤ 1 →
+        Chambers.Last.tally 2 2 0 ≤ 2 →
+          Chambers.Last.tally 2 3 1 ≤ 3 → Chambers.Last.tally 2 1 3 ≤ 3 → Chambers.ExactCount
+'Chambers.Last.seven_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Skies.Median.singles_bound : Chambers.Skies.Median.Bridges (Chambers.Skies.Median.Branch 1 1) →
+  Chambers.Skies.Median.Bridges (Chambers.Skies.Median.Branch 1 (-1)) →
+    Chambers.Skies.Median.Bridges (Chambers.Skies.Median.Branch (-1) 1) →
+      Chambers.Skies.Median.Bridges (Chambers.Skies.Median.Branch (-1) (-1)) → Chambers.Last.tally 1 3 1 ≤ 4
+'Chambers.Skies.Median.singles_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Skies.Median.doubles_bound : Chambers.Skies.Median.Bridges (Chambers.Skies.Median.Backing 2 1) →
+  Chambers.Skies.Median.Bridges (Chambers.Skies.Median.Backing 2 (-1)) → Chambers.Last.tally 2 3 1 ≤ 3
+'Chambers.Skies.Median.doubles_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

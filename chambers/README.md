@@ -23,28 +23,27 @@ separatrices can persist within a chamber.
 ## Formal proof status on 18 December 2026
 
 The upper bound of 261 is **open in Lean**. The [lower-bound theorem](lean/Sum261261.lean)
-has no hypotheses. The [unconditional reduction](lean/ExactOneBound261.lean)
-proves **B₂ = 125 + 4N**, where N counts normalized chambers with
-three directions at infinity and cycles around a single equilibrium.
+has no hypotheses. The [unconditional reduction](lean/CrestThree261.lean)
+proves **B₂ = 149 + 4(N₁ + N₂)**. Nᵢ counts normalized chambers
+with three directions at infinity and i cycles around a single equilibrium.
 
 | Family | Full chamber count in Lean |
 |---|---:|
 | [No cycles](lean/EmptyExact261.lean) | 39 |
 | [One occupied nest and one direction at infinity](lean/ExactOneBound261.lean) | 52 |
 | [Two occupied nests](lean/ExactTwoBounds261.lean) | 34 |
-| One occupied nest and three directions at infinity | 4N ≥ 136 |
+| [Three cycles in one nest and three directions](lean/CrestThree261.lean) | 24 |
+| One cycle and three directions | 4N₁ ≥ 56 |
+| Two cycles in one nest and three directions | 4N₂ ≥ 56 |
 
-The sole remaining family needs **N ≤ 34**. The [layer reduction](lean/LastRows261.lean)
-makes this equivalent to at most 14, 14 and 6 normalized chambers
-with one, two and three cycles respectively. Lean proves the matching
-lower bounds. [The gap theorem](lean/LastGap261.lean) shows that if the
+Lean proves equality is equivalent to **N₁ ≤ 14 and N₂ ≤ 14**.
+[Seven estimates organized by finite equilibria](lean/CrestRemaining261.lean)
+would suffice. [The gap theorem](lean/LastGap261.lean) shows that if the
 total exceeds 261, it is at least 265.
 
-The [middle return theorem](lean/TridentTight261.lean) handles both signs
-of the chart parameter in a limiting triple nest. A [saddle slope estimate](lean/CrestTube261.lean) and a
-[conditional outer return test](lean/LagBarrier261.lean) address the
-outer orbit. Verification of the test hypotheses and the remaining
-chamber coverage are still in progress.
+The [triple-nest covering proof](lean/CrestThree261.lean) now includes
+the outer orbit. It uses a [deformed boundary](lean/CrestMotion261.lean)
+to force the required displacement even when the old orbits approach a saddle.
 
 [Problem261.lean](lean/Problem261.lean) defines the coefficient space,
 events and target. `Chambers.ExactCount` names the proposition awaiting proof.

@@ -5,10 +5,12 @@
 This source package establishes **at least 261 connected components**. It leaves
 the equality open in Lean. The conclusion of `Chambers.lower261` is
 `261 ≤ Chambers.B2`, with no hypotheses. The type of `Chambers.ExactCount`
-is `Prop`. Its definition records the desired equality. The declaration
-`Chambers.exact_iff_one` reduces that equality to a single remaining
-upper bound for the family with three directions at infinity and one
-occupied nest.
+is `Prop`. Its definition records the desired equality. In `CrestThree261.lean`, `Chambers.two_rows` proves
+**B₂ = 149 + 4(N₁ + N₂)**. Each Nᵢ counts normalized chambers
+with three directions at infinity and exactly i periodic orbits, all
+in one nest. Lean proves N₁ ≥ 14 and N₂ ≥ 14. The theorem
+`Chambers.exact_iff_pairs` shows that just the two matching upper
+bounds are necessary and sufficient for the requested equality.
 
 ## What is counted
 
@@ -65,8 +67,9 @@ N ≥ 34. Equality B₂ = 261 is equivalent to N ≤ 34.
 In `LastRows261.lean`, `Chambers.exact_iff_last_rows` makes this
 upper bound equivalent to bounds of 14, 14 and 6 on the normalized
 layers with one, two and three cycles respectively. Matching lower
-bounds for each layer are proved. The three upper bounds in this
-single family remain open. `Chambers.gap261` in `LastGap261.lean` proves that if the count exceeds
+bounds for each layer are proved. The three-cycle layer has exactly **6**
+normalized chambers by `Chambers.three_nested`. With weight four
+this settles another 24 full chambers. `Chambers.gap261` in `LastGap261.lean` proves that if the count exceeds
 261, it is at least 265.
 
 ## Further coverage of the occupied families
@@ -133,7 +136,8 @@ single family remain open. `Chambers.gap261` in `LastGap261.lean` proves that if
 * `AscendBasinLand261.lean` proves `Ascend.Basin.indefinite_weak`.
   In the chart where the parameters `q` and `C` are positive, a
   chamber with three cycles around the mark and the other nest empty
-  reaches the trace-zero surface. Other charts remain open.
+  reaches the trace-zero surface. The combined argument in
+  `CrestThree261.lean` covers the other charts.
 * `DuplexStamp261.lean` counts 18 full components attached to the
   simultaneous simple Hopf families. This count uses an access condition.
 
@@ -148,21 +152,36 @@ the chart parameter q. For negative q, `TridentClock261.lean` bounds
 the period of a nonrepelling cycle away from the equilibrium.
 `TridentBranch261.lean` and `TridentSafe261.lean` exclude a closed
 chain at the boundary where the oblique transverse constant vanishes.
-The middle-radius theorem leaves open what happens to the outer orbit.
 
-Two supplementary estimates concern the outer return. `Crest.tube`
-in `CrestTube261.lean` bounds the slopes of the chords from an upper
-equilibrium to every point of a lower cycle, uniformly as the parameters
-move. `Lag.barrier` in `LagBarrier261.lean` gives a sufficient condition
-for a positive return displacement farther out. It uses a deformation
-of an earlier orbit as a boundary and follows the new flow backward.
-Its boundary-crossing hypotheses still need to be established for the
-motions used in the chamber count.
+For the outer orbit, `Crest.tube` bounds the slopes of chords from an
+upper equilibrium to a lower cycle. `Lag.barrier` uses a deformed
+orbit as a boundary and follows the new flow backward. `CrestResolve261.lean`
+constructs a deformation from a scalar function by a formula that
+also works at a simple saddle. `CrestMotion261.lean` gives the crossing
+test for a converging family. The three applications in `CrestThree261.lean`
+complete the proof of `Chambers.Ascend.Basin.Vale.three_connected`,
+which supplies coverage for the triple nests.
 
-The report also gives the statements of the partial upper bounds and
-connection tests in `SkiesMiddlePaired261.lean`, `ShoalRow261.lean`
-and `InletFloor261.lean`. The connection results in `SkiesMiddleDouble261.lean`
-and `InletBay261.lean` extend two of these tests. These apply to subsets of the remaining family.
+## Remaining upper bounds
+
+`Last.tally i a b` counts normalized components met by fields with
+i cycles in one nest, a nonsaddle finite equilibria and b finite saddles.
+`CrestRemaining261.lean` proves that the seven starred estimates in
+the table are sufficient for B₂ = 261. Each star marks an **open**
+upper bound in this snapshot.
+
+| Nonsaddles | Saddles | One cycle | Two cycles |
+|---:|---:|---:|---:|
+| 1 | 1 | 1 | 2 |
+| 2 | 0 | ≤ 2 * | ≤ 2 * |
+| 3 | 1 | ≤ 4 * | ≤ 3 * |
+| 2 | 2 | ≤ 6 * | ≤ 4 |
+| 1 | 3 | ≤ 1 * | ≤ 3 * |
+
+`InletEnd261.lean` proves the unstarred bound for two nonsaddles,
+two saddles and two cycles. The stars are hypotheses of
+`Last.seven_bounds`. The theorems `lower261`, `three_nested`
+and `two_rows` have no hypotheses.
 
 ## Guide to the proof
 
@@ -211,14 +230,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 47,047 local declarations, including 34,849 theorems.
-The 2,739 source modules include the audit. The last build compiled 105
-modules and reused 2,634 artifacts whose source, dependency and object
+The audit checked 48,506 local declarations, including 35,920 theorems.
+The 2,858 source modules include the audit. The last build compiled 120
+modules and reused 2,738 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-f145409d42a95c9d115ff330d6eba42f5160e478660185bf8d3decd77b7ace00
+ea2b634189881b0f2d65eabebe6129bb32608e199062fd715773b23f9384da1b
 ```

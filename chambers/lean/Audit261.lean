@@ -133,6 +133,9 @@ import InletBay261
 import AscendValeSafe261
 import AscendValeChallenge261
 import CrestGap261
+import CrestRemaining261
+import SkiesLineChange261
+import SkiesLandings261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -793,3 +796,41 @@ set_option pp.fullNames true
 #print axioms Chambers.Sct.Inlet.Sheet.Bay.join
 #check @Chambers.Skies.Median.Double.linked
 #print axioms Chambers.Skies.Median.Double.linked
+#check @Chambers.Crest.roof
+#print axioms Chambers.Crest.roof
+#check @Chambers.Crest.safe
+#print axioms Chambers.Crest.safe
+#check @Chambers.Crest.Bend.beyond
+#print axioms Chambers.Crest.Bend.beyond
+#check @Chambers.Crest.Transfer.Formula.works
+#print axioms Chambers.Crest.Transfer.Formula.works
+#check @Chambers.Crest.Transfer.Raw.moves
+#print axioms Chambers.Crest.Transfer.Raw.moves
+#check @Chambers.Crest.Below.twin
+#print axioms Chambers.Crest.Below.twin
+#check @Chambers.Crest.Transfer.wind_raw
+#print axioms Chambers.Crest.Transfer.wind_raw
+#check @Chambers.Ascend.Basin.Vale.pressure_scalar
+#print axioms Chambers.Ascend.Basin.Vale.pressure_scalar
+#check @Chambers.Ascend.Basin.Vale.upper_peak
+#print axioms Chambers.Ascend.Basin.Vale.upper_peak
+#check @Chambers.Ascend.Basin.Vale.upper_first
+#print axioms Chambers.Ascend.Basin.Vale.upper_first
+#check @Chambers.Ascend.Basin.Vale.upper_second
+#print axioms Chambers.Ascend.Basin.Vale.upper_second
+#check @Chambers.Ascend.Basin.Vale.three_connected
+#print axioms Chambers.Ascend.Basin.Vale.three_connected
+#check @Chambers.three_nested
+#print axioms Chambers.three_nested
+#check @Chambers.exact_iff_pairs
+#print axioms Chambers.exact_iff_pairs
+#check @Chambers.two_rows
+#print axioms Chambers.two_rows
+#check @Chambers.Sct.Inlet.doubles_count
+#print axioms Chambers.Sct.Inlet.doubles_count
+#check @Chambers.Last.seven_bounds
+#print axioms Chambers.Last.seven_bounds
+#check @Chambers.Skies.Median.singles_bound
+#print axioms Chambers.Skies.Median.singles_bound
+#check @Chambers.Skies.Median.doubles_bound
+#print axioms Chambers.Skies.Median.doubles_bound
