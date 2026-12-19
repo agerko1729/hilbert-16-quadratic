@@ -147,6 +147,11 @@ import JettyDoubleAccess261
 import AscendDuneHarbor261
 import LagoonSame261
 import SkiesCoastShear261
+import SkiesCoastArrival261
+import LagunaEmber261
+import LagunaRally261
+import AscendDuneGullyEnd261
+import DeltaBay261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -899,3 +904,39 @@ set_option pp.fullNames true
 #print axioms ChamberNegativeAction.path
 #check @ChamberNegativeAction.connection
 #print axioms ChamberNegativeAction.connection
+#check @Chambers.Skies.Median.Coast.sink_arrival
+#print axioms Chambers.Skies.Median.Coast.sink_arrival
+#check @Chambers.Skies.Median.Coast.source_arrival
+#print axioms Chambers.Skies.Median.Coast.source_arrival
+#check @Chambers.Unfold.Weak.countable
+#print axioms Chambers.Unfold.Weak.countable
+#check @Chambers.Sct.Inlet.Sheet.Valid.split_flue
+#print axioms Chambers.Sct.Inlet.Sheet.Valid.split_flue
+#check @Chambers.Sct.Inlet.Sheet.Flue.join
+#print axioms Chambers.Sct.Inlet.Sheet.Flue.join
+#check @Chambers.Ascend.Dune.Stream.bridge
+#print axioms Chambers.Ascend.Dune.Stream.bridge
+#check @Chambers.Jetty.tilted
+#print axioms Chambers.Jetty.tilted
+#check @Chambers.Jetty.Dock.inward
+#print axioms Chambers.Jetty.Dock.inward
+#check @Chambers.Jetty.Dock.unique
+#print axioms Chambers.Jetty.Dock.unique
+#check @Chambers.Jetty.Dock.rise
+#print axioms Chambers.Jetty.Dock.rise
+#check @Chambers.Jetty.Dock.unlimited
+#print axioms Chambers.Jetty.Dock.unlimited
+#check @Chambers.Jetty.Triangle.Basis.upstream
+#print axioms Chambers.Jetty.Triangle.Basis.upstream
+#check @Chambers.Jetty.Triangle.Ring.nonpos
+#print axioms Chambers.Jetty.Triangle.Ring.nonpos
+#check @Chambers.Jetty.Triangle.Basis.cape
+#print axioms Chambers.Jetty.Triangle.Basis.cape
+#check @Chambers.Jetty.Triangle.Basis.silent
+#print axioms Chambers.Jetty.Triangle.Basis.silent
+#check @Chambers.Jetty.Triangle.loop
+#print axioms Chambers.Jetty.Triangle.loop
+#check @Chambers.Jetty.Triangle.wide
+#print axioms Chambers.Jetty.Triangle.wide
+#check @Chambers.Jetty.negative_sink_pair
+#print axioms Chambers.Jetty.negative_sink_pair

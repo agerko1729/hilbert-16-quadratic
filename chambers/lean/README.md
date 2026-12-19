@@ -186,17 +186,43 @@ physical return and the two saddle branches. It obtains two
 variations decreasing A, with opposite signs for the derivative of
 the saddle separation. `JettyCrossing261.lean` rules out a minimum
 on either side of the separation. `JettyCollapse261.lean` and
-`JettyWeak261.lean` identify the surviving alternative. These
-results leave open whether all the starting chambers meet one
-connected family of order-two unfoldings.
+`JettyWeak261.lean` identify the surviving alternative. The next
+step removes the possible obstruction from a circuit at the limit.
+
+[DeltaBay261.lean](DeltaBay261.lean) proves
+`Chambers.Jetty.negative_sink_pair`. Any two fields in this
+opposite-root family with the stated sink and two-cycle conditions
+are joined in U. This proves the required connectivity for that
+part of the three-saddle case.
+
+1. `JettyLabel261.lean` records which chamber approaches a given
+   weak focus with both return radii small. `JettyLocal261.lean`
+   proves local uniqueness away from circuits.
+2. `JettyTilt261.lean` identifies the manuscript’s splitting
+   integral with the derivative of the actual saddle separation.
+   `JettyReach261.lean` continues the chamber to arbitrarily large A
+   at fixed q, with C bounded below by its starting value.
+3. `DeltaLoop261.lean` constructs the two rescaled saddle branches
+   from a circuit at such a limit. For a positive limit of 1/√C,
+   `DeltaUpstream261.lean` rules out the rising branch.
+   `DeltaMoment261.lean` and `DeltaCape261.lean` rule out simultaneous
+   limits 1/√C → 0 and 1/A → 0 by bounding the difference of the
+   squared branch speeds. This proof avoids the manuscript’s
+   estimates of saddle passage times at that corner.
+4. `DeltaTube261.lean` makes the exclusion uniform by compactness.
+   At a common sufficiently large A, the same chamber is reached
+   throughout a connected region of the remaining parameters.
 
 There are also new results for other equilibrium configurations.
 `LagoonSame261.lean` covers the single-cycle sink cases on the
 same side of the cut in the four-equilibrium chart of degree zero.
-`AscendDuneHarbor261.lean` proves `Sail.ordered` for one of the
-two-equilibrium families of degree two. `SkiesCoastShear261.lean`
-excludes saddle circuits along certain shears toward zero trace.
-The [report](checked.txt) gives the full hypotheses for each result.
+`LagunaEmber261.lean` and `LagunaRally261.lean` join the indicated
+single-cycle source fields with equilibria on opposite sides.
+`AscendDuneHarbor261.lean` and `AscendDuneGullyEnd261.lean` connect
+two of the source cases with two finite equilibria and leading
+degree two. `SkiesCoastArrival261.lean` takes the indicated sources
+and sinks to zero trace in the four-equilibrium case of degree two.
+The [report](checked.txt) gives the precise hypotheses.
 
 ## Remaining upper bounds
 
@@ -266,14 +292,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 54,060 local declarations, including 39,536 theorems.
-The 3,185 source modules include the audit. The last build compiled 136
-modules and reused 3,049 artifacts whose source, dependency and object
+The audit checked 56,572 local declarations, including 41,025 theorems.
+The 3,342 source modules include the audit. The last build compiled 158
+modules and reused 3,184 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-b22162d50d2b627fbd1b9a2da4a686b1d8640e3beec0cf4a4062b59a40a7e2a9
+56750713bd108a7af348741240f984f86fe8b31dc94b15feefea7844136064af
 ```

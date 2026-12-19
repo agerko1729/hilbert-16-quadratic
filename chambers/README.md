@@ -49,7 +49,11 @@ For a sink with two cycles and three finite saddles in the opposite-root
 family, the [new access theorem](lean/JettyDoubleAccess261.lean)
 takes both cycles to an attracting weak focus of order two.
 It uses [the saddle and neutral return comparisons](lean/JettyChoice261.lean)
-in the manuscript. Connectivity of the entire family is still open.
+in the manuscript. The [connectivity theorem](lean/DeltaBay261.lean)
+joins any two such fields by a path in U. It uses a
+[uniform estimate on saddle loops](lean/DeltaTube261.lean)
+that also covers the simultaneous limit A, C → ∞. The other
+three-saddle families still require coverage.
 
 [Problem261.lean](lean/Problem261.lean) defines the coefficient space,
 events and target. `Chambers.ExactCount` names the proposition awaiting proof.
