@@ -224,6 +224,34 @@ degree two. `SkiesCoastArrival261.lean` takes the indicated sources
 and sinks to zero trace in the four-equilibrium case of degree two.
 The [report](checked.txt) gives the precise hypotheses.
 
+## Pairs of small cycles with three finite saddles
+
+[RockModes261.lean](RockModes261.lean) proves the trichotomy for
+pairs in the chart with two positive damping roots. A strong sink
+must satisfy the strict bounds in `Rock.Upper`.
+[RockSimple261.lean](RockSimple261.lean) proves that two separated
+strict changes of sign of the return displacement suffice for two
+simple cycles and membership in U throughout the indicated charts.
+
+[ReefForm261.lean](ReefForm261.lean) fixes the marked equilibrium
+at (−1, 1) and the second component of the field at xy + 1.
+[ReefDomain261.lean](ReefDomain261.lean) gives three convex regions
+on the locus where the trace and first focal coefficient vanish.
+The sign of the second coefficient is strict on each one.
+[ReefConnect261.lean](ReefConnect261.lean) joins the chambers that
+approach the region from the side with two small cycles.
+[ReefBridge261.lean](ReefBridge261.lean) joins two of those regions
+after the specified reflection and time reversal. It transports
+periodic orbits by a change of coordinates at a tie between
+angular directions. [ReefRecruit261.lean](ReefRecruit261.lean)
+transfers the local result to either of the original families.
+
+[ReefCover261.lean](ReefCover261.lean) gives the precise outstanding
+coverage tests `AccessO` and `AccessP`. If they hold, the two local
+classes together with the opposite-root sink class give at most three
+normalized components. Coverage of the full families by these classes
+remains open in this snapshot.
+
 ## Remaining upper bounds
 
 `Last.tally i a b` counts normalized components met by fields with
@@ -292,14 +320,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 56,572 local declarations, including 41,025 theorems.
-The 3,342 source modules include the audit. The last build compiled 158
-modules and reused 3,184 artifacts whose source, dependency and object
+The audit checked 60,398 local declarations, including 43,428 theorems.
+The 3,573 source modules include the audit. The last build compiled 232
+modules and reused 3,341 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-56750713bd108a7af348741240f984f86fe8b31dc94b15feefea7844136064af
+f6dda95b262a812cd18fce5cca1752d7d4282b6c09ecd44bdc5d9fe6eabacfb6
 ```

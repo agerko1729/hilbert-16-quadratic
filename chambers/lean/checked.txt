@@ -1,12 +1,12 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Upstream revision 6d37592575d94f88fe62dfdfc4c5bff25506a7fd
 Upstream SHA-256 e09d5459f6bf2f1d3ddbdad6958c6bb95a84da69fa932c69b283b69b8e3f6f12
-Local SHA-256 56750713bd108a7af348741240f984f86fe8b31dc94b15feefea7844136064af
-3342 local modules, including the audit.
-Compiled 158 modules. Reused 3184 local modules.
+Local SHA-256 f6dda95b262a812cd18fce5cca1752d7d4282b6c09ecd44bdc5d9fe6eabacfb6
+3573 local modules, including the audit.
+Compiled 232 modules. Reused 3341 local modules.
 leanchecker --fresh Audit261 passed.
 
-Checked 56572 declarations including 41025 theorems from 3341 modules.
+Checked 60398 declarations including 43428 theorems from 3572 modules.
 @[reducible] def Chambers.Coeff : Type :=
 Fin 12 → ℝ
 @[reducible] def Chambers.Plane : Type :=
@@ -1939,3 +1939,103 @@ Chambers.Ascend.Dune.Sail.ordered : Chambers.Ascend.Dune.Ordered 1 Bool.true Boo
           p.field.trace x < 0 →
             v.field.trace y < 0 → JoinedIn Chambers.U (Chambers.Bautin.model p) (Chambers.Bautin.model v)
 'Chambers.Jetty.negative_sink_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Rock.double_pair : ∀ {m : Chambers.Plane} {x l u r : ℝ} {p : FourCycles.DoubleParams},
+  p.SmallRegion →
+    0 < m.2 →
+      p.field.trace m ≠ 0 →
+        m ∈ p.field.good →
+          Chambers.Rock.Switch p.field m l u →
+            Chambers.Rock.Switch p.field m r x → u ≤ r → Chambers.Corners.Loaded 2 (Chambers.Rock.model p) m
+'Chambers.Rock.double_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Rock.source_pair : ∀ {m : Chambers.Plane} {x l u r : ℝ} {p : FourCycles.Params},
+  Chambers.Ascend.LeastSide p →
+    0 < m.2 →
+      0 < p.field.trace m →
+        m ∈ p.field.good →
+          Chambers.Rock.Switch p.field m l u →
+            Chambers.Rock.Switch p.field m r x → u ≤ r → Chambers.Corners.Loaded 2 (Chambers.Bautin.model p) m
+'Chambers.Rock.source_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Rock.Reef.Domain.convex : ∀ (i : Chambers.Rock.Reef.Kind), Convex ℝ (Chambers.Rock.Reef.Domain i)
+'Chambers.Rock.Reef.Domain.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Rock.Reef.Lens.Meets.join : ∀ {i : Chambers.Rock.Reef.Kind} {f g : Chambers.Coeff},
+  Chambers.Rock.Reef.Lens.Meets f i → Chambers.Rock.Reef.Lens.Meets g i → JoinedIn Chambers.U f g
+'Chambers.Rock.Reef.Lens.Meets.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Rock.Reef.Tie.connect : ∀ {f g : Chambers.Coeff},
+  Chambers.Rock.Reef.Lens.Meets f Chambers.Rock.Reef.Kind.left →
+    Chambers.Rock.Reef.Lens.Meets g Chambers.Rock.Reef.Kind.right → JoinedIn Chambers.U (Chambers.reflect f) (-g)
+'Chambers.Rock.Reef.Tie.connect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Rock.Reef.remaining : Chambers.Rock.Reef.AccessO → Chambers.Rock.Reef.AccessP → Chambers.Last.tally 2 1 3 ≤ 3
+'Chambers.Rock.Reef.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Rock.Reef.Zoom.Fit.meets : ∀ {p : Chambers.Offset.Raw} {m : Chambers.Plane},
+  Chambers.Rock.Reef.Zoom.Fit p m →
+    -(1 / 2) < p.q →
+      p.q < 0 →
+        0 < (Chambers.Tests.chart p).score →
+          0 < Chambers.det p.make m →
+            Chambers.tr p.make m = 0 →
+              Chambers.Hopf.first p.make m = 0 →
+                (0 < p.B → 0 < Chambers.Hopf.second p.make m) →
+                  ∃ i,
+                    0 < Chambers.Hopf.second p.make m * i.s ∧
+                      ∃ ε > 0,
+                        ∀ᶠ (u : Chambers.Coeff × Chambers.Plane) in nhds (p.make, m),
+                          ∀ (b : Chambers.Offset.Raw),
+                            b.make = u.1 →
+                              Chambers.Rock.Reef.Zoom.Fit b u.2 →
+                                0 < Chambers.tr u.1 u.2 * i.s →
+                                  u.1 ∈ Chambers.U →
+                                    Chambers.Rock.Reef.Lens.Little u.1 m ε → Chambers.Rock.Reef.Lens.Meets u.1 i
+'Chambers.Rock.Reef.Zoom.Fit.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Inlet.Sheet.Bow.viaNode : ∀ {f : Chambers.Coeff} {a : Chambers.Sct.Inlet.Sheet},
+  a.Side →
+    Chambers.Sct.Inlet.Sheet.Bow.stableNode a →
+      0 ≤ Chambers.Sct.Inlet.Sheet.Bow.A a + a.v → a.bears f → Chambers.Sct.Inlet.Sheet.Bow.reached f
+'Chambers.Sct.Inlet.Sheet.Bow.viaNode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Sct.Inlet.Sheet.Bowing.weak : ∀ {f : Chambers.Coeff} {a : Chambers.Sct.Inlet.Sheet},
+  a.Side →
+    0 < Chambers.tr (a.F 0) (Chambers.Sct.Inlet.Sheet.Bowing.loc a) →
+      0 ≤ Chambers.Sct.Inlet.Sheet.Bow.A a + a.v →
+        Chambers.Twin.Pair.Absent (a.F 0) (Chambers.Sct.Inlet.Sheet.Bowing.loc a) →
+          a.bears f → Chambers.Sct.Inlet.Sheet.Bow.reached f
+'Chambers.Sct.Inlet.Sheet.Bowing.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chambers.Sct.Inlet.Basin.squeeze : Chambers.Sct.Inlet.Basin.solved Chambers.Sct.Inlet.Sheet.Bowing.gloom →
+  Chambers.Sct.Inlet.Basin.solved Chambers.Sct.Inlet.Basin.snag → Chambers.Last.tally 1 2 2 ≤ 6
+'Chambers.Sct.Inlet.Basin.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Course.reaches : ∀ {p : FourCycles.Params},
+  Chambers.Ascend.Dune.Rig 1 Bool.false p → p.θ < 0 → Chambers.Ascend.Dune.Course.Contact (Chambers.Bautin.model p)
+'Chambers.Ascend.Dune.Course.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Ascend.Dune.Arch.up : ∀ {f : Chambers.Coeff} {p : FourCycles.Params},
+  Chambers.Ascend.Dune.Arch.Near f p →
+    Chambers.Ascend.Dune.Arch.Peak p →
+      Chambers.Ascend.score p ≤ 0 → ∃ c, Chambers.Ascend.Dune.Arch.Near f c ∧ Chambers.Ascend.Dune.Arch.Station c
+'Chambers.Ascend.Dune.Arch.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.Median.Coast.Gust.source_heated : ∀ {w : Chambers.Trine.Data},
+  Chambers.Skies.Median.Backing 2 1 w → 0 ≤ w.m → Chambers.Skies.Median.Coast.Gust.Basis 1 w.f
+'Chambers.Skies.Median.Coast.Gust.source_heated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.Median.Coast.Wave.Tide.sink_ext : ∀ {w : Chambers.Trine.Data},
+  Chambers.Skies.Median.Backing 2 (-1) w →
+    Chambers.Skies.Median.Coast.Gust.Basis (-1) w.f ∨
+      ∃ z, Chambers.Skies.Median.Coast.Wave.Tide.Extra z ∧ Chambers.Skies.Median.Coast.Holds (-1) z w.f
+'Chambers.Skies.Median.Coast.Wave.Tide.sink_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.Median.Coast.Wave.clear_linked : ∀ {w : Chambers.Trine.Data},
+  w.Roots →
+    Chambers.Skies.Median.test w ≤ 0 →
+      Chambers.Skies.Median.ell w < 0 → Chambers.Hopf.Clean w.f w.q → Chambers.Skies.Median.Jet.Linked w
+'Chambers.Skies.Median.Coast.Wave.clear_linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.Median.Coast.Wave.Echo.connected : ∀ {w z : Chambers.Trine.Data},
+  w.Roots →
+    z.Roots →
+      Chambers.Skies.Median.test w ≤ 0 →
+        Chambers.Skies.Median.test z ≤ 0 →
+          0 < Chambers.Skies.Median.ell w →
+            0 < Chambers.Skies.Median.ell z →
+              Chambers.Hopf.Clean w.f w.q → Chambers.Hopf.Clean z.f z.q → Chambers.Skies.Median.Lane (-1) w z
+'Chambers.Skies.Median.Coast.Wave.Echo.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.Median.Coast.sink_docked : ∀ {w : Chambers.Trine.Data},
+  Chambers.Skies.Median.Backing 1 (-1) w →
+    Chambers.Skies.Median.Coast.West w ∨ Chambers.Skies.Median.Coast.Found (Chambers.Skies.Median.Coast.Port (-1)) w
+'Chambers.Skies.Median.Coast.sink_docked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Chambers.Skies.Median.Coast.source_docked : ∀ {w : Chambers.Trine.Data},
+  Chambers.Skies.Median.Backing 1 1 w →
+    Chambers.Skies.Median.Coast.Plain w → 0 ≤ Chambers.Skies.Median.Coast.eve w → Chambers.Skies.Median.Coast.East w
+'Chambers.Skies.Median.Coast.source_docked' depends on axioms: [propext, Classical.choice, Quot.sound]

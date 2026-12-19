@@ -52,8 +52,11 @@ It uses [the saddle and neutral return comparisons](lean/JettyChoice261.lean)
 in the manuscript. The [connectivity theorem](lean/DeltaBay261.lean)
 joins any two such fields by a path in U. It uses a
 [uniform estimate on saddle loops](lean/DeltaTube261.lean)
-that also covers the simultaneous limit A, C → ∞. The other
-three-saddle families still require coverage.
+that also covers the simultaneous limit A, C → ∞. For the other families,
+Lean joins the small-cycle chambers along [three convex regions](lean/ReefDomain261.lean)
+and [across a shared boundary](lean/ReefBridge261.lean).
+[The remaining implication](lean/ReefCover261.lean) displays the
+two global coverage hypotheses needed by this approach.
 
 [Problem261.lean](lean/Problem261.lean) defines the coefficient space,
 events and target. `Chambers.ExactCount` names the proposition awaiting proof.

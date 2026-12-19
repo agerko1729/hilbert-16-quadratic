@@ -152,6 +152,14 @@ import LagunaEmber261
 import LagunaRally261
 import AscendDuneGullyEnd261
 import DeltaBay261
+import ReefRecruit261
+import CorkCounts261
+import CorkBelow261
+import CorkWeak261
+import AscendDuneCourseEnds261
+import AscendDuneArchPort261
+import SkiesGustExtra261
+import SkiesEchoPort261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -940,3 +948,39 @@ set_option pp.fullNames true
 #print axioms Chambers.Jetty.Triangle.wide
 #check @Chambers.Jetty.negative_sink_pair
 #print axioms Chambers.Jetty.negative_sink_pair
+#check @Chambers.Rock.double_pair
+#print axioms Chambers.Rock.double_pair
+#check @Chambers.Rock.source_pair
+#print axioms Chambers.Rock.source_pair
+#check @Chambers.Rock.Reef.Domain.convex
+#print axioms Chambers.Rock.Reef.Domain.convex
+#check @Chambers.Rock.Reef.Lens.Meets.join
+#print axioms Chambers.Rock.Reef.Lens.Meets.join
+#check @Chambers.Rock.Reef.Tie.connect
+#print axioms Chambers.Rock.Reef.Tie.connect
+#check @Chambers.Rock.Reef.remaining
+#print axioms Chambers.Rock.Reef.remaining
+#check @Chambers.Rock.Reef.Zoom.Fit.meets
+#print axioms Chambers.Rock.Reef.Zoom.Fit.meets
+#check @Chambers.Sct.Inlet.Sheet.Bow.viaNode
+#print axioms Chambers.Sct.Inlet.Sheet.Bow.viaNode
+#check @Chambers.Sct.Inlet.Sheet.Bowing.weak
+#print axioms Chambers.Sct.Inlet.Sheet.Bowing.weak
+#check @Chambers.Sct.Inlet.Basin.squeeze
+#print axioms Chambers.Sct.Inlet.Basin.squeeze
+#check @Chambers.Ascend.Dune.Course.reaches
+#print axioms Chambers.Ascend.Dune.Course.reaches
+#check @Chambers.Ascend.Dune.Arch.up
+#print axioms Chambers.Ascend.Dune.Arch.up
+#check @Chambers.Skies.Median.Coast.Gust.source_heated
+#print axioms Chambers.Skies.Median.Coast.Gust.source_heated
+#check @Chambers.Skies.Median.Coast.Wave.Tide.sink_ext
+#print axioms Chambers.Skies.Median.Coast.Wave.Tide.sink_ext
+#check @Chambers.Skies.Median.Coast.Wave.clear_linked
+#print axioms Chambers.Skies.Median.Coast.Wave.clear_linked
+#check @Chambers.Skies.Median.Coast.Wave.Echo.connected
+#print axioms Chambers.Skies.Median.Coast.Wave.Echo.connected
+#check @Chambers.Skies.Median.Coast.sink_docked
+#print axioms Chambers.Skies.Median.Coast.sink_docked
+#check @Chambers.Skies.Median.Coast.source_docked
+#print axioms Chambers.Skies.Median.Coast.source_docked
