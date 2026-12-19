@@ -119,6 +119,20 @@ import LastRows261
 import SkiesMiddleFinite261
 import CoveEnd261
 import ShoalAccess261
+import LastGap261
+import TridentTight261
+import SkiesMiddlePaired261
+import SkiesMiddleBasin261
+import ShoalRow261
+import InletFloor261
+import InletDemand261
+import AscendValeBroad261
+import AscendValeGlobal261
+import SkiesMiddleDouble261
+import InletBay261
+import AscendValeSafe261
+import AscendValeChallenge261
+import CrestGap261
 import Lean
 open Lean Elab Command
 run_cmd do
@@ -727,3 +741,55 @@ set_option pp.fullNames true
 #print axioms Chambers.exact_iff_last_rows
 #check @Chambers.Sct.Jump.Shoal.Cove.pairs_join
 #print axioms Chambers.Sct.Jump.Shoal.Cove.pairs_join
+#check @Chambers.gap261
+#print axioms Chambers.gap261
+#check @Chambers.Last.types
+#print axioms Chambers.Last.types
+#check @Chambers.Last.single
+#print axioms Chambers.Last.single
+#check @Chambers.Last.double
+#print axioms Chambers.Last.double
+#check @Chambers.Trident.other_pos
+#print axioms Chambers.Trident.other_pos
+#check @Chambers.Trident.deadline
+#print axioms Chambers.Trident.deadline
+#check @Chambers.Trident.Sound.edgeCase
+#print axioms Chambers.Trident.Sound.edgeCase
+#check @Chambers.Ascend.Basin.Vale.negative_tight
+#print axioms Chambers.Ascend.Basin.Vale.negative_tight
+#check @Chambers.Ascend.Basin.Vale.index_tight
+#print axioms Chambers.Ascend.Basin.Vale.index_tight
+#check @Chambers.Ascend.Basin.Vale.all_supported
+#print axioms Chambers.Ascend.Basin.Vale.all_supported
+#check @Chambers.Ascend.Basin.Vale.lands
+#print axioms Chambers.Ascend.Basin.Vale.lands
+#check @Chambers.Sct.Jump.Shoal.back_bound
+#print axioms Chambers.Sct.Jump.Shoal.back_bound
+#check @Chambers.Sct.Inlet.Sheet.Carries.split_join
+#print axioms Chambers.Sct.Inlet.Sheet.Carries.split_join
+#check @Chambers.Skies.Median.Double.counted
+#print axioms Chambers.Skies.Median.Double.counted
+#check @TridentBranch.excludes
+#print axioms TridentBranch.excludes
+#check @Chambers.Lag.barrier
+#print axioms Chambers.Lag.barrier
+#check @Chambers.Crest.cone
+#print axioms Chambers.Crest.cone
+#check @Chambers.Crest.tube
+#print axioms Chambers.Crest.tube
+#check @Chambers.Crest.Turns.radial
+#print axioms Chambers.Crest.Turns.radial
+#check @Chambers.Crest.away
+#print axioms Chambers.Crest.away
+#check @Chambers.Crest.gap
+#print axioms Chambers.Crest.gap
+#check @Chambers.Ascend.Basin.Vale.Selected.challenge
+#print axioms Chambers.Ascend.Basin.Vale.Selected.challenge
+#check @Chambers.Ascend.Basin.Vale.Gate.quintic
+#print axioms Chambers.Ascend.Basin.Vale.Gate.quintic
+#check @Chambers.Ascend.Basin.Vale.Gate.escape
+#print axioms Chambers.Ascend.Basin.Vale.Gate.escape
+#check @Chambers.Sct.Inlet.Sheet.Bay.join
+#print axioms Chambers.Sct.Inlet.Sheet.Bay.join
+#check @Chambers.Skies.Median.Double.linked
+#print axioms Chambers.Skies.Median.Double.linked

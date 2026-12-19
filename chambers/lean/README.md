@@ -66,7 +66,8 @@ In `LastRows261.lean`, `Chambers.exact_iff_last_rows` makes this
 upper bound equivalent to bounds of 14, 14 and 6 on the normalized
 layers with one, two and three cycles respectively. Matching lower
 bounds for each layer are proved. The three upper bounds in this
-single family remain open. If the count exceeds 261, it is at least 265.
+single family remain open. `Chambers.gap261` in `LastGap261.lean` proves that if the count exceeds
+261, it is at least 265.
 
 ## Further coverage of the occupied families
 
@@ -136,6 +137,33 @@ single family remain open. If the count exceeds 261, it is at least 265.
 * `DuplexStamp261.lean` counts 18 full components attached to the
   simultaneous simple Hopf families. This count uses an access condition.
 
+## Compactness in the three-direction family
+
+`TridentTight261.lean` proves `Ascend.Basin.Vale.index_tight`. For a
+converging sequence of normalized three-cycle nests satisfying the
+hypotheses of `Ascend.Basin.Parcel`, the middle ray radius has a
+subsequence converging to a periodic return or to radius zero at an
+equilibrium of trace zero. The conclusion applies to either sign of
+the chart parameter q. For negative q, `TridentClock261.lean` bounds
+the period of a nonrepelling cycle away from the equilibrium.
+`TridentBranch261.lean` and `TridentSafe261.lean` exclude a closed
+chain at the boundary where the oblique transverse constant vanishes.
+The middle-radius theorem leaves open what happens to the outer orbit.
+
+Two supplementary estimates concern the outer return. `Crest.tube`
+in `CrestTube261.lean` bounds the slopes of the chords from an upper
+equilibrium to every point of a lower cycle, uniformly as the parameters
+move. `Lag.barrier` in `LagBarrier261.lean` gives a sufficient condition
+for a positive return displacement farther out. It uses a deformation
+of an earlier orbit as a boundary and follows the new flow backward.
+Its boundary-crossing hypotheses still need to be established for the
+motions used in the chamber count.
+
+The report also gives the statements of the partial upper bounds and
+connection tests in `SkiesMiddlePaired261.lean`, `ShoalRow261.lean`
+and `InletFloor261.lean`. The connection results in `SkiesMiddleDouble261.lean`
+and `InletBay261.lean` extend two of these tests. These apply to subsets of the remaining family.
+
 ## Guide to the proof
 
 * `Physical261.lean` identifies the variational condition with a unit
@@ -183,14 +211,14 @@ in `UPSTREAM-LICENSE`.
 
 ## Verification record
 
-The audit checked 44,136 local declarations, including 32,657 theorems.
-The 2,524 source modules include the audit. The last build compiled 53
-modules and reused 2,471 artifacts whose source, dependency and object
+The audit checked 47,047 local declarations, including 34,849 theorems.
+The 2,739 source modules include the audit. The last build compiled 105
+modules and reused 2,634 artifacts whose source, dependency and object
 hashes matched receipts from previous isolated builds. The independent
 `leanchecker --fresh Audit261` run replayed the full dependency closure.
 The [report](checked.txt) includes the statements and axiom dependencies
 of the main theorems. The SHA-256 digest of the replay inputs is
 
 ```
-277227a6bb82ff3d5592f7d058834d113e5e99bd238644ed2a90d0bd0dc6b228
+f145409d42a95c9d115ff330d6eba42f5160e478660185bf8d3decd77b7ace00
 ```

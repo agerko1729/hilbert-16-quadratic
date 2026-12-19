@@ -37,7 +37,15 @@ three directions at infinity and cycles around a single equilibrium.
 The sole remaining family needs **N ≤ 34**. The [layer reduction](lean/LastRows261.lean)
 makes this equivalent to at most 14, 14 and 6 normalized chambers
 with one, two and three cycles respectively. Lean proves the matching
-lower bounds. If the total exceeds 261, it is at least 265.
+lower bounds. [The gap theorem](lean/LastGap261.lean) shows that if the
+total exceeds 261, it is at least 265.
+
+The [middle return theorem](lean/TridentTight261.lean) handles both signs
+of the chart parameter in a limiting triple nest. A [saddle slope estimate](lean/CrestTube261.lean) and a
+[conditional outer return test](lean/LagBarrier261.lean) address the
+outer orbit. Verification of the test hypotheses and the remaining
+chamber coverage are still in progress.
+
 [Problem261.lean](lean/Problem261.lean) defines the coefficient space,
 events and target. `Chambers.ExactCount` names the proposition awaiting proof.
 
